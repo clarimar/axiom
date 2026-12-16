@@ -95,3 +95,36 @@ def test_constant_converges_to_c_star_interval():
     err = max(abs(phi(th, x) - d1(x)) for x in XS)
     r2 = sum(t**2 for t in th)
     assert mp.mpf("2.1651e-6") <= r2 * err <= mp.mpf("2.1806e-6") * (1 + 2 * 10 / n)
+
+
+# --- Lower-bound lemmas (conditional proof, derivation section "Lower bound") ---
+
+
+def _laurent_coeffs(expr, w, order):
+    """Coefficients of w^-order ... w^-1 of expr around w = 0."""
+    ser = sp.series(expr, w, 0, 1).removeO()
+    return [sp.simplify(ser.coeff(w, -k)) for k in range(order, 0, -1)]
+
+
+def test_lemma4_independence_via_pole_coefficients():
+    w = sp.symbols("w")
+    z = w + sp.I * sp.pi
+    s = 1 / (1 + sp.exp(-z))
+    s1, s2, s3 = (sp.diff(s, w, k) for k in (1, 2, 3))
+    # order-3 coefficient of (a5 + a6 z) s'' is c3 * (a5 + a6 i pi), c3 != 0
+    c3 = _laurent_coeffs(s2, w, 3)[0]
+    assert c3 != 0
+    # order-2 coefficient of (a3 + a4 z) s' is c2 * (a3 + a4 i pi), c2 != 0
+    assert _laurent_coeffs(s1, w, 2)[0] != 0
+    # sigma''' has a pole of order 4
+    assert _laurent_coeffs(s3, w, 4)[0] != 0
+
+
+def test_lemma5_reflection_symmetries():
+    x = sp.symbols("x", real=True)
+    s = 1 / (1 + sp.exp(-x))
+    refl = lambda f: f.subs(x, -x)
+    assert sp.simplify(refl(s) - (1 - s)) == 0
+    for k, parity in [(1, 1), (2, -1), (3, 1)]:
+        d = sp.diff(s, x, k)
+        assert sp.simplify(refl(d) - parity * d) == 0

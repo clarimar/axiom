@@ -1,0 +1,32 @@
+id: QST-P02-002
+type: QST
+title: Structure of near-optimal two-neuron approximants of sigma'
+project: P02
+wps:
+- '10'
+- '12'
+status: active
+evidence: E2
+cycle_stage: question
+decision: proceed
+anteriority: not_done
+novelty_claimed: false
+derived_from:
+- CON-001
+- CTRL-004
+statement: 'Lemma A: if ||theta_k|| -> infinity and ||Phi(theta_k) - sigma''||_inf -> 0 on [-1,1] (N =
+  2), then, after relabeling, h_k -> 0, 2 c_k h_k -> 1, omega_k / h_k -> 0, mean inner weight -> 1, mean
+  bias -> 0, c1 + c2 -> 0, c0 -> 0 (merging pair centered at the identity).'
+refutation: A sequence with ||Phi(theta_k) - sigma'|| -> 0 that violates any of the stated limits.
+open_items:
+- Classify sup-norm limits on [-1,1] of two-neuron sigmoid networks with diverging parameters (merging
+  pairs, steep neurons, saturating neurons)
+- Show only the merging pair centered at w=1, b=0 can converge to sigma' (pole matching handles this family)
+- Check whether Petersen-Raslan-Voigtlaender already contains the classification
+notes: 'Evidence E2: every optimum of experiment 1 has this form. With Lemma A, CON-001 follows (derivation,
+  Proposition 2).'
+references:
+- petersen
+history:
+- date: '2026-12-16'
+  note: registered as the single missing step of the lower bound for CON-001
