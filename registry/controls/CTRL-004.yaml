@@ -1,0 +1,27 @@
+id: CTRL-004
+type: CTRL
+title: Non-closedness of fixed-width sigmoid networks and parameter divergence
+project: P02
+wps:
+- '10'
+- '12'
+status: done
+evidence: E4
+cycle_stage: question
+decision: proceed
+statement: 'For N>=2, N_N in C([-1,1]) with sup norm: inf ||f - sigma''|| = 0, sigma'' not in N_N, and
+  every minimizing parameter sequence has norm tending to infinity.'
+refutation: An exact representation of sigma' in N_N, or a minimizing sequence with a bounded subsequence.
+premises:
+- meromorphic extension of sigma to C
+- pole orders (simple for sigma, double for sigma')
+- continuity of the parametrization in sup norm
+- compactness of [-1,1]
+references:
+- petersen
+tests:
+- tests/test_ctrl_004_non_closedness.py
+plan_section: Controles operacionais
+history:
+- date: '2026-12-16'
+  note: registered at repository creation

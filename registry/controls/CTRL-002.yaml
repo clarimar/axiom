@@ -1,0 +1,30 @@
+id: CTRL-002
+type: CTRL
+title: 'ERM on a finite class: Hoeffding plus union bound'
+project: P01
+wps:
+- 08
+status: done
+evidence: E4
+cycle_stage: record
+decision: proceed
+statement: 'Finite non-empty class of measurable binary functions, discrete sigma-algebra, m>=1, delta
+  in (0,1): ERM with fixed tie-break is measurable and excess risk <= 2 sqrt(log(2N/delta)/(2m)) w.p.
+  >= 1-delta.'
+refutation: Admissible class and distribution violating measurability or the guarantee.
+premises:
+- i.i.d. sample
+- zero-one loss
+- finite class
+- fixed tie-break order
+notes: Computability of the learner needs only an effective representation of H; computability of the
+  population risk also needs one of D.
+references:
+- shalev
+- mohri
+tests:
+- tests/test_ctrl_002_finite_erm.py
+plan_section: Controles operacionais
+history:
+- date: '2026-12-16'
+  note: registered at repository creation

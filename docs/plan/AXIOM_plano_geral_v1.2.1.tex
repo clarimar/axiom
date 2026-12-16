@@ -1,0 +1,379 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry,longtable,booktabs,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\geometry{margin=2.5cm}
+\hypersetup{hidelinks}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposição}
+\theoremstyle{definition}
+\newtheorem{definition}{Definição}
+\newtheorem{example}{Exemplo}
+\newtheorem{control}{Controle}
+\renewcommand{\thecontrol}{CTRL-00\arabic{control}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hc}{\mathcal H}
+\newcommand{\Nc}{\mathcal N}
+\newcommand{\D}{\mathcal D}
+
+\title{Fundamentos e Limites Matemáticos da Aprendizagem\\\large Uma Investigação Crítica da Aprendizagem Profunda}
+\author{Clarimar José Coelho\\PUC Goiás -- Escola Politécnica e de Artes}
+\date{Dezembro de 2026 -- Versão 1.2.1}
+
+\begin{document}
+\maketitle
+\begin{center}\textit{Mathematical Foundations and Limits of Learning: A Critical Investigation of Deep Learning}\\[4pt]\texttt{AXIOM}\end{center}
+
+\begin{abstract}
+O programa AXIOM investiga as condições de validade e os limites dos fundamentos matemáticos da aprendizagem profunda. A execução inicial concentra-se em três projetos-âncora: aprendibilidade sob restrições de mensurabilidade e computabilidade (P01), existência de soluções e topologia dos espaços de redes (P02) e limites das explicações da generalização (P03). Cada projeto parte de controles refutáveis com prova conhecida, usados para calibrar um protocolo de auditoria de hipóteses, demonstrações e transições entre teorias, antes da formulação de questões originais delimitadas. Lógica, teoria dos conjuntos e computabilidade são acionadas sob demanda, quando um problema concreto as exige. Não se pressupõe a existência de falha matemática nem a necessidade de teoria alternativa. O horizonte é de 60 meses, com execução intensiva de um projeto por vez enquanto não houver equipe adicional, revisão semestral e marcos verificáveis.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Contextualização e motivação}
+O sucesso empírico da aprendizagem profunda, associado à ampliação de dados, parâmetros e recursos computacionais, não constitui por si só evidência de completude de sua fundamentação matemática. Tampouco a necessidade de mais processamento constitui evidência de erro teórico. A investigação nasce da possibilidade de que resultados oriundos de disciplinas distintas tenham sido integrados mediante hipóteses não explicitadas, mudanças de interpretação ou extrapolações indevidas.
+
+A experiência com a reconstrução da teoria das wavelets \cite{mallat} motiva a uniformização de notações e a investigação das transições históricas entre formulações; ela é origem metodológica, não evidência de falha. Diferenças de notação não serão confundidas com inconsistências. A teoria estatística da aprendizagem será um ponto de partida, particularmente a obra de Shalev-Shwartz e Ben-David \cite{shalev}, sem constituir uma fronteira para a pesquisa. Revisões abrangentes recentes \cite{berner,bartlett2021} delimitam o estado da arte; o programa não pretende reproduzi-las, mas auditar hipóteses e transições específicas.
+
+\section{Problema e questões de pesquisa}
+O arcabouço matemático da aprendizagem profunda é coerente, suficientemente integrado e adequado para caracterizar representação, aprendizagem, otimização e generalização? Quais limites são intrínsecos ao problema, ao sistema formal, ao algoritmo ou à implementação?
+\begin{enumerate}
+\item[QP01.] O que significa aprender matematicamente e quais paradigmas formalizam esse conceito?
+\item[QP02.] Quais axiomas, definições e resultados sustentam cada paradigma?
+\item[QP03.] Existem propriedades de aprendizagem dependentes dos axiomas adotados?
+\item[QP04.] Como se relacionam aprendibilidade, computabilidade e complexidade?
+\item[QP05.] As transições entre teorias preservam suas hipóteses e significados?
+\item[QP06.] Quais relações existem entre aproximação, representação e identificação a partir de dados finitos?
+\item[QP07.] Quais propriedades são intrínsecas às funções e quais dependem da parametrização?
+\item[QP08.] Como a dinâmica de otimização influencia a generalização?
+\item[QP09.] Quais limitações persistem sob regimes computacionais explicitamente definidos?
+\item[QP10.] Há formulações alternativas com propriedades demonstravelmente superiores em critérios específicos?
+\end{enumerate}
+
+\section{Objetivos}
+\subsection{Geral}
+Reconstruir e investigar criticamente os fundamentos e limites matemáticos da aprendizagem profunda, identificando condições de validade e desenvolvendo alternativas somente quando justificadas.
+
+\subsection{Específicos}
+\begin{enumerate}
+\item (P01) Separar existência, mensurabilidade, computabilidade e eficiência de aprendizes, e tabular as implicações conhecidas entre essas propriedades e a aprendibilidade.
+\item (P02) Caracterizar fechamento, existência de minimizadores e divergência paramétrica em classes de redes de tamanho fixo, em topologias especificadas.
+\item (P03) Delimitar o que limites uniformes, dependentes do algoritmo, de estabilidade e PAC-Bayes podem e não podem explicar sobre a generalização em regimes sobreparametrizados.
+\item (Transversal) Construir e manter uma biblioteca de controles, contraexemplos mínimos e resultados auditados, com dependências explícitas.
+\item (Transversal) Unificar a notação preservando os significados originais e registrar as transições entre teorias.
+\item (Transversal) Formular questões ou conjecturas delimitadas, com critérios de prova e refutação, somente após busca de anterioridade.
+\item (Transversal) Manter documentação científica, código e resultados rastreáveis e reprodutíveis.
+\end{enumerate}
+
+\section{Eixos de investigação e hipótese concorrente}
+Os eixos abaixo organizam o programa; não são proposições refutáveis. Hipóteses refutáveis são formuladas apenas no nível dos projetos, com quantificadores, domínio, condições e critérios de refutação (Seção~\ref{sec:controles} e marco M6).
+\begin{longtable}{p{.10\textwidth}p{.42\textwidth}p{.39\textwidth}}
+\toprule ID & Eixo de investigação & Evidência procurada \\ \midrule\endhead
+EI1 & Dependência de propriedades da aprendizagem em relação à fundamentação axiomática e a restrições de mensurabilidade e computabilidade. & Resultados de independência e de computabilidade para problemas precisamente definidos; análise de sua relevância para redes profundas.\\
+EI2 & Integração dos fundamentos: hipóteses implícitas, incompatibilidades e limites explicativos nas transições entre teorias. & Contraexemplos, incompatibilidades de premissas ou limites explicativos formalizados.\\
+EI3 & Limitações atribuídas ao orçamento computacional que decorrem da formulação matemática ou algorítmica. & Limites inferiores, resultados assintóticos e comparações controladas.\\
+\bottomrule
+\end{longtable}
+A hipótese concorrente é que os resultados existentes sejam adequados aos respectivos domínios de validade e que as dificuldades observadas decorram de restrições estatísticas, algorítmicas, numéricas ou computacionais, ou de interpretações inadequadas. A ausência de contraexemplos não prova adequação universal.
+
+\section{Organização do programa e projetos-âncora}
+AXIOM é um programa de pesquisa de 60 meses; os 20 WPs são módulos de conhecimento acionados sob demanda, não vinte projetos simultâneos. Os projetos vinculados terão duração indicativa de 6 a 24 meses. O pesquisador proponente é o responsável inicial; alunos de iniciação científica, mestrandos e colaboradores são possibilidades de composição, não compromissos confirmados. Sem equipe adicional, apenas um projeto terá execução intensiva após o mês 6, preferencialmente P02. P01 e P03 terão exploração limitada até nova avaliação. A revisão independente dependerá de colaborador efetivamente disponível.
+
+\subsection{P01 -- Fundamentos axiomáticos e aprendibilidade}
+Investigar existência, mensurabilidade, computabilidade e eficiência de aprendizes como propriedades distintas. Reconstruir o teorema fundamental do PAC com as condições de regularidade de cada versão \cite{blumer,dudley}; examinar EMX \cite{emx} e PAC computável \cite{agarwal,agarwal2021,sterkenburg}. Não presumir que uma restrição de mensurabilidade ou computabilidade resolva a independência de EMX. O primeiro produto será uma tabela de implicações, hipóteses e contraexemplos conhecidos, distinguindo modelos de representação e acesso aos dados.
+
+\subsection{P02 -- Existência de soluções e espaços de redes}
+Investigar fechamento da classe funcional em topologias especificadas, compacidade, existência de minimizadores e divergência paramétrica. O trabalho de Petersen, Raslan e Voigtlaender \cite{petersen} fornece o ponto de partida; os teoremas de aproximação universal \cite{cybenko,hornik,leshno} delimitam o que não está em questão (densidade para largura crescente). Separar existência de solução, computabilidade e estabilidade \cite{colbrook}. Priorizar redes pequenas e perdas explicitamente definidas.
+
+\subsection{P03 -- Limites da generalização}
+Distinguir o desvio da hipótese selecionada do supremo sobre a classe. Investigar limites uniformes, inclusive dependentes do algoritmo, e comparar com estabilidade e PAC-Bayes \cite{nagarajan,dziugaite,zhang2017,belkin,bartlett2020,bartlett2021}. Fixar distribuição, classe, algoritmo, perda e regime amostral antes de formular conclusões.
+
+\section{Controles operacionais}\label{sec:controles}
+Os controles são enunciados refutáveis com prova conhecida, não reivindicações de novidade. Servem para testar o protocolo de auditoria (registro de premissas, prova, dependências e domínio) antes da formulação de conjecturas. Em todos, $\sigma(t)=(1+e^{-t})^{-1}$ e $\log$ denota o logaritmo natural.
+
+\begin{control}[Não invariância da curvatura; P02, WP12]\label{ctrl:curv}
+Sejam $f(x;a,b)=abx$ e $S=\{(1,1)\}$, com perda quadrática $J(a,b)=\tfrac12(ab-1)^2$. Os mínimos globais formam a hipérbole $\{ab=1\}$, com dois ramos, e todos os pontos $(c,1/c)$, $c\neq0$, representam a mesma função $x\mapsto x$. Nesses pontos,
+\[\nabla^2 J(c,1/c)=\begin{pmatrix}c^{-2}&1\\1&c^2\end{pmatrix},\qquad \lambda_1=0,\quad \lambda_2=c^2+c^{-2}.\]
+\emph{Refutação:} um ponto da hipérbole em que a Hessiana difira da expressão acima.
+\end{control}
+\begin{proof}
+Temos $\partial_a J=(ab-1)b$, $\partial_b J=(ab-1)a$, $\partial_a^2J=b^2$, $\partial_b^2J=a^2$ e $\partial_a\partial_bJ=2ab-1$, que vale $1$ sobre $ab=1$. O determinante é $c^{-2}c^2-1=0$ e o traço é $c^2+c^{-2}$. O vetor $(a,-b)$ é ortogonal a $\nabla(ab)=(b,a)$, logo tangente à hipérbole, e $\nabla^2J\,(c,-1/c)^{\top}=0$. O autovalor positivo tem mínimo $2$ em $c=\pm1$ e diverge quando $|c|\to0$ ou $|c|\to\infty$: a curvatura varia sem alterar a função representada. Fenômeno conhecido de dependência paramétrica \cite{dinh}.
+\end{proof}
+
+\begin{control}[ERM em classe finita; P01, WP08]\label{ctrl:erm}
+Sejam $\mathcal X$ um espaço mensurável, $\D$ uma distribuição sobre $\mathcal X\times\{0,1\}$, $\Hc=\{h_1,\dots,h_N\}$ uma classe finita não vazia de funções mensuráveis $\mathcal X\to\{0,1\}$, munida da $\sigma$-álgebra discreta, perda zero-um, $m\in\mathbb N$ com $m\ge1$ e $\delta\in(0,1)$. O aprendiz $\hat h(S)=h_j$, com $j$ o menor índice que minimiza $L_S$, é uma função mensurável da amostra e, com probabilidade pelo menos $1-\delta$ sobre $S\sim\D^m$,
+\[L_\D(\hat h(S))-\min_{h\in\Hc}L_\D(h)\le 2\sqrt{\frac{\log(2N/\delta)}{2m}}.\]
+\emph{Refutação:} classe e distribuição admissíveis que violem a mensurabilidade ou a garantia.
+\end{control}
+\begin{proof}
+Cada $L_S(h_i)$ é mensurável em $S$; o evento $\{\hat h(S)=h_j\}$ é combinação booleana finita de desigualdades entre essas funções, logo mensurável. Pela desigualdade de Hoeffding e pela cota da união, $\Pr\bigl(\exists i:\ |L_S(h_i)-L_\D(h_i)|>\varepsilon\bigr)\le 2N e^{-2m\varepsilon^2}$, que se iguala a $\delta$ para $\varepsilon=\sqrt{\log(2N/\delta)/(2m)}$. No evento complementar, com $h^\ast\in\arg\min L_\D$ (existente porque $\Hc$ é finita), $L_\D(\hat h)\le L_S(\hat h)+\varepsilon\le L_S(h^\ast)+\varepsilon\le L_\D(h^\ast)+2\varepsilon$. Duas computabilidades devem ser distinguidas. A do aprendiz exige apenas uma representação efetiva de $\Hc$ (avaliação computável de cada $h_i$ nos pontos da amostra), pois o algoritmo recebe $S$, não $\D$. A do risco populacional $L_\D(\hat h)$ exige, além disso, uma representação efetiva de $\D$. Essa distinção é central para o P01.
+\end{proof}
+
+\begin{control}[Imagem aberta da ativação; P02]\label{ctrl:range}
+Para $h_a(x)=\sigma(ax)$, $a\in\R$, e $S=\{(1,1)\}$, a perda empírica quadrática $J(a)=(\sigma(a)-1)^2$ tem ínfimo $0$ não atingido.
+\emph{Refutação:} um $a\in\R$ com $J(a)=0$, ou um limite inferior estritamente positivo.
+\end{control}
+\begin{proof}
+$\sigma(\R)=(0,1)$, logo $J(a)>0$ para todo $a$, e $\sigma(a)\to1$ quando $a\to\infty$. O fenômeno decorre apenas de o alvo estar na fronteira da imagem de $\sigma$; não diz respeito ao fechamento da classe de funções, tratado no Controle~\ref{ctrl:closed}.
+\end{proof}
+
+\begin{control}[Não fechamento e divergência paramétrica; P02, WP10, WP12]\label{ctrl:closed}
+Para $N\ge2$, seja $\Nc_N=\bigl\{x\mapsto c_0+\sum_{i=1}^N c_i\,\sigma(w_ix+b_i)\bigr\}$, com parâmetros reais, considerada em $C([-1,1])$ com a norma do supremo, e seja $\Phi:\R^{3N+1}\to C([-1,1])$ a parametrização. Então:
+\begin{enumerate}
+\item $\inf_{f\in\Nc_N}\|f-\sigma'\|_\infty=0$;
+\item $\sigma'\notin\Nc_N$, logo o ínfimo não é atingido e $\Nc_N$ não é fechado;
+\item toda sequência de parâmetros $(\theta_n)$ com $\|\Phi(\theta_n)-\sigma'\|_\infty\to0$ satisfaz $\|\theta_n\|\to\infty$.
+\end{enumerate}
+\emph{Refutação:} uma representação exata de $\sigma'$ em $\Nc_N$, ou uma sequência minimizante com subsequência limitada.
+\end{control}
+\begin{proof}
+(1) Tome $g_n(x)=n\,[\sigma(x+1/n)-\sigma(x)]\in\Nc_2\subseteq\Nc_N$. Pelo teorema de Taylor, $|g_n(x)-\sigma'(x)|\le\|\sigma''\|_\infty/(2n)$ para todo $x$.
+
+(2) $\sigma$ estende-se a uma função meromorfa em $\C$ com polos simples em $z_k=i\pi(2k+1)$, $k\in\mathbb Z$: perto de $z_0=i\pi$, $1+e^{-z}=1-e^{-(z-i\pi)}=(z-i\pi)+O((z-i\pi)^2)$, de modo que $\sigma(z)=(z-i\pi)^{-1}+O(1)$ e $\sigma'(z)=-(z-i\pi)^{-2}+O(1)$, um polo duplo. Cada termo $\sigma(w_iz+b_i)$ é constante (se $w_i=0$) ou meromorfo com polos apenas simples; uma soma finita de tais termos tem, em cada ponto, polo de ordem no máximo um. Se $\sigma'=c_0+\sum_i c_i\sigma(w_i\,\cdot+b_i)$ em $[-1,1]$, as duas funções meromorfas coincidiriam num conjunto com ponto de acumulação e, pelo princípio da identidade, em todo o complemento (conexo) do conjunto discreto de polos. Isso é incompatível com as ordens dos polos em $z_0$.
+
+(3) Suponha que $\|\theta_n\|\not\to\infty$. Então existem $M>0$ e uma subsequência com $\|\theta_{n_k}\|\le M$; por Bolzano--Weierstrass, ela tem subsequência convergente $\theta_{n_{k_j}}\to\theta^\ast$. Como $\sigma$ é Lipschitz e $[-1,1]$ é compacto, $\Phi$ é contínua na norma do supremo, logo $\Phi(\theta_{n_{k_j}})\to\Phi(\theta^\ast)$. Pela hipótese, $\Phi(\theta_{n_{k_j}})\to\sigma'$; pela unicidade do limite, $\Phi(\theta^\ast)=\sigma'$, contradizendo (2). Portanto toda sequência minimizante abandona eventualmente qualquer conjunto limitado do espaço paramétrico.
+
+O argumento de (2) não usa apenas a analiticidade de $\sigma$ em $\R$, que isoladamente não basta: usa a extensão meromorfa de $\sigma$ a $\C$ e a ordem de seus polos. Essas são as premissas a registrar. O fenômeno é conhecido \cite{petersen}.
+\end{proof}
+
+\begin{control}[Ausência de convergência uniforme; P03, WP08]\label{ctrl:uc}
+Sejam $\Hc$ a classe de todas as funções mensuráveis $[0,1]\to\{0,1\}$, $\D_X$ a distribuição uniforme, rótulo $Y\equiv0$ e perda zero-um. O aprendiz constante zero tem risco $0$, mas, para toda amostra finita não vazia $S$,
+\[\sup_{h\in\Hc}|L_S(h)-L_\D(h)|=1,\]
+e o supremo é atingido.
+\emph{Refutação:} uma amostra admissível com supremo inferior a $1$.
+\end{control}
+\begin{proof}
+Seja $A\subset[0,1]$ o conjunto finito de entradas observadas e $h=\mathbf 1_{[0,1]\setminus A}$, mensurável. Então $L_S(h)=0$ e $L_\D(h)=\lambda([0,1]\setminus A)=1$. Como a perda está em $[0,1]$, o supremo não excede $1$. A mensurabilidade do supremo como função da amostra decorre de ele ser identicamente igual a $1$ para toda amostra admissível, e não do fato de ser atingido: a existência de um maximizador não garante, em geral, mensurabilidade. Em classes não enumeráveis gerais essa mensurabilidade precisa ser verificada \cite{dudley}. O controle não constitui resultado sobre redes de tamanho fixo.
+\end{proof}
+
+\section{Questões derivadas dos controles}\label{sec:questoes}
+Até M6, formular pelo menos duas questões ou conjecturas delimitadas além dos controles, com quantificadores, domínio, critérios de prova e refutação e revisão de novidade. Não declarar conjectura inédita antes da busca. Uma questão sem solução ao fim do prazo permanece aberta.
+
+\subsection{Modelo de formulação}
+Um \emph{limite} é uma função mensurável $B_m:(\mathcal X\times\mathcal Y)^m\times(0,1)\to[0,\infty]$ tal que, para toda $\D\in\mathcal P$, todo $m\ge1$ e todo $\delta\in(0,1)$, $\Pr_{S\sim\D^m}\bigl(L_\D(\hat h_S)\le B_m(S,\delta)\bigr)\ge1-\delta$. Fixados $\delta$ e um limiar $c\in(0,1]$, o limite é \emph{vácuo em $(\D,m)$} se $\Pr_{S\sim\D^m}\bigl(B_m(S,\delta)\ge c\bigr)\ge1-\delta$. Modelo:
+\begin{quote}
+\emph{Para o algoritmo $\mathcal A$, a família $\mathcal P$, a família de limites válidos $\mathfrak B$, $\delta\in(0,1)$ e $c\in(0,1]$, existe $\D\in\mathcal P$ tal que $\mathbb E_{S\sim\D^m}L_\D(\hat h_S)\to0$ quando $m\to\infty$ e, para todo $B\in\mathfrak B$, $B$ é vácuo em $(\D,m)$ para todo $m\ge m_0(B)$. Refutação: para toda $\D\in\mathcal P$ que satisfaça a primeira condição, exibir $B\in\mathfrak B$ (possivelmente dependente de $\D$) e uma sequência $m_k\to\infty$ em que $B$ não é vácuo em $(\D,m_k)$.}
+\end{quote}
+O modelo corresponde, em linhas gerais, ao resultado de Nagarajan e Kolter \cite{nagarajan}; a família $\mathfrak B$, o modo de convergência e a dependência de $m$ devem ser fixados caso a caso.
+
+\subsection{QST-P02-001 -- Taxa de aproximação sob orçamento paramétrico}
+Questão derivada do Controle~\ref{ctrl:closed} pelo ciclo de investigação (Seção~\ref{sec:ciclo}). Estado: E1 (bibliografia não examinada para esta questão); busca de anterioridade pendente. Para $N\ge2$, $\Phi:\R^{3N+1}\to C([-1,1])$ como no Controle~\ref{ctrl:closed} e $\|\cdot\|$ a norma euclidiana dos parâmetros, defina
+\[E_N(R)=\inf_{\|\theta\|\le R}\|\Phi(\theta)-\sigma'\|_\infty,\qquad R\ge0.\]
+
+\begin{proposition}\label{prop:ER}
+$E_N$ é não crescente; $E_N(R)>0$ para todo $R\ge0$; $E_N(R)\to0$ quando $R\to\infty$; e
+\[E_N(R)\le\Bigl(\tfrac{1}{96}+o(1)\Bigr)R^{-2}\qquad(R\to\infty).\]
+\end{proposition}
+\begin{proof}
+A monotonicidade é imediata. A bola fechada $\{\|\theta\|\le R\}$ é compacta e $\theta\mapsto\|\Phi(\theta)-\sigma'\|_\infty$ é contínua, logo o ínfimo é atingido; pelo item (2) do Controle~\ref{ctrl:closed}, é positivo. Para a cota, tome a diferença central $\tilde g_n(x)=\tfrac n2[\sigma(x+1/n)-\sigma(x-1/n)]\in\Nc_2\subseteq\Nc_N$, com parâmetros $c_1=n/2$, $c_2=-n/2$, $w_1=w_2=1$, $b_1=1/n$, $b_2=-1/n$ e os demais nulos, de modo que $\|\theta_n\|^2=n^2/2+2+2/n^2$. Por Taylor, $\|\tilde g_n-\sigma'\|_\infty\le\|\sigma'''\|_\infty/(6n^2)$. Com $u=\sigma(1-\sigma)\in(0,1/4]$, tem-se $\sigma'''=u(1-6u)$, cujo valor absoluto máximo em $(0,1/4]$ é $1/8$, atingido em $u=1/4$; logo o erro é no máximo $1/(48n^2)$. Escolhendo o maior $n$ com $\|\theta_n\|\le R$, tem-se $n^2=2R^2(1+o(1))$, e a cota segue.
+\end{proof}
+
+A construção do Controle~\ref{ctrl:closed}, por diferença progressiva, fornece apenas $E_N(R)=O(R^{-1})$; portanto aquela taxa não é ótima. Questões em aberto, a submeter à busca de anterioridade:
+\begin{enumerate}
+\item Para $N=2$, vale $E_2(R)\ge cR^{-2}$ para algum $c>0$ e todo $R$ grande?
+\item Estênceis de diferenças finitas com mais pontos sugerem taxas $O(R^{-k})$ com $k$ crescente em $N$. Qual é a taxa ótima em função de $N$?
+\item A taxa depende da norma usada para medir $\theta$ (por exemplo, $\ell^2$ ou $\ell^\infty$) ou de restringir apenas os pesos internos?
+\item Como a magnitude dos parâmetros se relaciona com condicionamento, precisão numérica necessária e custo computacional? A magnitude não é diretamente equivalente ao orçamento computacional; essa relação precisa ser formalizada (EI3).
+\end{enumerate}
+
+\section{Fundamentos e limites formais}
+\subsection{Incompletude e independência}
+Para uma teoria $\mathcal T$ consistente, efetivamente axiomatizável e que interprete a aritmética de Robinson, a versão de Gödel--Rosser do primeiro teorema \cite{godel,rosser} estabelece a existência de um enunciado $G$ tal que
+\[\mathcal T\nvdash G,\qquad \mathcal T\nvdash\neg G.\]
+O segundo teorema, sob as condições usuais de representabilidade e derivabilidade, estabelece $\mathcal T\nvdash\operatorname{Con}(\mathcal T)$ \cite{smith}. Esses resultados não implicam diretamente uma falha em redes neurais. Será necessário identificar a teoria formal, a propriedade investigada e as condições de aplicação.
+
+A hipótese do contínuo (CH) afirma $2^{\aleph_0}=\aleph_1$. Os resultados de Gödel e Cohen estabelecem sua independência relativa a ZFC, supondo a consistência de ZFC \cite{godel1940,cohen1963,cohen,jech}. A independência axiomática não deve ser confundida com indecidibilidade algorítmica.
+
+O trabalho de Ben-David et al.\ \cite{emx} sobre \emph{Estimating the Maximum} (EMX) será um estudo de caso prioritário: certas questões de aprendibilidade são independentes de ZFC. Para a classe dos subconjuntos finitos de $[0,1]$, a caracterização EMX relevante envolve $2^{\aleph_0}<\aleph_\omega$; as condições exatas, inclusive as exigências feitas aos aprendizes, serão auditadas no artigo. O título do artigo usa \emph{undecidable} no sentido de independência de ZFC, uso corrente na tradição da lógica; a diferença em relação à indecidibilidade algorítmica (F16) será registrada como nota terminológica, sem pressupor erro dos autores. Não se extrapolará esse resultado para PAC ou aprendizagem profunda sem demonstração específica.
+
+\subsection{Computabilidade e informação algorítmica}
+Serão investigados o problema da parada \cite{turing}, o teorema de Rice, a complexidade de Kolmogorov e a inferência de Solomonoff \cite{li,hutter}. Para uma máquina universal de referência $U$, a complexidade de uma cadeia finita $x$ pode ser definida por
+\[K_U(x)=\min_{p:\,U(p)=x}|p|.\]
+Para máquinas universais ótimas do mesmo tipo, o teorema da invariância garante diferença limitada por constante aditiva independente de $x$ \cite{li}. A escolha entre complexidade simples e prefixada será explicitada em cada resultado. A não computabilidade geral de $K_U$ impede tratá-la como uma métrica diretamente calculável. A inferência algorítmica será comparada à aprendizagem estatística, sem pressupor equivalência.
+
+\section{Modelo matemático inicial e transições críticas}
+Sejam $\mathcal X,\mathcal Y$ espaços mensuráveis, $\D$ uma distribuição sobre $\mathcal X\times\mathcal Y$, $S=((x_i,y_i))_{i=1}^m\sim\D^m$ uma amostra i.i.d.\ e $\Hc$ uma classe de funções mensuráveis. Para perda mensurável e integrável, definimos
+\[L_\D(h)=\mathbb E_\D[\ell(h(X),Y)],\qquad L_S(h)=\frac1m\sum_{i=1}^m\ell(h(x_i),y_i).\]
+A minimização será formulada inicialmente por ínfimos, sem pressupor existência de minimizadores. A parametrização $\Phi:\Theta\to\Hc$ introduz uma distinção entre espaço funcional e paramétrico. Quando $\Hc=\Phi(\Theta)$, a sobrejetividade é definicional e preserva o ínfimo global, mas não necessariamente a dinâmica de otimização. Investigar fechamento e existência de minimizadores (Controle~\ref{ctrl:closed}), sem inferir que fechamento isoladamente garante existência. Em classificação, distinguir escores $g:\mathcal X\to\R^k$, regra de decisão e perda surrogate; a passagem para o risco zero-um exige condições de calibração \cite{calibration,zhang2004}.
+
+\paragraph{Convenção de notação.} $\mathcal Y$ denota o espaço de rótulos; $\mathcal Z$, o espaço de saída do modelo, que pode diferir de $\mathcal Y$ (por exemplo, $\mathcal Z=\R^k$ para escores); $g:\mathcal X\to\mathcal Z$ é o preditor de escores; $d:\mathcal Z\to\mathcal Y$ é a regra de decisão; $h=d\circ g$ é o classificador; $\ell:\mathcal Z\times\mathcal Y\to[0,\infty)$ é a perda de treino e $\ell_{01}$ a perda zero-um. Quando $\mathcal Z=\mathcal Y$ e $d$ é a identidade, escreve-se $h$ diretamente, como nos Controles~\ref{ctrl:erm} e~\ref{ctrl:uc}. O dicionário completo de notação é o documento 02.
+
+\section{Metodologia}
+\subsection{Investigação bidirecional}
+A direção top-down parte de fenômenos concretos (não fechamento, generalização sobreparametrizada, instabilidade) e rastreia suas dependências; a direção bottom-up reconstrói os resultados a partir dos fundamentos pertinentes. A direção top-down tem prioridade no primeiro ano. Não será necessário esgotar lógica ou teoria dos conjuntos antes de estudar redes neurais.
+
+\subsection{Ciclo de investigação}\label{sec:ciclo}
+Procedimento permanente do AXIOM, aplicado a todo resultado auditado:
+\begin{enumerate}
+\item \textbf{Controle:} escolher um resultado conhecido, com enunciado refutável e referência.
+\item \textbf{Reconstrução:} escrever a prova completa, listando premissas, dependências e hipóteses efetivamente usadas.
+\item \textbf{Variação:} testar se a conclusão admite fortalecimento (taxas, constantes, quantificadores, modo de convergência) e se as premissas podem ser enfraquecidas ou são indispensáveis.
+\item \textbf{Questão delimitada:} formular o que permanece em aberto, com quantificadores, domínio e critério de refutação.
+\item \textbf{Anterioridade:} buscar e registrar a busca antes de qualquer afirmação de novidade.
+\item \textbf{Registro e decisão:} atribuir identificador (CTRL, QST, CON, CEX), nível de evidência E0--E5 e decisão registrada (prosseguir, arquivar ou substituir).
+\end{enumerate}
+O Controle~\ref{ctrl:closed} e a questão QST-P02-001 (Seção~\ref{sec:questoes}) são a primeira aplicação completa do ciclo até a etapa 4.
+
+\subsection{Revisão bibliográfica}
+Combinar revisão histórica, busca sistemática, rastreamento de citações e leitura direta de demonstrações. Consultar MathSciNet, zbMATH, Scopus, Web of Science, arXiv e bibliotecas especializadas, conforme acesso. Registrar base, data, consulta, critérios de inclusão e exclusão, duplicatas, versões, páginas e resultados extraídos. Incluir resultados contrários às hipóteses. Cada entrada do arquivo \texttt{referencias.bib} traz status de conferência dos metadados. A bibliografia inicial não é uma revisão sistemática concluída.
+
+\subsection{Auditoria formal}
+Nos WP02--WP04, registrar $\Gamma\vdash P$ quando pertinente; nos demais, registrar premissas e conclusão em linguagem matemática usual. Verificar mensurabilidade, existência, unicidade, regularidade, integrabilidade, quantificadores, condições de convergência e domínio de validade. Examinar em particular trocas entre limite e integral, derivação e esperança, e ínfimo e esperança. A ausência de uma hipótese suficiente conhecida não demonstra automaticamente falsidade; é necessário verificar se ela é de fato indispensável ou se existe outra justificativa.
+
+\subsection{Contraexemplos e experimentação}
+Priorizar distribuições discretas, funções unidimensionais, redes lineares e modelos pequenos com solução analítica. Usar cálculo simbólico, precisão arbitrária ou intervalar quando necessário. Registrar sementes, versões, dados, parâmetros, tolerâncias, hardware e resultados negativos. Experimentos podem sugerir conjecturas ou verificar consequências, mas não substituem provas universais. Contraexemplos numéricos exigem certificação quando erros de arredondamento puderem alterar a conclusão \cite{higham}.
+
+\subsection{Escalabilidade}
+Distinguir tamanho amostral $m$, dimensão paramétrica $p$, iterações $T$, orçamento computacional $C_{\mathrm{comp}}$ e precisão numérica. Comparar métodos com dados, critérios e orçamento controlados. Resultados de impossibilidade devem explicitar o regime assintótico e a classe de algoritmos; experimentos finitos não demonstram impossibilidade para recursos ilimitados.
+
+\section{Pacotes de trabalho}
+\begin{longtable}{p{.09\textwidth}p{.43\textwidth}p{.39\textwidth}}
+\toprule WP & Escopo e atividades & Produtos e critérios de conclusão \\ \midrule\endhead
+00 & Protocolo científico, notação, infraestrutura, taxonomia e versionamento. & Protocolo aprovado, registros e testes de infraestrutura.\\
+01 & Reconstrução histórica e epistemológica; revisão bibliográfica contínua. & Mapa histórico, fichamentos e revisão crítica rastreável.\\
+02 & Lógica matemática, linguagem, axiomas, semântica e inferência \cite{enderton}. & Glossário e reconstrução dos resultados pertinentes.\\
+03 & Teoria dos conjuntos, cardinalidade, ZFC, hipótese do contínuo \cite{jech}. & Registro das condições axiomáticas e análise de cardinalidade.\\
+04 & Incompletude, consistência, independência; estudo de EMX. & Reconstrução das provas selecionadas e delimitação de aplicabilidade.\\
+05 & Computabilidade, decidibilidade, complexidade e aprendibilidade computacional. & Reduções, limites e classificação de problemas.\\
+06 & Informação algorítmica, Kolmogorov, Solomonoff e compressão. & Comparação de medidas de complexidade e paradigmas indutivos.\\
+07 & Fundamentos da indução e aprendizagem; paradigmas supervisionado, não supervisionado e autossupervisionado. & Definições comparadas e condições de sucesso.\\
+08 & SLT: PAC, ERM, VC, Rademacher, estabilidade, PAC-Bayes \cite{vapnik,mohri}. & Grafo de dependências e auditoria dos teoremas.\\
+09 & Probabilidade, estatística, teoria da medida, inferência e identificabilidade \cite{folland}. & Condições probabilísticas e análise de modelos amostrais.\\
+10 & Análise funcional, aproximação, expressividade e dimensionalidade \cite{devore}. & Relações entre aproximação e aprendibilidade.\\
+11 & Redes neurais: composição, ativação, convolução, atenção, normalização e conexões residuais \cite{goodfellow}. & Formalização de arquiteturas e propriedades.\\
+12 & Parametrização, simetrias, geometria, espaços quocientes e identificabilidade \cite{amari}. & Proposições, contraexemplos e critérios de invariância.\\
+13 & Otimização, dinâmica discreta e contínua, estabilidade e viés implícito \cite{nocedal}. & Resultados sobre trajetórias e seleção de soluções.\\
+14 & Generalização, interpolação, sobreparametrização, double descent e benign overfitting. & Comparação de limites e mecanismos explicativos.\\
+15 & Informação, representações latentes, suficiência e compressão \cite{cover}. & Auditoria das medidas informacionais e suas hipóteses.\\
+16 & Análise numérica, escalabilidade, condicionamento e limites computacionais. & Experimentos controlados e limites formalizados.\\
+17 & Auditoria transversal de falhas, lacunas e questões abertas. & Catálogo com evidências, dependências e status.\\
+18 & Formulações alternativas, quando justificadas. & Provas, modelos ou algoritmos comparados; ou decisão fundamentada de não prosseguir.\\
+19 & Consolidação, monografia, artigos e disseminação. & Documentação revisada, resultados reprodutíveis e manuscritos elegíveis.\\
+\bottomrule
+\end{longtable}
+
+\section{Dependências e governança}
+WP00 e WP01 sustentam todo o projeto. WP02--WP04 investigam fundamentos formais; WP05--WP06, fundamentos computacionais; WP07--WP10, aprendizagem e aproximação; WP11--WP16, aprendizagem profunda. WP17 e WP19 são transversais. WP18 depende da identificação de problemas suficientemente fundamentados. WP09 pode anteceder WP08 quando necessário. As relações são prioridades investigativas, não implicações lógicas. Cada dependência formal será registrada separadamente.
+
+\section{Taxonomia de problemas e evidências}
+\begin{longtable}{p{.12\textwidth}p{.78\textwidth}}
+\toprule Código & Categoria e critério \\ \midrule\endhead
+F00 & Notação: divergência simbólica sem necessariamente alterar o objeto.\\
+F01 & Ambiguidade conceitual: definição insuficientemente precisa.\\
+F02 & Hipótese implícita: condição relevante não explicitada.\\
+F03 & Incompatibilidade: premissas não simultaneamente satisfeitas no contexto.\\
+F04 & Erro de prova: inferência inválida.\\
+F05 & Resultado falso: contraexemplo satisfaz as premissas e viola a conclusão.\\
+F06 & Extrapolação: aplicação fora do domínio justificado.\\
+F07 & Insuficiência explicativa: resultado válido não caracteriza o fenômeno especificado.\\
+F08 & Não invariância: propriedade dependente de representação quando se reivindica caráter intrínseco.\\
+F09 & Não identificabilidade: observações não distinguem objetos relevantes.\\
+F10 & Instabilidade: sensibilidade a perturbações segundo métrica definida.\\
+F11 & Limitação numérica: precisão ou aproximação computacional.\\
+F12 & Limitação de recursos: tempo, memória ou processamento.\\
+F13 & Lacuna teórica: resultado necessário ainda não estabelecido.\\
+F14 & Questão aberta: solução não conhecida na literatura examinada.\\
+F15 & Independência axiomática: demonstrada relativamente a sistema formal especificado.\\
+F16 & Indecidibilidade algorítmica: inexistência de procedimento decisório geral na classe considerada.\\
+\bottomrule
+\end{longtable}
+F15 e F16 são limites formais, não erros matemáticos. Registrar evidências E0 (suspeita), E1 (bibliografia), E2 (experimento), E3 (formalização), E4 (prova ou contraexemplo) e E5 (verificação independente). Não constituem uma sequência obrigatória nem uma escala universal. Uma falha formal exige prova adequada; uma lacuna bibliográfica exige delimitação do levantamento. A taxonomia admite múltiplos rótulos: registrar como primário o defeito demonstrado mais diretamente e como secundários seus mecanismos ou consequências; divergências de classificação serão documentadas.
+
+\section{Rastreabilidade e validação}
+Cada registro terá identificador persistente (DEF, AXI, HIP, LEM, PRO, TEO, DEM, CON, CEX, CTRL, QST, FAL, LAC, EXP, DEC, REF), versão, fonte e página, notação original e unificada, premissas, conclusão, demonstração, dependências, domínio, status, evidências e avaliação de originalidade. Alterações serão registradas em Git. A verificação incluirá revisão manual independente quando viável, testes computacionais e formalização em Lean inicialmente limitada a lemas pequenos (por exemplo, o Controle~\ref{ctrl:curv}), após verificar a biblioteca existente. A IA será ferramenta auxiliar, nunca autoridade de validação. Resultados negativos e correções permanecerão no histórico.
+
+\section{Matriz de rastreabilidade}
+\begin{longtable}{llll}
+\toprule Questão & Eixo & WPs principais & Projeto \\ \midrule\endhead
+QP01 & EI1, EI2 & 02, 06, 07, 08 & P01\\
+QP02 & EI1, EI2 & 02, 03, 04, 09 & P01\\
+QP03 & EI1 & 03, 04, 05 & P01\\
+QP04 & EI1, EI3 & 05, 06, 08 & P01\\
+QP05 & EI2 & 08, 09, 10, 11, 17 & P01--P03\\
+QP06 & EI2 & 10, 11, 12 & P02\\
+QP07 & EI2 & 11, 12, 13 & P02\\
+QP08 & EI2 & 08, 13, 14, 15 & P03\\
+QP09 & EI3 & 05, 13, 16 & P01--P03\\
+QP10 & EI2, EI3 & 17, 18, 19 & P01--P03\\ \bottomrule
+\end{longtable}
+WP00, WP01, WP17 e WP19 são transversais. A matriz indica responsabilidade temática, não dependência lógica. Controles por projeto: P01, CTRL-002; P02, CTRL-001, CTRL-003 e CTRL-004; P03, CTRL-005.
+
+\section{Cronograma indicativo de 60 meses}
+\begin{longtable}{p{.20\textwidth}p{.30\textwidth}p{.41\textwidth}}
+\toprule Semestres & Foco & Marcos \\ \midrule\endhead
+1 & Exploração de P01--P03 restrita aos controles e às leituras-âncora; WP00 e WP01. & Protocolo, controles reproduzidos, seleção do núcleo em M6.\\
+2 & Núcleo selecionado; WPs sob demanda. & Auditoria, grafo de dependências e manuscrito de revisão.\\
+3--4 & Núcleo prioritário. & Investigação formal e meta de submissão original.\\
+5--6 & Projetos selecionados. & Extensão ou abertura de novo núcleo após avaliação.\\
+7--8 & WP16--WP18 sob demanda. & Limites e alternativas condicionais.\\
+9--10 & WP17--WP19. & Consolidação e continuidade.\\
+\bottomrule
+\end{longtable}
+Revisão semestral com decisão de continuar, reduzir, suspender ou substituir cada núcleo. Os 60 meses não são prazo obrigatório para obter teoremas.
+
+\subsection{Primeiros 90 dias}
+Semanas 1--2: protocolo, inventário da biblioteca, repositório e conferência dos metadados bibliográficos marcados ``a conferir''; Controle~\ref{ctrl:erm} como primeiro registro de teste do protocolo. Semanas 3--4: leitura dirigida de EMX e PAC computável. Semanas 5--6: não fechamento, Controles~\ref{ctrl:range} e~\ref{ctrl:closed}. Semanas 7--8: convergência uniforme e Controle~\ref{ctrl:uc}. Semanas 9--10: Controle~\ref{ctrl:curv} e leitura de Petersen et al.\ \cite{petersen}. Semanas 11--12: mapa de dependências e busca de anterioridade. Semana 13: relatório comparativo e decisão preliminar de prioridade.
+
+\subsection{Marcos e aceitação}\label{sec:marcos}
+\begin{longtable}{p{.12\textwidth}p{.78\textwidth}}
+\toprule Prazo & Entrega verificável \\ \midrule\endhead
+M1 & Protocolo versionado e repositório com estrutura e teste inicial; bibliografia com status de conferência.\\
+M3 & Cinco controles (CTRL-001 a CTRL-005) reproduzidos com provas, premissas e referências.\\
+M6 & Seleção de um núcleo intensivo se execução individual; duas questões ou conjecturas delimitadas e decisão registrada.\\
+M12 & Quinze resultados auditados com premissas, provas e dependências; grafo versionado; manuscrito de revisão pronto para submissão.\\
+M18 & Relatório de tentativas formais, resultados negativos e questões remanescentes.\\
+M24 & Meta de um resultado formal original e manuscrito submetido, condicionada à demonstração e à novidade.\\
+\bottomrule
+\end{longtable}
+Cada marco recebe status cumprido, parcial ou não cumprido, com evidência e justificativa. Resultado negativo pode ser cientificamente útil sem satisfazer uma meta de originalidade. A revisão independente não será marcada como realizada sem revisor identificado e registro de sua análise.
+
+\section{Infraestrutura e documentação}
+Utilizar Git, LaTeX, BibTeX, Python, uv, NumPy, SciPy, SymPy, mpmath e pytest; avaliar PyTorch, JAX, SageMath, Lean/Mathlib e Graphviz conforme necessidade. Inicialmente CPU será suficiente para os estudos mínimos. Não se pressupõe necessidade de GPUs.
+\begin{verbatim}
+axiom/
+  README.md, CHANGELOG.md, pyproject.toml, uv.lock
+  docs/ (plano_geral, protocolo, decisoes, relatorios)
+  bibliografia/ (referencias.bib, fichamentos, buscas)
+  fundamentos/ (notacao, definicoes, teoremas, provas)
+  auditoria/ (dependencias, falhas, lacunas)
+  projetos/P01_aprendibilidade/, P02_existencia/, P03_generalizacao/
+  controles/CTRL-001/ ... CTRL-005/
+  conjecturas/, contraexemplos/, resultados_formais/
+  verificacao_formal/
+  workpackages/   (subpastas wpNN/ criadas quando o WP for acionado)
+  experimentos/, src/, scripts/, tests/, results/
+  artigos/, monografia/
+\end{verbatim}
+Documentos iniciais: plano geral (00), protocolo científico (01), notação (02), mapa de dependências (03), registro de questões e conjecturas (04), protocolo bibliográfico (05), taxonomia (06) e diário científico (07). A monografia será cumulativa, organizada pelos projetos e eixos, com apêndices de provas e experimentos.
+
+\section{Publicações e produtos}
+Possíveis manuscritos: revisão crítica (meta M12); resultado formal original (meta M24); limites formais e comparação de paradigmas (18--30); representação, geometria ou dinâmica (24--42); resultados de generalização e escalabilidade (30--48); formulações alternativas (42--60); síntese e questões abertas (48--60). O recorte da revisão de M12 será definido pelo núcleo selecionado em M6 e condicionado à busca de anterioridade, distinto das revisões existentes \cite{berner,bartlett2021}. Recortes candidatos: auditoria das hipóteses de regularidade e mensurabilidade nos teoremas centrais da teoria estatística da aprendizagem (se P01); topologia, existência e orçamento paramétrico em classes de redes de tamanho fixo (se P02); limites e alcance das explicações da generalização (se P03). Submissões dependem de originalidade e maturidade, não do calendário. Considerar JMLR, Machine Learning, SIAM Journal on Mathematics of Data Science e periódicos de lógica ou matemática aplicada conforme a contribuição. Produtos permanentes incluem monografia, biblioteca de controles e contraexemplos, grafo de dependências e experimentos reprodutíveis.
+
+\section{Riscos e critérios de sucesso}
+Mitigar viés de confirmação por hipótese concorrente e controles positivos; escopo excessivo por seleção de núcleo em M6; redescoberta por busca de anterioridade; erros de prova por revisão independente; extrapolação experimental por critérios formais; perda documental por versionamento; metadados incorretos por conferência registrada no \texttt{.bib}. Priorizar relevância matemática, impacto, originalidade, viabilidade formal e experimental, sem transformar escores heurísticos em evidência.
+
+O sucesso é avaliado pelos marcos da Seção~\ref{sec:marcos}. O programa poderá contribuir ao identificar erro formal, insuficiência explicativa, aplicação inadequada, limite intrínseco ou formulação alternativa, ou mediante reconstrução crítica original sem confirmar falha. Não se reivindicará ausência universal de falhas com base em uma auditoria finita.
+
+\section{Princípios e decisões iniciais}
+Nenhuma teoria será aceita por autoridade ou rejeitada por dificuldade prática. Toda afirmação terá condições explícitas; toda transição será justificada; todo experimento será rastreável; toda reivindicação de novidade será precedida de revisão. Não se introduzirá complexidade desnecessária. A organização em 20 WPs e o horizonte de 60 meses são escolhas de planejamento revisáveis. Não foi estabelecida conexão original entre Gödel e redes profundas.
+
+\section{Registro de revisões}
+\textbf{v1.1.} Separação programa/projetos, antecipação top-down, controles operacionais, matriz de rastreabilidade, metas verificáveis, correções matemáticas e migração bibliográfica.
+
+\textbf{v1.2.} Resumo reescrito em torno de P01--P03; HC1--HC3 renomeados como eixos EI1--EI3, por não serem refutáveis; objetivos específicos vinculados aos projetos e reposicionados antes dos eixos; controles reunidos em seção própria, numerados CTRL-001 a CTRL-005 e acompanhados de prova; inclusão do CTRL-004 (não fechamento e divergência paramétrica), que exercita o fenômeno central do P02, distinto do CTRL-003 (imagem aberta da ativação); modelo de formulação de questões delimitadas; cronograma do semestre 1 descrito por projeto; recorte candidato para a revisão de M12; criação do \texttt{referencias.bib} com status de conferência por entrada; correção da referência de Agarwal et al.\ (ALT 2020) e inclusão de Rosser, Cohen (1963), Dudley e dos teoremas de aproximação universal; remoção de \verb|\nocite{*}|.
+
+\textbf{v1.2.1.} Revisão corretiva, preservando a estrutura. CTRL-002: domínio de $m$ e $\delta$, $\sigma$-álgebra discreta sobre $\Hc$ e distinção entre computabilidade do aprendiz e do risco populacional. CTRL-004: conclusão fortalecida para $\|\theta_n\|\to\infty$ e premissa precisada (extensão meromorfa e ordem dos polos, não apenas analiticidade). CTRL-005: mensurabilidade justificada pela constância do supremo. Modelo de formulação com definição de limite válido e de limite vácuo, quantificadores e modo de convergência explícitos. Nota terminológica sobre EMX sem pressupor erro dos autores. Convenção de notação para rótulos, saídas, escores e regra de decisão. Recorte da revisão de M12 vinculado a M6. Ciclo de investigação registrado como procedimento permanente. Inclusão da questão QST-P02-001 sobre $E_N(R)$, com cota superior $O(R^{-2})$ demonstrada, que mostra que a taxa $O(R^{-1})$ da construção original não é ótima. Plano aprovado como documento-base do programa.
+
+O plano é interno: equipe adicional, orçamento e compromissos institucionais não estão definidos. A prioridade P02 é provisória; a seleção definitiva ocorrerá em M6.
+
+\bibliographystyle{plainnat}
+\bibliography{referencias}
+\end{document}

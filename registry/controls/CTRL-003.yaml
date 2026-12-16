@@ -1,0 +1,23 @@
+id: CTRL-003
+type: CTRL
+title: 'Infimum not attained: open range of the activation'
+project: P02
+wps:
+- '10'
+status: done
+evidence: E4
+cycle_stage: record
+decision: proceed
+statement: For h_a(x)=sigma(ax) and S={(1,1)}, J(a)=(sigma(a)-1)^2 has infimum 0, not attained.
+refutation: A finite a with J(a)=0 or a strictly positive lower bound.
+premises:
+- logistic sigmoid
+- squared loss
+references:
+- petersen
+tests:
+- tests/test_ctrl_003_open_range.py
+plan_section: Controles operacionais
+history:
+- date: '2026-12-16'
+  note: registered at repository creation

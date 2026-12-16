@@ -1,0 +1,31 @@
+id: QST-P02-001
+type: QST
+title: Approximation rate of sigma' under a parameter budget
+project: P02
+wps:
+- '10'
+- '12'
+- '16'
+status: active
+evidence: E1
+cycle_stage: question
+decision: proceed
+anteriority: not_done
+novelty_claimed: false
+derived_from:
+- CTRL-004
+statement: 'E_N(R) = inf_{||theta||_2 <= R} ||Phi(theta) - sigma''||_inf on [-1,1]. Proven: E_N nonincreasing,
+  E_N(R)>0, E_N(R)->0, E_N(R) <= (1/96+o(1)) R^-2 (central difference).'
+refutation: 'For item 1: a sequence R_k -> infinity with E_2(R_k) R_k^2 -> 0.'
+open_items:
+- 'N=2: is E_2(R) >= c R^-2 for some c>0?'
+- Optimal rate as a function of N (higher-order stencils suggest O(R^-k))
+- Dependence on the parameter norm (l2 vs l-infinity, inner weights only)
+- Relation between parameter magnitude, conditioning, precision and computational cost (EI3)
+references:
+- petersen
+tests:
+- tests/test_qst_p02_001_rates.py
+history:
+- date: '2026-12-16'
+  note: registered at repository creation

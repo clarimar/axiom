@@ -1,0 +1,14 @@
+id: DEC-001
+type: DEC
+title: Approval of plan v1.2.1 as base document
+project: PROGRAM
+status: done
+evidence: E0
+decision: approved
+date: '2026-12-16'
+statement: Plan v1.2.1 approved as the base document of the AXIOM program; further planning changes go
+  to the operational protocols, not to the base document.
+references: []
+history:
+- date: '2026-12-16'
+  note: registered at repository creation

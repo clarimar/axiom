@@ -1,0 +1,25 @@
+id: CTRL-005
+type: CTRL
+title: Absence of uniform convergence for all measurable binary functions
+project: P03
+wps:
+- 08
+status: done
+evidence: E4
+cycle_stage: record
+decision: proceed
+statement: 'H = all measurable functions [0,1] -> {0,1}, uniform inputs, Y=0: sup_h |L_S(h)-L_D(h)| =
+  1 for every finite non-empty sample.'
+refutation: An admissible sample with supremum below 1.
+premises:
+- Lebesgue measure of finite sets is zero
+- zero-one loss
+notes: Measurability of the supremum follows from it being identically 1, not from attainment.
+references:
+- dudley
+tests:
+- tests/test_ctrl_005_uniform_convergence.py
+plan_section: Controles operacionais
+history:
+- date: '2026-12-16'
+  note: registered at repository creation

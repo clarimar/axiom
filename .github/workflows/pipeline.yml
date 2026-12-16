@@ -1,0 +1,48 @@
+name: pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - name: Validate registry
+        run: uv run axiom validate
+      - name: Program-level tests
+        run: uv run pytest -q -m "not P01 and not P02 and not P03"
+      - name: Tests per project
+        run: |
+          for p in P01 P02 P03; do
+            echo "::group::$p"
+            uv run pytest -q -m "$p"
+            echo "::endgroup::"
+          done
+      - name: Status report
+        run: uv run axiom report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: build/report.md
+
+  plan-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy bibliography next to the plan
+        run: cp bibliography/referencias.bib docs/plan/
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: AXIOM_plano_geral_v1.2.1.tex
+          working_directory: docs/plan
+          extra_system_packages: ""
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan-pdf
+          path: docs/plan/AXIOM_plano_geral_v1.2.1.pdf

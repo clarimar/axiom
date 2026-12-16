@@ -1,0 +1,25 @@
+id: CTRL-001
+type: CTRL
+title: Non-invariance of curvature under reparametrization
+project: P02
+wps:
+- '12'
+status: done
+evidence: E4
+cycle_stage: record
+decision: proceed
+statement: For f(x;a,b)=abx and S={(1,1)}, J=(ab-1)^2/2 has minimizers on ab=1 (two branches); at (c,1/c)
+  the Hessian is [[c^-2,1],[1,c^2]] with eigenvalues 0 and c^2+c^-2.
+refutation: A point of the hyperbola where the Hessian differs from the stated expression.
+premises:
+- squared loss
+- single sample (1,1)
+- c != 0
+references:
+- dinh
+tests:
+- tests/test_ctrl_001_curvature.py
+plan_section: Controles operacionais
+history:
+- date: '2026-12-16'
+  note: registered at repository creation

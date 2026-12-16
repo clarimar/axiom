@@ -1,0 +1,33 @@
+[project]
+name = "axiom"
+version = "0.1.0"
+description = "AXIOM: mathematical foundations and limits of learning (research program)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "sympy>=1.12",
+    "mpmath>=1.3",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+axiom = "axiom.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/axiom"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "P01: tests attached to project P01",
+    "P02: tests attached to project P02",
+    "P03: tests attached to project P03",
+]

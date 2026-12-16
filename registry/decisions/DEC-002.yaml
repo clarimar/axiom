@@ -1,0 +1,15 @@
+id: DEC-002
+type: DEC
+title: Repository organization
+project: PROGRAM
+status: done
+evidence: E0
+decision: approved
+date: '2026-12-16'
+statement: Single private repository (clarimar/axiom) with P01-P03 as folders, a per-project pipeline
+  and a general pipeline. Code, file names and README in English; plan and protocols in Portuguese. Anteriority
+  search gates novelty claims, not investigation.
+references: []
+history:
+- date: '2026-12-16'
+  note: registered at repository creation
