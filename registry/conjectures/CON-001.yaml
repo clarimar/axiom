@@ -25,7 +25,9 @@ premises:
 - logistic sigmoid
 open_items:
 - Prove Lemma A (QST-P02-002); this completes the proof
-- Certify the LP lower end of the C* interval with a dual certificate
+- 'Certify C*: lower end by an exact dual (de la Vallee Poussin) certificate in interval arithmetic; upper
+  end by interval evaluation of the residual with a certified Lipschitz bound'
+- Anteriority search before any novelty claim
 notes: 'Evidence: projects/P02_existence/notes/QST-P02-001_experiment-1.md'
 references:
 - petersen
@@ -39,6 +41,8 @@ history:
 - date: '2026-12-16'
   note: lower bound reduced to Lemma A; Lemmas 4 (independence) and 5 (symmetry) proven; full-basis LP
     confirms symmetry numerically
+- date: '2026-12-16'
+  note: 'external review: Lemmas 1-5 and Proposition 2 pending audit; evidence levels unchanged'
 tests:
 - tests/test_con_001_upper_bound.py
 dependencies:

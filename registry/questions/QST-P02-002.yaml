@@ -19,10 +19,18 @@ statement: 'Lemma A: if ||theta_k|| -> infinity and ||Phi(theta_k) - sigma''||_i
   bias -> 0, c1 + c2 -> 0, c0 -> 0 (merging pair centered at the identity).'
 refutation: A sequence with ||Phi(theta_k) - sigma'|| -> 0 that violates any of the stated limits.
 open_items:
-- Classify sup-norm limits on [-1,1] of two-neuron sigmoid networks with diverging parameters (merging
-  pairs, steep neurons, saturating neurons)
-- Show only the merging pair centered at w=1, b=0 can converge to sigma' (pole matching handles this family)
-- Check whether Petersen-Raslan-Voigtlaender already contains the classification
+- A.1 Normalize parameter symmetries (permutation; sign flip via sigma(-z)=1-sigma(z), which changes c0
+  and the norm)
+- A.2 Exclude bounded sequences (CTRL-004)
+- A.3 Exclude polynomial limits (inner weights -> 0 with amplified outer weights)
+- A.4 Exclude exponential limits (saturating neurons with amplification)
+- A.5 Exclude limits with abrupt transitions (inner weights -> infinity)
+- A.6 Classify divergent cancellations (both neurons diverging together)
+- A.7 Necessity of merging of the inner parameters
+- A.8 Identification of the limit configuration by pole matching
+- A.9 Quantitative control |Delta_k| = O(eps_k + h_k^2) (done in Proposition 2 given A.1-A.8; audit pending)
+- 'Literature: does Petersen-Raslan-Voigtlaender characterize the closure, cover the logistic sigmoid,
+  width two, simultaneous divergence, quantitative bounds?'
 notes: 'Evidence E2: every optimum of experiment 1 has this form. With Lemma A, CON-001 follows (derivation,
   Proposition 2).'
 references:
@@ -30,3 +38,5 @@ references:
 history:
 - date: '2026-12-16'
   note: registered as the single missing step of the lower bound for CON-001
+- date: '2026-12-16'
+  note: decomposed into A.1-A.9 following external review
