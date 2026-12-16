@@ -26,8 +26,12 @@ references:
 - petersen
 tests:
 - tests/test_qst_p02_001_rates.py
+- tests/test_con_001_upper_bound.py
 history:
 - date: '2026-12-16'
   note: registered at repository creation
 - date: '2026-12-16'
   note: 'experiment 1: optimal constant ~4800x below 1/96 with the same R^-2 order; registered CON-001'
+- date: '2026-12-16'
+  note: 'derivation written: limsup R^2 E_2(R) <= C* in [2.1651e-6, 2.1806e-6], improving the plan''s
+    constant 1/96'

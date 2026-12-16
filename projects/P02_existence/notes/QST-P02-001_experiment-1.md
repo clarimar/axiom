@@ -41,12 +41,11 @@ beta ~ 0.025281, and 7 alternation points.
 
 Consistency with the optimizer: c0 n^2 = 0.02528 at R = 64 matches beta; R^2 E_2 ->
 2.21e-06 is within about 2 % of C* (the optimizer is a local method; the residual gap
-is not explained yet).
+was later explained as a finite-R effect; see the derivation).
 
 ## Status and next steps
 
-- Upper bound with constant C*: provable from the expansion above; write the proof
-  with an explicit O(n^-4) remainder (derivation file `derivations/QST-P02-001.md`).
+- Upper bound with constant C*: proven in `derivations/QST-P02-001.md` (2026-12-16).
 - Registered conjecture CON-001: R^2 E_2(R) -> C*. The numerics found no configuration
   beating the symmetric ansatz, but SLSQP is local; this is not evidence of optimality
   beyond E2.
