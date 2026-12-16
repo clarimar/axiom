@@ -1,0 +1,35 @@
+id: CON-001
+type: CON
+title: Sharp asymptotic constant for E_2(R)
+project: P02
+wps:
+- '10'
+- '12'
+status: active
+evidence: E2
+cycle_stage: question
+decision: proceed
+anteriority: not_done
+novelty_claimed: false
+derived_from:
+- QST-P02-001
+- CTRL-004
+statement: R^2 E_2(R) -> C* as R -> infinity, where C* = (1/2) min_{alpha,delta,beta} || sigma'''/6 +
+  alpha x sigma'' + delta sigma' + beta ||_{inf,[-1,1]} ~ 2.1651e-06.
+refutation: A sequence R_k -> infinity and parameters with ||theta_k|| <= R_k and R_k^2 ||Phi(theta_k)
+  - sigma'||_inf <= c < C* (upper side), or liminf R^2 E_2(R) < C* proven (lower side fails).
+premises:
+- N = 2, Euclidean parameter norm
+- sup norm on [-1,1]
+- logistic sigmoid
+open_items:
+- Prove the upper bound E_2(R) <= (C*+o(1)) R^-2 with explicit remainder
+- Prove any lower bound E_2(R) >= c R^-2
+- Can asymmetric configurations beat the symmetric ansatz?
+- Explain the ~2% gap between optimizer and C*
+notes: 'Evidence: projects/P02_existence/notes/QST-P02-001_experiment-1.md'
+references:
+- petersen
+history:
+- date: '2026-12-16'
+  note: registered from experiment 1 of QST-P02-001; evidence E2 (numerical)

@@ -8,7 +8,7 @@ wps:
 - '16'
 status: active
 evidence: E1
-cycle_stage: question
+cycle_stage: variation
 decision: proceed
 anteriority: not_done
 novelty_claimed: false
@@ -18,7 +18,7 @@ statement: 'E_N(R) = inf_{||theta||_2 <= R} ||Phi(theta) - sigma''||_inf on [-1,
   E_N(R)>0, E_N(R)->0, E_N(R) <= (1/96+o(1)) R^-2 (central difference).'
 refutation: 'For item 1: a sequence R_k -> infinity with E_2(R_k) R_k^2 -> 0.'
 open_items:
-- 'N=2: is E_2(R) >= c R^-2 for some c>0?'
+- 'N=2: is E_2(R) >= c R^-2 for some c>0? Experiment 1 suggests R^2 E_2(R) -> C* ~ 2.17e-06 (CON-001)'
 - Optimal rate as a function of N (higher-order stencils suggest O(R^-k))
 - Dependence on the parameter norm (l2 vs l-infinity, inner weights only)
 - Relation between parameter magnitude, conditioning, precision and computational cost (EI3)
@@ -29,3 +29,5 @@ tests:
 history:
 - date: '2026-12-16'
   note: registered at repository creation
+- date: '2026-12-16'
+  note: 'experiment 1: optimal constant ~4800x below 1/96 with the same R^-2 order; registered CON-001'
