@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 - 2026-12-16
+
+- Document 01, scientific protocol (`docs/protocols/01_protocolo_cientifico.tex`); built by `make docs` and CI.
+- `bibliography/searches/` for anteriority search logs.
+
 ## 0.1.0 - 2026-12-16
 
 - Repository created from plan v1.2.1 (DEC-001, DEC-002).

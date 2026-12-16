@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry,longtable,booktabs,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\geometry{margin=2.5cm}
+\hypersetup{hidelinks}
+
+\title{AXIOM -- Documento 01\\\large Protocolo científico}
+\author{Clarimar José Coelho\\PUC Goiás -- Escola Politécnica e de Artes}
+\date{Dezembro de 2026 -- Versão 1.0}
+
+\begin{document}
+\maketitle
+
+\section{Objetivo e escopo}
+Este protocolo fixa as regras operacionais do programa AXIOM: o ciclo de investigação, o formato dos registros, os níveis de evidência, a busca de anterioridade, a auditoria de teoremas, a verificação computacional e o fluxo de versionamento. Ele implementa o plano geral v1.2.1 (DEC-001) e prevalece sobre ele em questões operacionais; não altera objetivos, eixos nem projetos. As regras marcadas \textbf{[V]} são verificadas automaticamente por \texttt{axiom validate} e pela pipeline do repositório \texttt{clarimar/axiom}.
+
+\section{Ciclo de investigação}
+Todo resultado auditado percorre as etapas abaixo. O campo \texttt{cycle\_stage} do registro indica a etapa atual \textbf{[V]}. Etapas podem ser revisitadas; o histórico do registro guarda cada passagem.
+
+\begin{longtable}{p{.17\textwidth}p{.37\textwidth}p{.38\textwidth}}
+\toprule Etapa & Entrada e atividade & Critério de conclusão \\ \midrule\endhead
+\texttt{control} & Resultado conhecido, com referência. Escrever enunciado e critério de refutação. & Enunciado com quantificadores, domínio e refutação explícitos.\\
+\texttt{reconstruction} & Escrever a prova completa em \texttt{projects/Pnn/derivations/<ID>.tex} ou \texttt{.md}. & Toda premissa usada listada em \texttt{premises}; dependências registradas; teste executável, quando houver conteúdo calculável.\\
+\texttt{variation} & Testar fortalecimentos (taxas, constantes, quantificadores, modo de convergência) e enfraquecimentos de premissas. & Cada variação registrada como resultado, contraexemplo ou questão; nenhuma variação abandonada sem nota.\\
+\texttt{question} & Formular o que permanece aberto. & Registro QST ou CON com refutação e \texttt{derived\_from}.\\
+\texttt{anteriority} & Busca bibliográfica no nível exigido (Seção~\ref{sec:anterioridade}). & Busca registrada em \texttt{bibliography/searches/}.\\
+\texttt{record} & Atribuir evidência e decisão. & \texttt{evidence} e \texttt{decision} preenchidos; entrada no histórico.\\
+\bottomrule
+\end{longtable}
+
+\section{Registros}
+\subsection{Tipos e identificadores}
+Cada objeto controlado é um arquivo YAML em \texttt{registry/<pasta>/<ID>.yaml}, com nome de arquivo igual ao identificador \textbf{[V]}.
+
+\begin{longtable}{p{.12\textwidth}p{.22\textwidth}p{.58\textwidth}}
+\toprule Tipo & Formato do ID & Uso \\ \midrule\endhead
+CTRL & \texttt{CTRL-nnn} & Controle: resultado conhecido usado para testar o protocolo.\\
+QST & \texttt{QST-Pnn-nnn} & Questão delimitada, aberta ou em investigação, vinculada a um projeto.\\
+CON & \texttt{CON-nnn} & Conjectura: enunciado que se acredita verdadeiro, ainda sem prova.\\
+CEX & \texttt{CEX-nnn} & Contraexemplo construído e verificado.\\
+DEC & \texttt{DEC-nnn} & Decisão do programa (aprovação, seleção de núcleo, arquivamento).\\
+\bottomrule
+\end{longtable}
+Os demais identificadores do plano (DEF, LEM, TEO etc.) são usados dentro das derivações e só ganham registro próprio quando forem reutilizados por mais de um registro.
+
+\subsection{Campos}
+Obrigatórios para todos \textbf{[V]}: \texttt{id}, \texttt{type}, \texttt{title}, \texttt{project}, \texttt{status}, \texttt{evidence}, \texttt{statement}. Adicionais por tipo \textbf{[V]}:
+\begin{itemize}
+\item CTRL: \texttt{cycle\_stage}, \texttt{refutation}, \texttt{premises}, \texttt{references}, \texttt{tests};
+\item QST e CON: \texttt{cycle\_stage}, \texttt{refutation}, \texttt{derived\_from}, \texttt{anteriority};
+\item CEX: \texttt{cycle\_stage}, \texttt{premises}, \texttt{tests};
+\item DEC: \texttt{decision}, \texttt{date}.
+\end{itemize}
+Toda chave em \texttt{references} deve existir em \texttt{referencias.bib}; toda entrada de \texttt{derived\_from} e \texttt{dependencies} deve ser um registro existente; todo arquivo em \texttt{tests} deve existir \textbf{[V]}. Todo registro tem \texttt{history}, com data e nota a cada mudança de etapa, evidência ou decisão. Novos registros são criados com \texttt{axiom new}.
+
+\subsection{Estado e decisão}
+\texttt{status}: \texttt{draft} (em redação), \texttt{active} (em investigação), \texttt{done} (concluído), \texttt{archived} (encerrado sem continuidade). \texttt{decision}: \texttt{pending}, \texttt{proceed}, \texttt{archive}, \texttt{replace}, \texttt{approved} \textbf{[V]}. Arquivar não apaga: o registro permanece com a justificativa.
+
+\section{Níveis de evidência}
+\begin{longtable}{p{.08\textwidth}p{.30\textwidth}p{.54\textwidth}}
+\toprule Nível & Significado & Critério mínimo \\ \midrule\endhead
+E0 & Suspeita & Enunciado registrado, sem suporte.\\
+E1 & Bibliografia & Fonte identificada com página ou seção.\\
+E2 & Experimento & Teste ou experimento reprodutível consistente com o enunciado.\\
+E3 & Formalização & Enunciado preciso, premissas completas, esboço de prova.\\
+E4 & Prova ou contraexemplo & Prova completa na derivação, revisada pelo autor.\\
+E5 & Verificação independente & E4 revisada por pessoa identificada em \texttt{independent\_reviewer} \textbf{[V]}, ou formalizada em Lean.\\
+\bottomrule
+\end{longtable}
+Os níveis não formam sequência obrigatória: um resultado pode passar de E0 a E4 diretamente. Verificação por IA não eleva o nível a E5.
+
+\section{Busca de anterioridade}\label{sec:anterioridade}
+A busca de anterioridade controla afirmações, não o trabalho: investigação, reconstrução e tentativas de prova não dependem dela. O campo \texttt{anteriority} registra o nível realizado.
+\begin{longtable}{p{.12\textwidth}p{.20\textwidth}p{.30\textwidth}p{.28\textwidth}}
+\toprule Nível & Valor no registro & Quando é exigido & Conteúdo \\ \midrule\endhead
+A0 & \texttt{not\_applicable} & Controles e reconstruções de resultados conhecidos. & Nenhum.\\
+A1 & \texttt{quick} & Recomendado antes de investir mais de cerca de duas semanas numa questão. & Citações da referência-âncora, arXiv e MathSciNet por palavras-chave, revisões recentes.\\
+A2 & \texttt{systematic} & Obrigatório antes de declarar novidade, submeter manuscrito ou selecionar núcleo em M6. & Protocolo bibliográfico completo (documento 05).\\
+\bottomrule
+\end{longtable}
+Um registro com \texttt{novelty\_claimed: true} exige \texttt{anteriority: systematic} \textbf{[V]}. Se a busca revelar que o resultado é conhecido, o registro passa a reconstrução independente, com a referência acrescentada; o trabalho não se perde.
+
+Cada busca A1 ou A2 é salva em \texttt{bibliography/searches/<ID>\_<data>.md} com: bases consultadas, data, consultas exatas, critérios de inclusão, resultados relevantes com chave bibliográfica e conclusão.
+
+\section{Auditoria de teoremas}
+Ao reconstruir ou usar um resultado, verificar e registrar:
+\begin{enumerate}
+\item quantificadores e sua ordem; dependência de constantes em relação a parâmetros;
+\item domínio de validade e espaços envolvidos (mensuráveis, métricos, topológicos);
+\item mensurabilidade de funções, eventos e supremos usados;
+\item existência e unicidade de objetos supostos (minimizadores, limites, esperanças);
+\item trocas entre limite e integral, derivada e esperança, ínfimo e esperança;
+\item hipóteses de regularidade efetivamente usadas na prova, distintas das enunciadas;
+\item notação original da fonte e notação unificada (documento 02);
+\item rótulos da taxonomia F00--F16, quando um defeito for encontrado: um primário e, se necessário, secundários.
+\end{enumerate}
+A ausência de uma hipótese suficiente conhecida não demonstra falsidade; antes de rotular F05, exige-se contraexemplo que satisfaça todas as premissas.
+
+\section{Verificação computacional}
+\begin{itemize}
+\item Testes ficam em \texttt{tests/}, com o marcador do projeto (\texttt{P01}, \texttt{P02}, \texttt{P03}); testes do programa ficam sem marcador.
+\item Testes verificam consequências calculáveis de uma prova; não substituem a prova. Um teste numérico que passa sustenta no máximo E2.
+\item Usar cálculo simbólico (SymPy) ou precisão arbitrária (mpmath) quando a conclusão depender de constantes ou de cancelamentos; registrar a precisão usada.
+\item Experimentos aleatórios usam semente fixa no código.
+\item Uma aproximação do supremo numa malha é uma estimativa inferior; quando o enunciado for uma cota superior, o teste deve comparar com margem ou usar argumento analítico.
+\end{itemize}
+
+\section{Versionamento e pipeline}
+\begin{itemize}
+\item O ramo \texttt{main} deve sempre passar na pipeline: validação do registro, testes por projeto, relatório e compilação dos documentos.
+\item Mensagens de commit começam pelo identificador afetado, quando houver: \texttt{[QST-P02-001] lower bound attempt via ...}.
+\item Trabalho exploratório longo pode ficar num ramo próprio (\texttt{qst-p02-001}), integrado a \texttt{main} quando a pipeline passar.
+\item Resultados negativos e correções não são apagados do histórico; um registro corrigido recebe nota em \texttt{history}.
+\item Documentos (plano, protocolos) mudam de versão só por decisão registrada (DEC); correções tipográficas não exigem DEC.
+\item Material que não deve ir para o Git (PDFs de artigos, anotações manuscritas, PDFs compilados) fica na pasta \texttt{axiom} do Dropbox.
+\end{itemize}
+
+\section{Revisão independente e uso de IA}
+A revisão independente é registrada com o nome do revisor, a data e o escopo revisado. Ferramentas de IA podem propor provas, verificações e textos, mas toda afirmação que entra num registro com nível E3 ou superior deve ter sido verificada pelo pesquisador. Contribuições de IA relevantes para um resultado são mencionadas no histórico do registro.
+
+\section{Registro de teste: CTRL-002}
+O controle CTRL-002 (ERM em classe finita) é o primeiro registro conduzido por este protocolo. Estado: \texttt{cycle\_stage: record}, evidência E4, anterioridade A0 (resultado conhecido \cite{shalev}), teste \texttt{tests/test\_ctrl\_002\_finite\_erm.py}. A etapa \texttt{variation} deixou uma distinção registrada no próprio controle: a computabilidade do aprendiz exige representação efetiva de $\mathcal H$, e a do risco populacional exige também representação efetiva de $\mathcal D$. Essa distinção alimenta o P01.
+
+\bibliographystyle{plainnat}
+\bibliography{referencias}
+\end{document}

@@ -8,7 +8,8 @@ Research program led by Clarimar José Coelho (PUC Goiás). Base document:
 
 | Path | Content |
 |---|---|
-| `docs/plan/` | Base plan (LaTeX). Protocols go to `docs/protocols/`. |
+| `docs/plan/` | Base plan (LaTeX). |
+| `docs/protocols/` | Operational protocols: `01_protocolo_cientifico.tex` (research cycle, records, evidence, anteriority, audit, versioning). |
 | `bibliography/referencias.bib` | Single bibliography; each entry carries a verification status comment. |
 | `registry/` | One YAML record per controlled object: `controls/` (CTRL), `questions/` (QST), `conjectures/` (CON), `counterexamples/` (CEX), `decisions/` (DEC). |
 | `projects/P01_learnability/`, `P02_existence/`, `P03_generalization/` | Notes, derivations and experiments of each anchor project. |

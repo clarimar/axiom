@@ -31,18 +31,25 @@ jobs:
           name: report
           path: build/report.md
 
-  plan-pdf:
+  documents-pdf:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Copy bibliography next to the plan
-        run: cp bibliography/referencias.bib docs/plan/
+      - name: Copy bibliography next to the documents
+        run: |
+          cp bibliography/referencias.bib docs/plan/
+          cp bibliography/referencias.bib docs/protocols/
       - uses: xu-cheng/latex-action@v3
         with:
           root_file: AXIOM_plano_geral_v1.2.1.tex
           working_directory: docs/plan
-          extra_system_packages: ""
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: 01_protocolo_cientifico.tex
+          working_directory: docs/protocols
       - uses: actions/upload-artifact@v4
         with:
-          name: plan-pdf
-          path: docs/plan/AXIOM_plano_geral_v1.2.1.pdf
+          name: documents-pdf
+          path: |
+            docs/plan/AXIOM_plano_geral_v1.2.1.pdf
+            docs/protocols/01_protocolo_cientifico.pdf

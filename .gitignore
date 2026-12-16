@@ -17,3 +17,5 @@ results/*
 *.synctex.gz
 docs/plan/referencias.bib
 docs/plan/*.pdf
+docs/protocols/referencias.bib
+docs/protocols/*.pdf
