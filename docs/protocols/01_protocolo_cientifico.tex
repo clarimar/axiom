@@ -11,7 +11,7 @@
 
 \title{AXIOM -- Documento 01\\\large Protocolo científico}
 \author{Clarimar José Coelho\\PUC Goiás -- Escola Politécnica e de Artes}
-\date{Dezembro de 2026 -- Versão 1.0}
+\date{Dezembro de 2026 -- Versão 1.1}
 
 \begin{document}
 \maketitle
@@ -44,6 +44,7 @@ QST & \texttt{QST-Pnn-nnn} & Questão delimitada, aberta ou em investigação, v
 CON & \texttt{CON-nnn} & Conjectura: enunciado que se acredita verdadeiro, ainda sem prova.\\
 CEX & \texttt{CEX-nnn} & Contraexemplo construído e verificado.\\
 DEC & \texttt{DEC-nnn} & Decisão do programa (aprovação, seleção de núcleo, arquivamento).\\
+CERT & \texttt{CERT-nnn} & Demonstração assistida por computador: código, certificado, commit de referência, base computacional de confiança, comando de reprodução e lista de auditoria (DEC-003).\\
 \bottomrule
 \end{longtable}
 Os demais identificadores do plano (DEF, LEM, TEO etc.) são usados dentro das derivações e só ganham registro próprio quando forem reutilizados por mais de um registro.
@@ -54,7 +55,8 @@ Obrigatórios para todos \textbf{[V]}: \texttt{id}, \texttt{type}, \texttt{title
 \item CTRL: \texttt{cycle\_stage}, \texttt{refutation}, \texttt{premises}, \texttt{references}, \texttt{tests};
 \item QST e CON: \texttt{cycle\_stage}, \texttt{refutation}, \texttt{derived\_from}, \texttt{anteriority};
 \item CEX: \texttt{cycle\_stage}, \texttt{premises}, \texttt{tests};
-\item DEC: \texttt{decision}, \texttt{date}.
+\item DEC: \texttt{decision}, \texttt{date};
+\item CERT: \texttt{derived\_from}, \texttt{code}, \texttt{certificate}, \texttt{commit}, \texttt{trusted\_base}, \texttt{reproduction}, \texttt{audit}, \texttt{tests}. Um CERT só atinge E4 quando todos os itens de auditoria estão \texttt{passed} ou \texttt{automated} \textbf{[V]}.
 \end{itemize}
 Toda chave em \texttt{references} deve existir em \texttt{referencias.bib}; toda entrada de \texttt{derived\_from} e \texttt{dependencies} deve ser um registro existente; todo arquivo em \texttt{tests} deve existir \textbf{[V]}. Todo registro tem \texttt{history}, com data e nota a cada mudança de etapa, evidência ou decisão. Novos registros são criados com \texttt{axiom new}.
 

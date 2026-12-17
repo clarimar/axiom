@@ -92,6 +92,8 @@ TEMPLATES = {
     "CON": {"cycle_stage": "question", "refutation": "", "derived_from": [], "anteriority": "not_done"},
     "CEX": {"cycle_stage": "reconstruction", "premises": [], "tests": []},
     "DEC": {"decision": "pending", "date": dt.date.today().isoformat()},
+    "CERT": {"derived_from": [], "code": "", "certificate": "", "commit": "", "trusted_base": [],
+             "reproduction": "", "audit": [], "tests": []},
 }
 
 

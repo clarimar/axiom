@@ -28,3 +28,12 @@ def test_unknown_bibliography_key_is_rejected():
     others = [r for r in records if r.id != ctrl.id]
     report = reg.validate(others + [ctrl])
     assert any("no_such_key" in e for e in report.errors)
+
+
+def test_cert_cannot_reach_e4_with_pending_audit():
+    records = reg.load_records()
+    cert = copy.deepcopy(next(r for r in records if r.id == "CERT-001"))
+    cert.data["evidence"] = "E4"
+    others = [r for r in records if r.id != cert.id]
+    report = reg.validate(others + [cert])
+    assert any("E4/E5 requires every audit item" in e for e in report.errors)

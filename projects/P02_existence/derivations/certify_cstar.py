@@ -84,6 +84,7 @@ def certify_upper(params=PARAMS, tol=TOL, max_boxes=5_000_000, max_depth=60):
     best_lo = arb(0)
     boxes = 0
     deepest = 0
+    covered = Fraction(0)  # AUD-C07: total length of discarded (certified) boxes
     while stack:
         lo, hi, depth = stack.pop()
         boxes += 1
@@ -99,10 +100,13 @@ def certify_upper(params=PARAMS, tol=TOL, max_boxes=5_000_000, max_depth=60):
         xI = arb(fmpq(m.numerator, m.denominator), rad)
         enc = rm + drho(xI, a, d) * arb(0, rad)
         if abs(enc).upper() <= (best_lo + tol_a).lower():
+            covered += hi - lo
             continue
         stack += [(lo, m, depth + 1), (m, hi, depth + 1)]
+    if covered != 2:  # AUD-C07: certified boxes must tile [-1, 1] exactly
+        raise RuntimeError(f"coverage {covered} != 2")
     U = (best_lo + tol_a).upper()
-    return {"upper_bound_m": arb(U).str(15), "boxes": boxes, "max_depth": deepest,
+    return {"covered_length": str(covered), "upper_bound_m": arb(U).str(15), "boxes": boxes, "max_depth": deepest,
             "best_point_value": best_lo.str(15), "tol": str(tol)}
 
 
@@ -132,6 +136,8 @@ def cofactor_bound(points: list[Fraction]) -> arb:
         ys.append((-1) ** i * det3(mat))
     num = abs(sum(y * f for y, f in zip(ys, fvals)))
     den = sum(abs(y) for y in ys)
+    if not den.lower() > 0:  # AUD-C03
+        raise ValueError("cofactor weights not certified nonzero for these points")
     return num / den
 
 
@@ -158,11 +164,36 @@ def certify_lower(points=None):
     points = extremal_points() if points is None else points
     best, best_set = arb(0), None
     for subset in itertools.combinations(points, 4):
-        lb = cofactor_bound(list(subset))
+        try:
+            lb = cofactor_bound(list(subset))
+        except ValueError:  # degenerate subset (e.g. symmetric pairs): weights vanish
+            continue
         if lb.lower() > best.lower():
             best, best_set = lb, subset
     return {"points": [str(p) for p in best_set], "lower_bound_m": arb(best.lower()).str(15),
             "candidate_points": [str(p) for p in points]}
+
+
+def _round_down(x: arb, digits: int) -> str:
+    v = Fraction(x.mid().str(40, radius=False))
+    scale = Fraction(10) ** (-(len(str(int(1 / v))) + digits - 1))
+    out = (v // scale) * scale
+    assert arb(fmpq(out.numerator, out.denominator)) <= x
+    return f"{float(out):.{digits}e}"
+
+
+def _round_up(x: arb, digits: int) -> str:
+    v = Fraction(x.mid().str(40, radius=False))
+    scale = Fraction(10) ** (-(len(str(int(1 / v))) + digits - 1))
+    out = -((-v) // scale) * scale
+    assert arb(fmpq(out.numerator, out.denominator)) >= x
+    return f"{float(out):.{digits}e}"
+
+
+def _versions():
+    import platform
+    import flint
+    return {"python": platform.python_version(), "python-flint": flint.__version__}
 
 
 def main():
@@ -176,6 +207,9 @@ def main():
         "lower": low,
         "upper": {**up, "params": {k: str(v) for k, v in PARAMS.items()}},
         "C_star_interval": [(lo_m / 2).str(12), (up_m / 2).str(12)],
+        # AUD-C09: decimal endpoints rounded outward from the certified balls
+        "C_star_published": [_round_down((lo_m / 2).lower(), 9), _round_up((up_m / 2).upper(), 9)],
+        "dependencies": _versions(),
     }
     OUT.write_text(json.dumps(cert, indent=2))
     print(json.dumps(cert, indent=2))

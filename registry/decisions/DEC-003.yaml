@@ -1,0 +1,15 @@
+id: DEC-003
+type: DEC
+title: Add record type CERT for computer-assisted proofs
+project: PROGRAM
+status: done
+evidence: E0
+decision: approved
+date: '2026-12-16'
+statement: New record type CERT (registry/certificates/) for computer-assisted proofs, with code, certificate,
+  reference commit, trusted computing base, reproduction command and an audit checklist. A CERT reaches
+  E4 only when every audit item is passed or automated (validator rule). Protocol 01 updated to v1.1.
+references: []
+history:
+- date: '2026-12-16'
+  note: following external review of CERT-001

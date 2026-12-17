@@ -45,6 +45,8 @@ history:
 - date: '2026-12-16'
   note: 'C* certified in Arb ball arithmetic: cofactor (de la Vallee Poussin) lower bound and branch-and-bound
     upper bound; relative width 2.3e-7'
+- date: '2026-12-16'
+  note: numerical value of C* now recorded as CERT-001
 tests:
 - tests/test_con_001_upper_bound.py
 - tests/test_con_001_cstar_certificate.py

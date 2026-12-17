@@ -31,6 +31,7 @@ TYPES = {
     "CON": "conjectures",
     "CEX": "counterexamples",
     "DEC": "decisions",
+    "CERT": "certificates",
 }
 
 # Research cycle (plan, section "Ciclo de investigacao").
@@ -48,7 +49,7 @@ STATUSES = ["draft", "active", "done", "archived"]
 DECISIONS = ["pending", "proceed", "archive", "replace", "approved"]
 ANTERIORITY = ["not_applicable", "not_done", "quick", "systematic"]
 
-ID_PATTERN = re.compile(r"^(CTRL|CEX|CON|DEC)-\d{3}$|^QST-P0[1-3]-\d{3}$")
+ID_PATTERN = re.compile(r"^(CTRL|CEX|CON|DEC|CERT)-\d{3}$|^QST-P0[1-3]-\d{3}$")
 
 REQUIRED = ["id", "type", "title", "project", "status", "evidence", "statement"]
 REQUIRED_BY_TYPE = {
@@ -57,6 +58,7 @@ REQUIRED_BY_TYPE = {
     "CON": ["cycle_stage", "refutation", "derived_from", "anteriority"],
     "CEX": ["cycle_stage", "premises", "tests"],
     "DEC": ["decision", "date"],
+    "CERT": ["derived_from", "code", "certificate", "commit", "trusted_base", "reproduction", "audit", "tests"],
 }
 
 
@@ -140,6 +142,15 @@ def validate(records: list[Record] | None = None, root: Path = ROOT) -> Validati
         for dep in (d.get("derived_from", []) or []) + (d.get("dependencies", []) or []):
             if dep not in known:
                 report.errors.append(f"{where}: dependency '{dep}' is not a registered record")
+        for key in ("code", "certificate"):
+            if d.get(key) and not (root / d[key]).exists():
+                report.errors.append(f"{where}: {key} file '{d[key]}' not found")
+        if r.type == "CERT":
+            for item in d.get("audit", []) or []:
+                if item.get("status") not in ("pending", "automated", "passed", "failed"):
+                    report.errors.append(f"{where}: audit item {item.get('id')} has invalid status")
+            if d.get("evidence") in ("E4", "E5") and any(i.get("status") in ("pending", "failed") for i in d.get("audit", [])):
+                report.errors.append(f"{where}: E4/E5 requires every audit item passed or automated")
         for test in d.get("tests", []) or []:
             if not (root / test).exists():
                 report.errors.append(f"{where}: test file '{test}' not found")

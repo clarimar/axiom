@@ -55,3 +55,28 @@ def test_interval_is_consistent_and_inside_previous_estimate():
     hi = _mid(STORED["C_star_interval"][1])
     assert 2.1651e-6 <= lo <= hi <= 2.1806e-6
     assert (hi - lo) / lo < 1e-6
+
+
+@pytest.mark.parametrize("prec", [100, 200, 400])
+def test_certificate_stable_across_precisions(prec):
+    # AUD-C11: same points, same box count and the same bounds to 1e-18 at each precision
+    old = flint.ctx.prec
+    try:
+        flint.ctx.prec = prec
+        pts = [Fraction(p) for p in STORED["lower"]["points"]]
+        lb = cert_mod.cofactor_bound(pts)
+        up = cert_mod.certify_upper()
+    finally:
+        flint.ctx.prec = old
+    assert abs(float(lb.mid()) - _mid(STORED["lower"]["lower_bound_m"])) < 1e-18
+    assert up["boxes"] == STORED["upper"]["boxes"]
+    assert up["covered_length"] == "2"
+
+
+def test_published_endpoints_are_outward_rounded():
+    # AUD-C09 and AUD-C12
+    pub_lo, pub_hi = (float(v) for v in STORED["C_star_published"])
+    assert pub_lo <= _mid(STORED["C_star_interval"][0]) - 1e-20
+    assert pub_hi >= _mid(STORED["C_star_interval"][1]) + 1e-20
+    rec = (Path(__file__).resolve().parents[1] / "registry" / "certificates" / "CERT-001.yaml").read_text()
+    assert STORED["C_star_published"][0] in rec and STORED["C_star_published"][1] in rec

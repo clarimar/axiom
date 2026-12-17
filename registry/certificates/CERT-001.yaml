@@ -1,0 +1,69 @@
+id: CERT-001
+type: CERT
+title: Computer-assisted certification of the asymptotic approximation constant for two-neuron sigmoidal
+  networks
+project: P02
+status: active
+evidence: E3
+statement: 2.165124650e-06 <= C* <= 2.165125170e-06, where C* = (1/2) min_{alpha,delta,beta} || sigma'''/6
+  + alpha x sigma'' + delta sigma' + beta ||_{inf,[-1,1]}.
+derived_from:
+- CON-001
+code: projects/P02_existence/derivations/certify_cstar.py
+certificate: projects/P02_existence/derivations/cstar_certificate.json
+commit: 2cecc9b
+mechanism: 'Lower bound: de la Vallee Poussin certificate with cofactor weights on 4 rational points (exact
+  annihilation identity). Upper bound: branch and bound with the mean-value form for fixed rational coefficients.
+  See derivations/QST-P02-001.md, section ''Value of C*''.'
+trusted_base:
+- Arb ball arithmetic via python-flint 0.9.0 (correct outward rounding of +,-,*,/,exp)
+- CPython 3.13 fractions.Fraction (exact rationals)
+- the code of certify_cstar.py
+reproduction: uv sync && uv run python projects/P02_existence/derivations/certify_cstar.py ; uv run pytest
+  -m P02 tests/test_con_001_cstar_certificate.py
+audit:
+- id: AUD-C01
+  item: Exact representation of the rational points
+  status: pending
+- id: AUD-C02
+  item: Cofactor construction and annihilation identity
+  status: automated
+- id: AUD-C03
+  item: Denominator certified strictly positive
+  status: automated
+- id: AUD-C04
+  item: Interval evaluation of sigma and its derivatives
+  status: pending
+- id: AUD-C05
+  item: Exact rational representation of the approximation coefficients
+  status: pending
+- id: AUD-C06
+  item: Validity of the mean-value form (formula for rho')
+  status: pending
+- id: AUD-C07
+  item: Complete coverage of [-1,1] by certified boxes
+  status: automated
+- id: AUD-C08
+  item: Subdivision and termination criteria
+  status: pending
+- id: AUD-C09
+  item: Outward rounding of published endpoints
+  status: automated
+- id: AUD-C10
+  item: Independence of the certificate from the LP solver
+  status: pending
+- id: AUD-C11
+  item: Reproducibility at 100, 200 and 400 bits
+  status: automated
+- id: AUD-C12
+  item: Correspondence between the JSON certificate and the stated result
+  status: automated
+references: []
+tests:
+- tests/test_con_001_cstar_certificate.py
+history:
+- date: '2026-12-16'
+  note: certificate produced at commit 2cecc9b
+- date: '2026-12-16'
+  note: added AUD-C03 and AUD-C07 assertions, outward-rounded endpoints, dependency versions, precision
+    sweep; certified values unchanged
