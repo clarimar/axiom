@@ -18,6 +18,7 @@ premises:
 - continuity of the parametrization in sup norm
 - compactness of [-1,1]
 references:
+- girosi1990
 - petersen
 tests:
 - tests/test_ctrl_004_non_closedness.py
@@ -27,6 +28,9 @@ history:
   note: registered at repository creation
 - date: '2026-12-17'
   note: 'reference qualified after LIT-P02-001: phenomenon known, witness and proof ours'
-notes: Non-closedness of sigmoid networks in C(Omega) is known (Petersen-Raslan-Voigtlaender, Thm 3.3
-  (ii)), with a different witness (sigma + c x) and argument (boundedness). The witness sigma', the pole-order
-  proof and the divergence statement here are our reconstruction (LIT-P02-001).
+- date: '2026-12-17'
+  note: 'full reading of Petersen et al.: Girosi-Poggio 1990 identified as earlier source of non-closedness'
+notes: 'Non-closedness of sigmoid networks in C(Omega) is known: Girosi-Poggio 1990 (Prop. 4.1, shallow
+  logistic networks) and Petersen-Raslan-Voigtlaender (Thm 3.3 (ii), witness sigma + c x, boundedness
+  argument). Whether the witness sigma'' with the pole-order proof is in Girosi-Poggio is to be checked
+  (LIT-P02-001).'
