@@ -26,16 +26,19 @@ open_items:
 - A.1 Normalize parameter symmetries (permutation; sign flip via sigma(-z)=1-sigma(z), which changes c0
   and the norm)
 - A.2 Exclude bounded sequences (CTRL-004)
-- 'A.3 PROVED for (i) both inner weights -> 0 and (ii) w1 -> 0 with neuron 2 bounded (derivation QST-P02-002_A3.md;
-  tests/test_qst_p02_002_a3.py). Method: g = N/D with N, D exponential sums of order <= 4 (spectrum 0,
-  -w1, -w2, -(w1+w2)); slow spectrum forces a polynomial limit. Quantitative: liminf ||g - sigma''|| >=
-  dist(sigma'', P_3) ~ 1.064e-3 in case (i). Residual: w1 -> 0 with neuron 2 unbounded and w2 not -> 0,
-  moved to A.4/A.5. Proof not yet reviewed by the user'
-- A.4 Exclude exponential limits (saturating neurons with amplification)
-- A.5 Exclude limits with abrupt transitions (inner weights -> infinity)
-- A.6 Classify divergent cancellations (both neurons diverging together)
-- A.7 Necessity of merging of the inner parameters
-- A.8 Identification of the limit configuration by pole matching
+- A.3 PROVED for (i) both inner weights -> 0 and (ii) w1 -> 0 with neuron 2 bounded (QST-P02-002_A3.md;
+  external review 2026-12-18 approved (i), (ii)). With Lemma B the residual case reduces to |w2| -> inf
+  (A.5). dist(sigma', P_3) ~ 1.064e-3 is a numerical estimate, not certified
+- 'A.4 Saturation: excluded whenever the inner weights are bounded (Lemma B, step 3); open only together
+  with A.5'
+- 'A.5 OPEN: exclude limits with |w_i| -> inf. Candidate route (external review): normalize divergent
+  factors as 1 - d/tau, work on an interval free of transition points, show the limit denominator has
+  no double zeros'
+- 'A.6 Divergent cancellations: covered by Lemma B when inner weights are bounded; otherwise part of A.5'
+- 'A.7 Merging of inner parameters: PROVED for bounded inner weights (Lemma B: w_i -> 1, b_i -> 0 after
+  A.1)'
+- 'A.8 Identification: inner part done for bounded weights (Lemma B); remaining 2 c h -> 1, kappa -> 0,
+  a -> 0, c0 -> 0'
 - A.9 Quantitative control |Delta_k| = O(eps_k + h_k^2) (done in Proposition 2 given A.1-A.8; audit pending)
 - 'Template: proof of Petersen et al. Thm 3.8 (App. D.8) for A.4/A.5; for analytic sigma the role of singularity
   hyperplanes is played by the complex poles (i pi (2k+1) - b)/w'
@@ -45,9 +48,9 @@ open_items:
   parameters reaching the boundary (w -> inf, b -> +-inf) must be treated (A.4, A.5)'
 - 'Leads: Werner 1969, Schmidt 1970, Kammler 1973, Karlin 1968; and the neural-network literature on closures
   of ridge-function sums'
-- 'Route for A.4-A.8 (plan): g = N/D, compactness of bounded sets of E_4 (Werner, Schmidt; Braess VI.2),
-  then double zeros of the limit denominator at i pi (2m+1) force w1* = w2* = +-1, b1* = b2* = 0. Open
-  points: normalization of D for steep neurons, form of limit factors, cancellation by zeros of N'
+- 'Lemma B (QST-P02-002_B.md, not yet reviewed by the user): bounded inner weights and g -> sigma'' force
+  w_i -> 1, b_i -> 0 (after A.1), any outer weights. Proposition P+ and steps 1-3 from the external review;
+  step 4 (numerator spectrum) excludes the odd weights >= 3 the review left open'
 notes: 'Evidence E2: every optimum of experiment 1 has this form. With Lemma A, CON-001 follows (derivation,
   Proposition 2).'
 references:
@@ -84,5 +87,12 @@ history:
 - date: '2026-12-18'
   note: A.3 proved in cases (i), (ii) via the ratio-of-exponential-sums identity; residual mixed case
     to A.4/A.5
+- date: '2026-12-18'
+  note: 'External review of A.3: (i), (ii) approved; residual-case claim corrected; Lemma P quantitative
+    form; proposals P+ and denominator argument (zero weights, saturation) with an open odd-integer gap'
+- date: '2026-12-18'
+  note: 'Lemma B: odd-integer gap closed by the spectrum of the numerator; bounded inner weights force
+    the merging pair at the identity. Open: A.5 and the finer limits of A.8'
 tests:
 - tests/test_qst_p02_002_a3.py
+- tests/test_qst_p02_002_b.py
