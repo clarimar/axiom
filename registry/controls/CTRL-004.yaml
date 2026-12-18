@@ -33,8 +33,12 @@ history:
   note: 'full reading of Petersen et al.: Girosi-Poggio 1990 identified as earlier source of non-closedness'
 - date: '2026-12-18'
   note: 'LIT-P02-002: witness sigma'' found in Girosi-Poggio 1989/1990 Prop. 4.1; references updated'
+- date: '2026-12-18'
+  note: 'memo read in full from PDF: exact witness f_delta = (1/delta)[sigma(u) - sigma(u+delta)]; sign
+    slip in stated limit recorded'
 notes: 'Witness sigma'' and its difference-quotient construction are classical: Girosi-Poggio, AI Memo
-  1164 (1989) / Biol. Cybern. 63 (1990), Prop. 4.1, class without constant term, non-membership stated
-  as ''easily seen''. Non-closedness in C also in Petersen-Raslan-Voigtlaender Thm 3.3 (ii) (different
-  witness). Our reconstruction adds: non-membership for every finite N including a constant term, by pole
-  orders; divergence ||theta_n|| -> infinity of every minimizing sequence. No novelty claimed (LIT-P02-002).'
+  1164 (1989) / Biol. Cybern. 63 (1990), Prop. 4.1 (memo p. 6), class without constant term, stated limit
+  has a sign slip (F04, harmless), non-membership stated as ''easily seen''. Non-closedness in C also
+  in Petersen-Raslan-Voigtlaender Thm 3.3 (ii) (different witness). Our reconstruction adds: non-membership
+  for every finite N including a constant term, by pole orders; divergence ||theta_n|| -> infinity of
+  every minimizing sequence. No novelty claimed (LIT-P02-002).'

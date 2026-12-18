@@ -19,6 +19,9 @@ statement: 'Lemma A: if ||theta_k|| -> infinity and ||Phi(theta_k) - sigma''||_i
   bias -> 0, c1 + c2 -> 0, c0 -> 0 (merging pair centered at the identity).'
 refutation: A sequence with ||Phi(theta_k) - sigma'|| -> 0 that violates any of the stated limits.
 open_items:
+- 'PRIORITY anteriority: extended gamma-polynomials (Braess 1986, Hobby-Rice 1967, Rice 1969, de Boor
+  1969). The closure of sums of a parametrized family adds parameter derivatives; Lemma A''s limit family
+  (sigma, sigma'', x sigma'') has this shape and may follow from that theory'
 - A.1 Normalize parameter symmetries (permutation; sign flip via sigma(-z)=1-sigma(z), which changes c0
   and the norm)
 - A.2 Exclude bounded sequences (CTRL-004)
@@ -38,9 +41,13 @@ open_items:
 notes: 'Evidence E2: every optimum of experiment 1 has this form. With Lemma A, CON-001 follows (derivation,
   Proposition 2).'
 references:
+- braess1986
+- deboor1969
 - girosi1990
+- hobby1967
 - kainen1999
 - petersen
+- rice1969
 history:
 - date: '2026-12-16'
   note: registered as the single missing step of the lower bound for CON-001
@@ -55,3 +62,6 @@ history:
 - date: '2026-12-18'
   note: 'LIT-P02-002: Girosi-Poggio give the sigma'' witness (no proof of non-membership, no divergence,
     no rates); Lemma A (N4) still not found in the literature'
+- date: '2026-12-18'
+  note: Girosi-Poggio memo points to the classical theory of extended gamma-polynomials as the natural
+    home of closure results
