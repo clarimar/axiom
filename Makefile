@@ -14,7 +14,7 @@ validate:
 	uv run axiom validate
 
 test:
-	uv run pytest -q
+	uv run python -m pytest -q
 
 report:
 	uv run axiom report
