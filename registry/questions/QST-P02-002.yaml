@@ -19,6 +19,8 @@ statement: 'Lemma A: if ||theta_k|| -> infinity and ||Phi(theta_k) - sigma''||_i
   bias -> 0, c1 + c2 -> 0, c0 -> 0 (merging pair centered at the identity).'
 refutation: A sequence with ||Phi(theta_k) - sigma'|| -> 0 that violates any of the stated limits.
 open_items:
+- 'STATUS: Lemma A proved (A.3, Lemma B, A.5, A.8), pending verification by the researcher; evidence not
+  raised (protocol)'
 - 'Anteriority, gamma-polynomials (LIT-P02-003, Braess 1986): the classical closure theorem (exponential
   sums, VI.1-2) and extended gamma-polynomials (VII.1) cover one-parameter sign-regular kernels; Lemma
   A is the two-parameter sigmoidal analogue. Method to transfer: Werner/Schmidt compactness + identification
@@ -27,19 +29,18 @@ open_items:
   and the norm)
 - A.2 Exclude bounded sequences (CTRL-004)
 - A.3 PROVED for (i) both inner weights -> 0 and (ii) w1 -> 0 with neuron 2 bounded (QST-P02-002_A3.md;
-  external review 2026-12-18 approved (i), (ii)). With Lemma B the residual case reduces to |w2| -> inf
-  (A.5). dist(sigma', P_3) ~ 1.064e-3 is a numerical estimate, not certified
-- 'A.4 Saturation: excluded whenever the inner weights are bounded (Lemma B, step 3); open only together
-  with A.5'
-- 'A.5 OPEN: exclude limits with |w_i| -> inf. Candidate route (external review): normalize divergent
-  factors as 1 - d/tau, work on an interval free of transition points, show the limit denominator has
-  no double zeros'
-- 'A.6 Divergent cancellations: covered by Lemma B when inner weights are bounded; otherwise part of A.5'
-- 'A.7 Merging of inner parameters: PROVED for bounded inner weights (Lemma B: w_i -> 1, b_i -> 0 after
-  A.1)'
-- 'A.8 Identification: inner part done for bounded weights (Lemma B); remaining 2 c h -> 1, kappa -> 0,
-  a -> 0, c0 -> 0'
-- A.9 Quantitative control |Delta_k| = O(eps_k + h_k^2) (done in Proposition 2 given A.1-A.8; audit pending)
+  external review 2026-12-18 approved (i), (ii)). Residual case closed by A.5. dist(sigma', P_3) ~ 1.064e-3
+  is a numerical estimate, not certified
+- 'A.4 Saturation: excluded (Lemma B for bounded inner weights; A.5 otherwise)'
+- 'A.5 PROVED (QST-P02-002_A5.md, pending researcher verification): divergent inner weights excluded by
+  local normalization of D and the spectral escape lemma (both from the external review; audited, gaps
+  filled)'
+- 'A.6 Divergent cancellations: covered by Lemma B and A.5'
+- 'A.7 Merging of inner parameters: PROVED (rigidity theorem: (w1,b1,w2,b2) -> (1,0,1,0) after A.1)'
+- 'A.8 PROVED (QST-P02-002_A5.md): merging basis {1, sigma(n2), Delta} and pole matching give c0 -> 0,
+  a -> 0, kappa -> 0, 2ch -> 1'
+- 'A.9 Quantitative control: Proposition 2 of QST-P02-001.md, now unconditional; audit of the remainder
+  estimate pending'
 - 'Template: proof of Petersen et al. Thm 3.8 (App. D.8) for A.4/A.5; for analytic sigma the role of singularity
   hyperplanes is played by the complex poles (i pi (2k+1) - b)/w'
 - 'Anteriority leads: Kainen-Kurkova-Vogt 1999/2000; works citing Girosi-Poggio 1990 and Petersen et al.
@@ -93,6 +94,11 @@ history:
 - date: '2026-12-18'
   note: 'Lemma B: odd-integer gap closed by the spectrum of the numerator; bounded inner weights force
     the merging pair at the identity. Open: A.5 and the finer limits of A.8'
+- date: '2026-12-18'
+  note: External review of Lemma B favourable; proposed spectral escape lemma and A.5 proof. Audited and
+    written in QST-P02-002_A5.md (uniformity of normalization, shifted spectra, transition points at infinity).
+    A.8 proved here by a merging basis and pole matching. Lemma A complete, pending researcher verification
 tests:
 - tests/test_qst_p02_002_a3.py
+- tests/test_qst_p02_002_a5.py
 - tests/test_qst_p02_002_b.py

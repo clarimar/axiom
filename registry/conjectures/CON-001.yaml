@@ -16,8 +16,8 @@ derived_from:
 - CTRL-004
 statement: 'lim_{R->infinity} R^2 E_2(R) = C*, C* = (1/2) min_{alpha,delta,beta} || sigma''''''/6 + alpha
   x sigma'''' + delta sigma'' + beta ||_{inf,[-1,1]}, 2.16512465e-06 <= C* <= 2.16512517e-06 (computer-assisted
-  certificate). Proven: limsup <= C* (Proposition 1). Proven conditionally on Lemma A (QST-P02-002): liminf
-  >= C* (Proposition 2).'
+  certificate). Proven: limsup <= C* (Proposition 1). liminf >= C* (Proposition 2 with Lemma A, QST-P02-002;
+  complete proof 2026-12-18, pending researcher verification).'
 refutation: A sequence R_k -> infinity and parameters with ||theta_k|| <= R_k and R_k^2 ||Phi(theta_k)
   - sigma'||_inf <= c < C* (upper side), or liminf R^2 E_2(R) < C* proven (lower side fails).
 premises:
@@ -25,8 +25,8 @@ premises:
 - sup norm on [-1,1]
 - logistic sigmoid
 open_items:
-- Prove Lemma A (QST-P02-002); this completes the proof
-- Anteriority search before any novelty claim
+- Researcher verification of Lemma A (derivations QST-P02-002_A3/_B/_A5) and Proposition 2, then E4
+- Anteriority search (A2) before any novelty claim
 notes: 'Evidence: projects/P02_existence/notes/QST-P02-001_experiment-1.md'
 references:
 - petersen
@@ -49,6 +49,9 @@ history:
   note: numerical value of C* now recorded as CERT-001
 - date: '2026-12-17'
   note: 'LIT-P02-001: no rates (N5) in Petersen et al.; anteriority beyond this reference still not done'
+- date: '2026-12-18'
+  note: Lemma A proved (A.3, Lemma B, A.5, A.8; parts proposed by the external review, audited). Proof
+    of lim R^2 E_2(R) = C* complete, pending researcher verification; evidence kept at E2 per protocol
 tests:
 - tests/test_con_001_upper_bound.py
 - tests/test_con_001_cstar_certificate.py
