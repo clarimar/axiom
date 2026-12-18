@@ -26,9 +26,11 @@ open_items:
 - A.1 Normalize parameter symmetries (permutation; sign flip via sigma(-z)=1-sigma(z), which changes c0
   and the norm)
 - A.2 Exclude bounded sequences (CTRL-004)
-- A.3 Exclude polynomial limits (inner weights -> 0 with amplified outer weights). The closure contains
-  c0 + c1 sigma(wx+b) + c2 x (Petersen et al., witness of Thm 3.3 (ii)); exclusion by pole matching (sigma'
-  has a double pole, the family at most simple poles plus an entire part)
+- 'A.3 PROVED for (i) both inner weights -> 0 and (ii) w1 -> 0 with neuron 2 bounded (derivation QST-P02-002_A3.md;
+  tests/test_qst_p02_002_a3.py). Method: g = N/D with N, D exponential sums of order <= 4 (spectrum 0,
+  -w1, -w2, -(w1+w2)); slow spectrum forces a polynomial limit. Quantitative: liminf ||g - sigma''|| >=
+  dist(sigma'', P_3) ~ 1.064e-3 in case (i). Residual: w1 -> 0 with neuron 2 unbounded and w2 not -> 0,
+  moved to A.4/A.5. Proof not yet reviewed by the user'
 - A.4 Exclude exponential limits (saturating neurons with amplification)
 - A.5 Exclude limits with abrupt transitions (inner weights -> infinity)
 - A.6 Classify divergent cancellations (both neurons diverging together)
@@ -43,6 +45,9 @@ open_items:
   parameters reaching the boundary (w -> inf, b -> +-inf) must be treated (A.4, A.5)'
 - 'Leads: Werner 1969, Schmidt 1970, Kammler 1973, Karlin 1968; and the neural-network literature on closures
   of ridge-function sums'
+- 'Route for A.4-A.8 (plan): g = N/D, compactness of bounded sets of E_4 (Werner, Schmidt; Braess VI.2),
+  then double zeros of the limit denominator at i pi (2m+1) force w1* = w2* = +-1, b1* = b2* = 0. Open
+  points: normalization of D for steep neurons, form of limit factors, cancellation by zeros of N'
 notes: 'Evidence E2: every optimum of experiment 1 has this form. With Lemma A, CON-001 follows (derivation,
   Proposition 2).'
 references:
@@ -76,3 +81,8 @@ history:
 - date: '2026-12-18'
   note: 'LIT-P02-003 (Braess): closure theory exists for one-parameter kernels only; Lemma A remains open
     for sigma(wx+b)'
+- date: '2026-12-18'
+  note: A.3 proved in cases (i), (ii) via the ratio-of-exponential-sums identity; residual mixed case
+    to A.4/A.5
+tests:
+- tests/test_qst_p02_002_a3.py
