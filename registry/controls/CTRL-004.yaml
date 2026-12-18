@@ -25,3 +25,8 @@ plan_section: Controles operacionais
 history:
 - date: '2026-12-16'
   note: registered at repository creation
+- date: '2026-12-17'
+  note: 'reference qualified after LIT-P02-001: phenomenon known, witness and proof ours'
+notes: Non-closedness of sigmoid networks in C(Omega) is known (Petersen-Raslan-Voigtlaender, Thm 3.3
+  (ii)), with a different witness (sigma + c x) and argument (boundedness). The witness sigma', the pole-order
+  proof and the divergence statement here are our reconstruction (LIT-P02-001).

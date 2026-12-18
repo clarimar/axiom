@@ -22,15 +22,15 @@ open_items:
 - A.1 Normalize parameter symmetries (permutation; sign flip via sigma(-z)=1-sigma(z), which changes c0
   and the norm)
 - A.2 Exclude bounded sequences (CTRL-004)
-- A.3 Exclude polynomial limits (inner weights -> 0 with amplified outer weights)
+- A.3 Exclude polynomial limits (inner weights -> 0 with amplified outer weights). The closure contains
+  c0 + c1 sigma(wx+b) + c2 x (Petersen et al., witness of Thm 3.3 (ii)); exclusion by pole matching (sigma'
+  has a double pole, the family at most simple poles plus an entire part)
 - A.4 Exclude exponential limits (saturating neurons with amplification)
 - A.5 Exclude limits with abrupt transitions (inner weights -> infinity)
 - A.6 Classify divergent cancellations (both neurons diverging together)
 - A.7 Necessity of merging of the inner parameters
 - A.8 Identification of the limit configuration by pole matching
 - A.9 Quantitative control |Delta_k| = O(eps_k + h_k^2) (done in Proposition 2 given A.1-A.8; audit pending)
-- 'Literature: does Petersen-Raslan-Voigtlaender characterize the closure, cover the logistic sigmoid,
-  width two, simultaneous divergence, quantitative bounds?'
 notes: 'Evidence E2: every optimum of experiment 1 has this form. With Lemma A, CON-001 follows (derivation,
   Proposition 2).'
 references:
@@ -40,3 +40,7 @@ history:
   note: registered as the single missing step of the lower bound for CON-001
 - date: '2026-12-16'
   note: decomposed into A.1-A.9 following external review
+- date: '2026-12-17'
+  note: 'LIT-P02-001: Petersen et al. prove non-closedness (N1) and parameter explosion in general (N2)
+    but give no closure characterization (N3), no classification of divergent sequences (N4) and no rates
+    (N5) for sigmoids'

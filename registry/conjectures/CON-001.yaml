@@ -47,6 +47,8 @@ history:
     upper bound; relative width 2.3e-7'
 - date: '2026-12-16'
   note: numerical value of C* now recorded as CERT-001
+- date: '2026-12-17'
+  note: 'LIT-P02-001: no rates (N5) in Petersen et al.; anteriority beyond this reference still not done'
 tests:
 - tests/test_con_001_upper_bound.py
 - tests/test_con_001_cstar_certificate.py
