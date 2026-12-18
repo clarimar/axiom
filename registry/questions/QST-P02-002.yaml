@@ -98,6 +98,9 @@ history:
   note: External review of Lemma B favourable; proposed spectral escape lemma and A.5 proof. Audited and
     written in QST-P02-002_A5.md (uniformity of normalization, shifted spectra, transition points at infinity).
     A.8 proved here by a merging basis and pole matching. Lemma A complete, pending researcher verification
+- date: '2026-12-18'
+  note: Second external AI review of A.5/A.8 favourable; details incorporated (rho = 0 excluded, h > 0
+    before dividing). Consolidated in docs/proofs/CON-001_proof.tex
 tests:
 - tests/test_qst_p02_002_a3.py
 - tests/test_qst_p02_002_a5.py

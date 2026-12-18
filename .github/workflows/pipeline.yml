@@ -39,6 +39,7 @@ jobs:
         run: |
           cp bibliography/referencias.bib docs/plan/
           cp bibliography/referencias.bib docs/protocols/
+          cp bibliography/referencias.bib docs/proofs/
       - uses: xu-cheng/latex-action@v3
         with:
           root_file: AXIOM_plano_geral_v1.2.1.tex
@@ -47,9 +48,14 @@ jobs:
         with:
           root_file: 01_protocolo_cientifico.tex
           working_directory: docs/protocols
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: CON-001_proof.tex
+          working_directory: docs/proofs
       - uses: actions/upload-artifact@v4
         with:
           name: documents-pdf
           path: |
             docs/plan/AXIOM_plano_geral_v1.2.1.pdf
             docs/protocols/01_protocolo_cientifico.pdf
+            docs/proofs/CON-001_proof.pdf

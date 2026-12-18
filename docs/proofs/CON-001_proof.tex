@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry,booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\geometry{margin=2.5cm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathcal N_2}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sd}{\sigma'}
+
+\title{Sharp parameter-constrained approximation of the logistic derivative\\by two-neuron networks\\[4pt]
+\large Complete proof of CON-001 --- working document}
+\author{AXIOM, subproject P02}
+\date{18 December 2026 --- candidate proof, pending human verification}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the logistic sigmoid $\sigma$ and networks $\Phi(\theta)=c_0+c_1\sigma(w_1x+b_1)+c_2\sigma(w_2x+b_2)$ on $[-1,1]$ with
+$\norm\theta_2\le R$, let $E_2(R)$ be the best uniform error for the target $\sd$. We prove
+$\lim_{R\to\infty}R^2E_2(R)=C^*$, where $C^*=\tfrac12\min_{\alpha,\delta,\beta}\norm{\sigma'''/6+\alpha x\sigma''+\delta\sd+\beta}_\infty$, and a
+computer-assisted certificate gives $C^*\in[2.165124650,\,2.165125170]\times10^{-6}$. The lower bound rests on a rigidity
+theorem: every sequence of two-neuron networks converging uniformly to $\sd$ consists, after the parameter symmetries,
+of a merging pair centred at $(w,b)=(1,0)$ with the outer weights blowing up like $1/(2h)$. The main tool is the
+identity $\Phi=N/D$ with $N,D$ exponential sums of order at most four.
+\end{abstract}
+
+\paragraph{Status.} This document consolidates the derivations in
+\texttt{projects/P02\_existence/derivations/} (\texttt{QST-P02-001.md}, \texttt{QST-P02-002\_A3.md}, \texttt{\_B.md},
+\texttt{\_A5.md}). It is a candidate proof. Under the AXIOM protocol, AI-generated and AI-reviewed arguments do not raise the
+evidence level: E4 requires verification by the researcher, E5 an identified independent reviewer.
+No novelty is claimed: the systematic anteriority search (A2) has not been done. Section~\ref{sec:attr} records which
+parts came from which source.
+
+\tableofcontents
+
+\section{Setting and results}
+
+Let $\sigma(t)=(1+e^{-t})^{-1}$. For $\theta=(c_0,c_1,w_1,b_1,c_2,w_2,b_2)\in\R^7$ put
+\[
+\Phi(\theta)(x)=c_0+c_1\sigma(w_1x+b_1)+c_2\sigma(w_2x+b_2),\qquad
+E_2(R)=\inf_{\norm\theta_2\le R}\norm{\Phi(\theta)-\sd}_{\infty,[-1,1]}.
+\]
+Throughout, $\norm\cdot$ without index is the sup norm on $[-1,1]$, and $\N=\Phi(\R^7)$. Put
+\[
+q=\tfrac16\sigma''',\qquad V=\operatorname{span}\{1,\sigma,\sd,x\sd,\sigma'',x\sigma''\},\qquad m^*=\operatorname{dist}(q,V),\qquad C^*=\tfrac12m^*.
+\]
+
+\begin{theorem}[sharp constant]\label{thm:main}
+$\displaystyle\lim_{R\to\infty}R^2E_2(R)=C^*$, and $C^*=\tfrac12\min_{\alpha,\delta,\beta\in\R}\norm{q+\alpha x\sigma''+\delta\sd+\beta}>0$.
+Certified: $2.165124650\times10^{-6}\le C^*\le2.165125170\times10^{-6}$.
+\end{theorem}
+
+\paragraph{Symmetries.} Two operations change $\theta$ but not $\Phi(\theta)$: permutation of the neurons, and the
+\emph{flip} of neuron $j$, $(c_j,w_j,b_j,c_0)\mapsto(-c_j,-w_j,-b_j,c_0+c_j)$, from $\sigma(-z)=1-\sigma(z)$. The flip changes
+$c_0$, hence $\norm\theta$, but preserves $c_1^2+c_2^2$, which is the only part of the norm used in the lower bound.
+A sequence is \emph{normalized} if $w_{1,k},w_{2,k}\ge0$ (flip when negative) and $b_{1,k}\ge b_{2,k}$ (permute).
+For a normalized $\theta$ define
+\[
+\bar w=\tfrac{w_1+w_2}2,\ \bar b=\tfrac{b_1+b_2}2,\ \omega=\tfrac{w_1-w_2}2,\ h=\tfrac{b_1-b_2}2\ge0,\ c=\tfrac{c_1-c_2}2,\ a=c_1+c_2,
+\]
+$\bar u=\bar wx+\bar b$, $d=\omega x+h$, so that $w_ix+b_i=\bar u\pm d$.
+
+\begin{theorem}[rigidity]\label{thm:rigid}
+Let $\Phi(\theta_k)\to\sd$ uniformly on $[-1,1]$, with $(\theta_k)$ normalized. Then
+\[
+w_{i,k}\to1,\quad b_{i,k}\to0\ (i=1,2),\qquad h_k>0\ \text{for large }k,\qquad c_{0,k}\to0,\quad a_k\to0,\quad \frac{\omega_k}{h_k}\to0,\quad 2c_kh_k\to1 .
+\]
+In particular $\norm{\theta_k}\to\infty$.
+\end{theorem}
+
+The plan: Section~\ref{sec:prelim} collects facts about $\sigma$; Section~\ref{sec:upper} proves the upper bound;
+Sections~\ref{sec:exp}--\ref{sec:outer} prove Theorem~\ref{thm:rigid}; Section~\ref{sec:lower} proves the lower bound;
+Section~\ref{sec:cert} summarizes the certificate.
+
+\section{Preliminaries on the sigmoid}\label{sec:prelim}
+
+\paragraph{Derivatives.} With $s=\sigma(t)$, each $\sigma^{(k)}$ is a polynomial in $s$, and $M_k=\sup_\R|\sigma^{(k)}|$ is finite:
+$M_1=\tfrac14$, $M_2=\tfrac1{6\sqrt3}$, $M_3=\tfrac18$, $M_4\approx0.1276839$, $M_5=\tfrac14$. Moreover $\sd$ is even, $\sigma''$ odd,
+$\sigma'''$ even.
+
+\paragraph{Poles.} $\sigma$ is meromorphic on $\C$ with simple poles exactly at $z_m=i\pi(2m+1)$, $m\in\Z$, all with
+residue $1$. Near $z_0=i\pi$, with $s=z-z_0$,
+\[
+\sigma=\tfrac1s+O(1),\quad \sd=-\tfrac1{s^2}+O(1),\quad \sigma''=\tfrac2{s^3}+O(1),\quad \sigma'''=-\tfrac6{s^4}+O(1).
+\]
+In particular $\sd=1/(4\cosh^2(z/2))$ has a double pole at every $z_m$, and for $w\ne0$ the function $\sigma(wz+b)$
+has only simple poles. Every identity between such functions on an interval extends to $\C$ minus the poles.
+
+\begin{lemma}[independence]\label{lem:indep}
+The six functions spanning $V$ are linearly independent on $[-1,1]$, and $q\notin V$. Hence $m^*>0$ and, by
+compactness of the unit sphere of $\R^6$, there is $\gamma>0$ with $\norm{Tv}\ge\gamma|v|$ for all $v\in\R^6$, where
+$Tv=v_1+v_2\sigma+v_3\sd+v_4x\sd+v_5\sigma''+v_6x\sigma''$.
+\end{lemma}
+\begin{proof}
+Let $A+B\sigma+(C+Dx)\sd+(E+Fx)\sigma''=0$ with real coefficients. At $z_0=i\pi$ the coefficient of $s^{-3}$ is
+$2(E+Fi\pi)$, so $E=F=0$. Then the coefficient of $s^{-2}$ is $-(C+Di\pi)$, so $C=D=0$; the simple pole gives
+$B=0$, and $A=0$. No element of $V$ has a pole of order 4 at $z_0$, while $\sigma'''$ has one.
+\end{proof}
+
+\begin{lemma}[even reduction]\label{lem:even}
+$m^*=\min_{\alpha,\delta,\beta}\norm{q+\alpha x\sigma''+\delta\sd+\beta}$.
+\end{lemma}
+\begin{proof}
+$Pf(x)=\tfrac12(f(x)+f(-x))$ does not increase the sup norm on $[-1,1]$. The even parts of $1,\sigma,\sd,x\sd,\sigma'',x\sigma''$
+are $1,\tfrac12,\sd,0,0,x\sigma''$, and $q$ is even. So $\norm{q+Pv}\le\norm{q+v}$ for $v\in V$ with
+$Pv\in\operatorname{span}\{1,\sd,x\sigma''\}\subset V$. The minimum exists since the span is finite-dimensional.
+\end{proof}
+
+The lemma concerns the linear space $V$ of first-order corrections, not the network class: the even part of a network
+in $\N$ is in general not in $\N$.
+
+\section{Upper bound}\label{sec:upper}
+
+\begin{proposition}\label{prop:upper}
+$\limsup_{R\to\infty}R^2E_2(R)\le C^*$.
+\end{proposition}
+\begin{proof}
+Fix $\alpha,\delta,\beta$, let $\rho=q+\alpha x\sigma''+\delta\sd+\beta$, and for $n\ge1$, $h=1/n$, put
+$w=1+\alpha h^2$, $c=\tfrac{1+\delta h^2}{2h}$ and $\theta_n=(\beta h^2,\,c,\,w,\,h,\,-c,\,w,\,-h)$, so that
+$\Phi(\theta_n)=\beta h^2+c[\sigma(wx+h)-\sigma(wx-h)]$.
+
+\emph{Expansion.} With $u=wx$, Taylor's theorem with Lagrange remainder gives
+$\sigma(u+h)-\sigma(u-h)=2h\sd(u)+\tfrac{h^3}3\sigma'''(u)+r$, $|r|\le\tfrac{M_5}{60}h^5$. Expanding $\sd(u)$ and $\sigma'''(u)$
+around $x$ ($|u-x|\le|\alpha|h^2$) yields
+\[
+\norm{\Phi(\theta_n)-\sd-h^2\rho}\le Kh^4,\qquad
+K=\tfrac{\alpha^2M_3}2+\tfrac{|\alpha|M_4}6+|\alpha\delta|M_2+\tfrac{|\delta|M_3}6+\tfrac{(1+|\delta|)M_5}{120}.
+\]
+\emph{Norm.} $\norm{\theta_n}^2=\beta^2h^4+2c^2+2w^2+2h^2\le\tfrac{n^2}2+c'$ with
+$c'=4+\delta^++\tfrac{\delta^2}2+4|\alpha|+2\alpha^2+\beta^2$.
+
+For $R^2\ge c'+\tfrac12$ take $n^2=2(R^2-c')$. Then $\norm{\theta_n}\le R$ and
+$E_2(R)\le\frac{\norm\rho}{2(R^2-c')}+\frac K{4(R^2-c')^2}$. So $\limsup R^2E_2(R)\le\tfrac12\norm\rho$. Minimize over
+$(\alpha,\delta,\beta)$ and use Lemma~\ref{lem:even}.
+\end{proof}
+
+\section{Networks as ratios of exponential sums}\label{sec:exp}
+
+With $a_i=e^{-b_i}>0$ and $D=(1+a_1e^{-w_1x})(1+a_2e^{-w_2x})>0$,
+\begin{equation}\label{eq:ND}
+\Phi(\theta)\,D=c_0D+c_1(1+a_2e^{-w_2x})+c_2(1+a_1e^{-w_1x})\in\operatorname{span}\{1,e^{-w_1x},e^{-w_2x},e^{-(w_1+w_2)x}\}.
+\end{equation}
+So $\Phi=N/D$, where $N$ and $D$ are exponential sums of order at most four in the sense of \citet[Ch.~VI]{braess1986}.
+Both lie in $\ker L$ with $L=\partial(\partial+w_1)(\partial+w_2)(\partial+w_1+w_2)$, a constant-coefficient operator of order 4
+(also when exponents coincide).
+
+\begin{lemma}[spectral escape]\label{lem:escape}
+Let $L_k=\prod_{j=1}^n(\partial-\tau_{k,j})$, $u_k\in\ker L_k$, and $u_k\to u$ uniformly on compact subsets of an open
+interval $I$. Suppose $\tau_{k,j}\to\tau_j^*\in\R$ for $j\in J_f$ and $|\tau_{k,j}|\to\infty$ for $j\in J_\infty$. Then
+$\prod_{j\in J_f}(\partial-\tau^*_j)\,u=0$ on $I$; in particular $u$ is the restriction to $I$ of an exponential polynomial, an entire function
+(and $u=0$ if $J_f=\emptyset$).
+\end{lemma}
+\begin{proof}
+$\tilde L_k=\prod_{J_f}(\partial-\tau_{k,j})\prod_{J_\infty}(1-\partial/\tau_{k,j})$ is, for large $k$, a nonzero multiple of $L_k$, so $\tilde L_ku_k=0$.
+Its coefficients converge to those of $L_*=\prod_{J_f}(\partial-\tau_j^*)$. For $\psi\in C_c^\infty(I)$,
+$0=\langle u_k,\tilde L_k^\top\psi\rangle\to\langle u,L_*^\top\psi\rangle$, since $\tilde L_k^\top\psi\to L_*^\top\psi$ uniformly on
+$\operatorname{supp}\psi$. So $L_*u=0$ in $\mathcal D'(I)$, and distributional solutions of homogeneous
+constant-coefficient ODEs are classical.
+\end{proof}
+Every real sequence has a subsequence converging in $[-\infty,\infty]$, so the hypothesis on the spectra can always be
+arranged after passing to a subsequence.
+
+\begin{lemma}[stable bases]\label{lem:stable}
+Let $\varphi_{k,j}\to\varphi_j$ uniformly on $[-1,1]$ ($j=1,\dots,n$) with $\varphi_1,\dots,\varphi_n$ linearly independent, and let
+$u_k=\sum_ja_{k,j}\varphi_{k,j}$ be bounded. Then $(a_k)$ is bounded, and if $u_k\to u$ then every limit point $a$ of $(a_k)$
+satisfies $u=\sum_ja_j\varphi_j$.
+\end{lemma}
+\begin{proof}
+Let $\mu=\min_{|a|_\infty=1}\norm{\sum a_j\varphi_j}>0$ and $\delta_k=\sum_j\norm{\varphi_{k,j}-\varphi_j}\to0$. Then
+$\norm{u_k}\ge(\mu-\delta_k)|a_k|_\infty$. Pass to the limit along a subsequence.
+\end{proof}
+
+\section{Rigidity of the inner parameters}\label{sec:inner}
+
+Fix a normalized sequence with $g_k:=\Phi(\theta_k)\to\sd$ uniformly on $[-1,1]$. For the bounded case put
+$\alpha_i=1/(1+a_i)\in(0,1)$ and $\beta_i=1-\alpha_i$, so that $(1+a_ie^{-w_ix})/(1+a_i)=\alpha_i+\beta_ie^{-w_ix}$.
+
+\begin{proposition}[no divergent inner weights]\label{prop:A5}
+$\sup_k(w_{1,k}+w_{2,k})<\infty$.
+\end{proposition}
+\begin{proof}
+Suppose not. After relabelling and passing to subsequences: $w_{1,k}\to+\infty$; the transition point
+$t_{1,k}=-b_{1,k}/w_{1,k}$ converges in $[-\infty,\infty]$; and either $w_{2,k}\to+\infty$ with $t_{2,k}=-b_{2,k}/w_{2,k}$
+converging in $[-\infty,\infty]$, or $w_{2,k}\to w_2^*\in[0,\infty)$ with $\alpha_{2,k}\to\alpha_2^*\in[0,1]$.
+
+Choose a nonempty open interval $I$, $\bar I\subset(-1,1)$, at positive distance $\delta$ from every finite limit $t_i^*$
+of a steep neuron. For a steep neuron let $F_i=1+e^{-w_i(x-t_i)}$.
+\begin{itemize}
+\item If $I$ lies to the right of $t_i^*$ (including $t_i^*=-\infty$), put $\tilde F_i=F_i$. For large $k$, $x-t_{i,k}\ge\delta/2$ on $I$,
+so $\sup_I|\tilde F_i-1|\le e^{-w_{i,k}\delta/2}\to0$.
+\item If $I$ lies to the left (including $t_i^*=+\infty$), put $\tilde F_i=F_ie^{w_i(x-t_i)}=1+e^{w_i(x-t_i)}$. Again
+$\sup_I|\tilde F_i-1|\to0$.
+\end{itemize}
+For a bounded neuron put $\tilde F_2=F_2/F_2(0)=\alpha_2+\beta_2e^{-w_2x}$, which converges uniformly on compact subsets of
+$\C$ to $\alpha_2^*+\beta_2^*e^{-w_2^*z}$.
+
+Then $\tilde D_k=\tilde F_1\tilde F_2=D_k/M_k$ with $M_k=A_ke^{s_kx}$, $A_k>0$, and $\tilde D_k\to D_*$ uniformly on $I$, where
+$D_*=1$ if both neurons are steep and $D_*=\alpha_2^*+\beta_2^*e^{-w_2^*z}$ otherwise. By \eqref{eq:ND},
+$\tilde N_k:=g_k\tilde D_k=N_k/M_k$ lies in the kernel of the order-4 operator with spectrum
+$\{0,-w_1,-w_2,-w_1-w_2\}-s_k$. Also $\tilde N_k\to\sd D_*$ uniformly on $I$.
+
+By Lemma~\ref{lem:escape}, $\sd D_*$ coincides on $I$ with an entire function $N_*$, hence on $\C$ as meromorphic
+functions. But $D_*$ is one of the following: the constant $1$; a constant, if $w_2^*=0$; a pure exponential, if $\alpha_2^*\beta_2^*=0$; or
+$\alpha+\beta e^{-w^*z}$ with $\alpha,\beta,w^*>0$, which has only simple zeros. In every case $\sd D_*$ keeps a pole at $i\pi$.
+This contradicts the entirety of $N_*$.
+\end{proof}
+
+\begin{proposition}[bounded inner weights]\label{prop:B}
+$w_{i,k}\to1$ and $b_{i,k}\to0$ for $i=1,2$.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:A5}, $(w_{1,k},w_{2,k},\alpha_{1,k},\alpha_{2,k})$ lies in a compact set. It suffices to show that every
+limit point is $(1,1,\tfrac12,\tfrac12)$; then $b_i=\log(\alpha_i/(1-\alpha_i))\to0$.
+
+Along a convergent subsequence,
+$\tilde D_k=D_k/D_k(0)=\prod_i(\alpha_i+\beta_ie^{-w_ix})\to D_*=\prod_i(\alpha_i^*+\beta_i^*e^{-w_i^*z})$ uniformly on compact subsets of $\C$, and
+$D_*(0)=1$. Then $u_k=g_k\tilde D_k\to\sd D_*$ uniformly on $[-1,1]$. By Lemma~\ref{lem:escape} with bounded spectra,
+$\sd D_*=N_*$ with $N_*\in\ker L_*$, $L_*=\partial(\partial+w_1^*)(\partial+w_2^*)(\partial+w_1^*+w_2^*)$, as meromorphic functions on $\C$.
+
+Since $N_*$ is entire, $D_*$ vanishes to order $\ge2$ at every $z_m$. Each factor $\alpha^*+\beta^*e^{-w^*z}$ is either zero-free (when
+$w^*=0$ or $\alpha^*\beta^*=0$), or has only simple zeros, at $(\log(\beta^*/\alpha^*)+i\pi(2n+1))/w^*$, $n\in\Z$. So both factors vanish at every
+$z_m$. Real parts give $\alpha_i^*=\beta_i^*=\tfrac12$. Then $z_0=i\pi$ gives $w_i^*\in\{1,3,5,\dots\}$.
+
+For odd $v\ge1$, $1+e^{-vx}=(1+e^{-x})Q_v$ with $Q_v=\sum_{j=0}^{v-1}(-e^{-x})^j$. Hence
+\[
+N_*=\sd D_*=\tfrac14e^{-x}Q_{w_1^*}Q_{w_2^*}=\tfrac14\sum_{r=0}^{w_1^*+w_2^*-2}(-1)^r\nu_re^{-(r+1)x},\qquad \nu_r\ge1,
+\]
+where $\nu_r$ counts the pairs $(i,j)$ with $i+j=r$, $0\le i<w_1^*$, $0\le j<w_2^*$. By uniqueness of exponential-polynomial
+representations, the $w_1^*+w_2^*-1$ distinct exponents of $N_*$ lie among those allowed by $L_*$, namely $\{0,-w_1^*,-w_2^*,-(w_1^*+w_2^*)\}$.
+They avoid $0$ and $-(w_1^*+w_2^*)$, so they lie in $\{-w_1^*,-w_2^*\}$. This gives $w_1^*+w_2^*-1\le2$, and hence $w_1^*=w_2^*=1$.
+\end{proof}
+
+\section{Identification of the outer coefficients}\label{sec:outer}
+
+Keep the setting of Section~\ref{sec:inner}. By Proposition~\ref{prop:B}, $\bar w\to1$, $\bar b\to0$, $\omega\to0$, $h\to0$.
+Put $\rho=\sqrt{\omega^2+h^2}$.
+
+\emph{Step 1: $\rho_k>0$ for large $k$.} If $\rho_k=0$ along a subsequence, then $g_k=c_0+a\sigma(\bar u)$ with
+$\sigma(\bar u)\to\sigma$. By Lemma~\ref{lem:stable} the limit $\sd$ would lie in $\operatorname{span}\{1,\sigma\}$, whose elements have
+at most simple poles. This is impossible.
+
+\emph{Step 2: merging basis.} Exactly,
+\[
+g=c_0+a\,\sigma(\bar u-d)+2c_1\rho\,\Delta,\qquad
+\Delta=\frac{\sigma(\bar u+d)-\sigma(\bar u-d)}{2\rho}=\frac d{2\rho}\int_{-1}^1\sd(\bar u+td)\,dt.
+\]
+Along a subsequence, $(\omega,h)/\rho\to(\hat\kappa,\hat h)$, a unit vector with $\hat h\ge0$. Since $d/\rho\to\hat\kappa x+\hat h$,
+$\bar u\to x$ and $d\to0$ uniformly, we get $\Delta\to(\hat\kappa x+\hat h)\sd$ uniformly. Also $\sigma(\bar u-d)\to\sigma$.
+
+\emph{Step 3: limit identity.} The functions $1,\sigma,(\hat\kappa x+\hat h)\sd$ are independent: the last one has a double pole at
+$i\pi$ with coefficient $-(\hat\kappa i\pi+\hat h)\ne0$. By Lemma~\ref{lem:stable}, $(c_0,a,2c_1\rho)$ is bounded, and every
+limit point $(A,B,C)$ satisfies $\sd=A+B\sigma+C(\hat\kappa x+\hat h)\sd$, that is,
+\[
+\bigl(1-C\hat h-C\hat\kappa z\bigr)\sd=A+B\sigma .
+\]
+The right side has at most simple poles. So $1-C\hat h-iC\hat\kappa\pi(2m+1)=0$ for all $m$, giving $C\hat\kappa=0$ and $C\hat h=1$.
+Hence $C\ne0$, $\hat\kappa=0$, $\hat h=1$, $C=1$, and then $A=B=0$.
+
+\emph{Conclusion.} The limit is unique, so for the whole sequence $c_0\to0$, $a\to0$, $\omega/\rho\to0$, $h/\rho\to1$ and
+$2c_1\rho\to1$. In particular $h_k>0$ for large $k$, and $\omega/h\to0$. Since $c=c_1-a/2$,
+$2ch=2c_1\rho\,(h/\rho)-ah\to1$. Finally $\norm{\theta_k}\to\infty$ because $|c_k|\to\infty$.
+This proves Theorem~\ref{thm:rigid}. \qed
+
+\begin{remark}[an alternative route]
+Before Propositions~\ref{prop:A5}--\ref{prop:B} were found, the degenerations with an inner weight tending to $0$ were excluded
+directly (\texttt{QST-P02-002\_A3.md}). If both weights tend to $0$, the network is, up to $o(1)$, an element of the kernel of an
+operator whose spectrum tends to $\{0\}$, and is therefore close to a cubic polynomial. This gives
+$\liminf\norm{g_k-\sd}\ge\operatorname{dist}(\sd,\mathcal P_3)\approx1.064\times10^{-3}$ (numerical estimate, not certified).
+Proposition~\ref{prop:B} contains these cases.
+\end{remark}
+
+\section{Lower bound}\label{sec:lower}
+
+\begin{proposition}[local expansion]\label{prop:expansion}
+For a normalized $\theta$ with $h>0$ put $\varepsilon=2ch-1$, $\kappa=\omega/h$, $\mu=\bar w-1$, $\nu=\bar b$, and
+$\zeta=(c_0,a,\varepsilon,\kappa,\nu,\mu)$ (ordered to match $T$). There is an absolute constant $K$ such that, whenever $|\zeta|\le1$ and $h\le1$,
+\[
+\Phi(\theta)-\sd=T\zeta+h^2q+Q,\qquad \norm Q\le K\bigl(|\zeta|^2+h^2|\zeta|+h^4\bigr),
+\]
+where $T$ is the map of Lemma~\ref{lem:indep}, i.e.
+$T\zeta=c_0+a\sigma+\varepsilon\sd+\kappa x\sd+\mu x\sigma''+\nu\sigma''$.
+\end{proposition}
+\begin{proof}
+Write $\Phi=c_0+\tfrac a2S+cA$ with $S=\sigma(\bar u+d)+\sigma(\bar u-d)$ and $A=\sigma(\bar u+d)-\sigma(\bar u-d)$, where $d=h(1+\kappa x)$, $|d|\le2h$.
+By Taylor's theorem, $|S-2\sigma(\bar u)|\le M_2d^2$ and $A=2d\sd(\bar u)+\tfrac{d^3}3\sigma'''(\bar u)+r_A$ with $|r_A|\le\tfrac{M_5}{60}|d|^5$. With
+$c=(1+\varepsilon)/(2h)$,
+\[
+cA=(1+\varepsilon)(1+\kappa x)\sd(\bar u)+\tfrac{h^2}6(1+\varepsilon)(1+\kappa x)^3\sigma'''(\bar u)+cr_A,\qquad |cr_A|\le\tfrac{16M_5}{60}\,(1+|\varepsilon|)\,h^4 .
+\]
+Write $\bar u=x+\mu x+\nu$, so $|\bar u-x|\le|\mu|+|\nu|$. Then:
+\begin{itemize}
+\item $\sd(\bar u)=\sd+(\mu x+\nu)\sigma''+r_1$ with $|r_1|\le\tfrac{M_3}2(|\mu|+|\nu|)^2$;
+\item $(1+\varepsilon)(1+\kappa x)\sd(\bar u)-\bigl(\sd+\varepsilon\sd+\kappa x\sd+(\mu x+\nu)\sigma''\bigr)$ is a sum of terms that are each a
+product of at least two components of $\zeta$, times bounded functions;
+\item $|a\sigma(\bar u)-a\sigma|\le M_1|a|(|\mu|+|\nu|)$;
+\item $\bigl|\tfrac{h^2}6[(1+\varepsilon)(1+\kappa x)^3\sigma'''(\bar u)-\sigma''']\bigr|\le K'h^2|\zeta|$;
+\item $\tfrac{|a|}2|S-2\sigma(\bar u)|\le2M_2|a|h^2$.
+\end{itemize}
+Collecting terms gives the claim. The bounds use only the global constants $M_1,\dots,M_5$. The $h^4$ term comes from
+the fifth-order remainder of $A$ multiplied by the divergent $c=O(h^{-1})$.
+\end{proof}
+
+\begin{proposition}\label{prop:lower}
+$\liminf_{R\to\infty}R^2E_2(R)\ge C^*$.
+\end{proposition}
+\begin{proof}
+Let $R_k\to\infty$ and let $\theta_k$ attain $E_2(R_k)=:e_k$. The minimum exists: the ball is compact and the objective continuous.
+By Proposition~\ref{prop:upper}, $e_k=O(R_k^{-2})\to0$. Normalize $\theta_k$. This does not change $\Phi(\theta_k)$ or $c_1^2+c_2^2$, and it may
+increase $\norm{\theta_k}$, which is not used below. By Theorem~\ref{thm:rigid}, $\zeta_k\to0$ and $h_k\to0$ with $h_k>0$.
+
+\emph{Budget.} $c_1=c+\tfrac a2$ and $c_2=-c+\tfrac a2$ give $c_1^2+c_2^2=2c^2+\tfrac{a^2}2$, so
+$R_k^2\ge2c_k^2=\tfrac{(1+\varepsilon_k)^2}{2h_k^2}$. Hence $R_k^2h_k^2\ge\tfrac12(1+\varepsilon_k)^2$ and $e_k=O(h_k^2)$.
+
+\emph{Stability.} By Lemma~\ref{lem:indep} and Proposition~\ref{prop:expansion},
+$\gamma|\zeta_k|\le e_k+h_k^2\norm q+K(|\zeta_k|^2+h_k^2|\zeta_k|+h_k^4)$. For large $k$, $K(|\zeta_k|+h_k^2)\le\gamma/2$, so
+$|\zeta_k|=O(e_k+h_k^2)=O(h_k^2)$, and therefore $\norm{Q_k}=O(h_k^4)$.
+
+\emph{Distance.} $T\zeta_k/h_k^2\in V$, so $\norm{q+T\zeta_k/h_k^2}\ge m^*$ and
+$e_k=\norm{T\zeta_k+h_k^2q+Q_k}\ge h_k^2m^*-O(h_k^4)$. Therefore
+\[
+R_k^2e_k\ge R_k^2h_k^2\bigl(m^*-O(h_k^2)\bigr)\ge\tfrac12(1+\varepsilon_k)^2\bigl(m^*-O(h_k^2)\bigr)\longrightarrow\tfrac{m^*}2=C^* .
+\]
+The sequence $R_k$ was arbitrary.
+\end{proof}
+
+Propositions~\ref{prop:upper} and~\ref{prop:lower}, with Lemma~\ref{lem:even}, prove Theorem~\ref{thm:main} except for the numerical
+enclosure. The analytic proof does not use any numerical value.
+
+\section{The value of \texorpdfstring{$C^*$}{C*}}\label{sec:cert}
+
+The enclosure is computer-assisted (record CERT-001; script \texttt{certify\_cstar.py}, certificate
+\texttt{cstar\_certificate.json}; Arb ball arithmetic via python-flint 0.9.0 at 200 bits; re-checked in CI at 100, 200 and 400 bits).
+\begin{itemize}
+\item \emph{Lower bound (de la Vallée Poussin).} For $x_1<\dots<x_4$ in $[-1,1]$ and the basis $(1,\sd,x\sigma'')$, cofactor weights $y_i$
+annihilate the basis. Hence $|\sum_iy_iq(x_i)|\le(\sum_i|y_i|)\norm{q+v}$ for every $v$. With $x=(-1,-\tfrac{10649}{12500},-\tfrac{9537}{20000},0)$ this gives
+$m^*\ge4.33024931374\times10^{-6}$.
+\item \emph{Upper bound (branch and bound).} For rational $(\alpha,\delta,\beta)$ stored in the certificate, $\sup|q+\alpha x\sigma''+\delta\sd+\beta|$ is
+enclosed by bisection with the mean-value form. This took 4107 boxes, depth 19 and tolerance $10^{-12}$, and gives $m^*\le4.33025032015\times10^{-6}$.
+\end{itemize}
+The audit of the code (items AUD-C01, C04, C05, C06, C08 and C10 of CERT-001) is pending.
+
+\section{Sources, attribution and open points}\label{sec:attr}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.62\textwidth}@{}}
+\toprule
+Part & Source \\
+\midrule
+Upper bound, Lemmas~\ref{lem:indep}--\ref{lem:even}, Prop.~\ref{prop:expansion} (form) & derivation \texttt{QST-P02-001.md} \\
+Identity \eqref{eq:ND}, polynomial-limit cases & \texttt{QST-P02-002\_A3.md} \\
+Lemma~\ref{lem:escape} (bounded case P+), denominator argument for zero weights and saturation & external AI review, 18 Dec 2026 \\
+Odd-weight exclusion by the spectrum of $N_*$ & \texttt{QST-P02-002\_B.md} (shortened count from the review) \\
+Lemma~\ref{lem:escape} (divergent case), Prop.~\ref{prop:A5} & external AI review; audited in \texttt{QST-P02-002\_A5.md} \\
+Section~\ref{sec:outer} & \texttt{QST-P02-002\_A5.md} \\
+Explicit remainder bookkeeping in Prop.~\ref{prop:expansion}, budget via $2c^2$ & external AI review, 18 Dec 2026 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Related literature.} The non-closedness of fixed-width networks and the divergence of parameters are known in
+general \citep{petersen}. The witness $\sd$ appears in \citet{girosi1990}. Closures of exponential sums and extended
+$\gamma$-polynomials are classical \citep{braess1986,werner1969,schmidt1970}; they cover one-parameter kernels and not
+$\sigma(wx+b)$. We know of no source for Theorems~\ref{thm:main} and~\ref{thm:rigid}, but no systematic search has been made.
+
+\paragraph{Open before E4.}
+\begin{enumerate}
+\item Verification of every step by the researcher.
+\item Audit of the certificate code.
+\item A2 anteriority search, covering ridge-function closures and the works citing \citet{petersen} and \citet{girosi1990}.
+\end{enumerate}
+
+\bibliographystyle{plainnat}
+\bibliography{referencias}
+\end{document}

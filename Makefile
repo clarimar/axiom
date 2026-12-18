@@ -27,6 +27,8 @@ docs:
 	mkdir -p build
 	cd docs/plan && latexmk -pdf -interaction=nonstopmode -outdir=../../build AXIOM_plano_geral_v1.2.1.tex
 	cd docs/protocols && latexmk -pdf -interaction=nonstopmode -outdir=../../build 01_protocolo_cientifico.tex
+	cp bibliography/referencias.bib docs/proofs/
+	cd docs/proofs && latexmk -pdf -interaction=nonstopmode -outdir=../../build CON-001_proof.tex
 
 clean:
 	rm -rf build .pytest_cache

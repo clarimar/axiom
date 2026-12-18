@@ -25,7 +25,8 @@ premises:
 - sup norm on [-1,1]
 - logistic sigmoid
 open_items:
-- Researcher verification of Lemma A (derivations QST-P02-002_A3/_B/_A5) and Proposition 2, then E4
+- Researcher verification of docs/proofs/CON-001_proof.tex (all steps), then E4
+- Audit of the CERT-001 code (AUD-C01, C04, C05, C06, C08, C10)
 - Anteriority search (A2) before any novelty claim
 notes: 'Evidence: projects/P02_existence/notes/QST-P02-001_experiment-1.md'
 references:
@@ -52,6 +53,11 @@ history:
 - date: '2026-12-18'
   note: Lemma A proved (A.3, Lemma B, A.5, A.8; parts proposed by the external review, audited). Proof
     of lim R^2 E_2(R) = C* complete, pending researcher verification; evidence kept at E2 per protocol
+- date: '2026-12-18'
+  note: 'Second external AI review: no remaining gap found in the analytic chain (Lemma A, remainder estimate,
+    stability, budget under sign flips, upper bound). Consolidated proof docs/proofs/CON-001_proof.tex
+    (7 pp., built in CI). Evidence unchanged pending researcher verification; CERT-001 code audit and
+    A2 search pending'
 tests:
 - tests/test_con_001_upper_bound.py
 - tests/test_con_001_cstar_certificate.py
