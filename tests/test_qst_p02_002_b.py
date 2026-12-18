@@ -20,7 +20,8 @@ def Q(v, x):
 def test_factorization_odd_weights():
     """1 + e^{-v x} = (1 + e^{-x}) Q_v for odd v."""
     for v in (1, 3, 5, 7):
-        assert np.max(np.abs(1 + np.exp(-v * X) - (1 + np.exp(-X)) * Q(v, X))) < 1e-12
+        lhs = 1 + np.exp(-v * X)
+        assert np.max(np.abs(lhs - (1 + np.exp(-X)) * Q(v, X))) < 1e-13 * np.max(np.abs(lhs))
 
 
 def test_numerator_for_odd_weights():
