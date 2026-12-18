@@ -18,6 +18,7 @@ premises:
 - continuity of the parametrization in sup norm
 - compactness of [-1,1]
 references:
+- girosi1989memo
 - girosi1990
 - petersen
 tests:
@@ -30,7 +31,10 @@ history:
   note: 'reference qualified after LIT-P02-001: phenomenon known, witness and proof ours'
 - date: '2026-12-17'
   note: 'full reading of Petersen et al.: Girosi-Poggio 1990 identified as earlier source of non-closedness'
-notes: 'Non-closedness of sigmoid networks in C(Omega) is known: Girosi-Poggio 1990 (Prop. 4.1, shallow
-  logistic networks) and Petersen-Raslan-Voigtlaender (Thm 3.3 (ii), witness sigma + c x, boundedness
-  argument). Whether the witness sigma'' with the pole-order proof is in Girosi-Poggio is to be checked
-  (LIT-P02-001).'
+- date: '2026-12-18'
+  note: 'LIT-P02-002: witness sigma'' found in Girosi-Poggio 1989/1990 Prop. 4.1; references updated'
+notes: 'Witness sigma'' and its difference-quotient construction are classical: Girosi-Poggio, AI Memo
+  1164 (1989) / Biol. Cybern. 63 (1990), Prop. 4.1, class without constant term, non-membership stated
+  as ''easily seen''. Non-closedness in C also in Petersen-Raslan-Voigtlaender Thm 3.3 (ii) (different
+  witness). Our reconstruction adds: non-membership for every finite N including a constant term, by pole
+  orders; divergence ||theta_n|| -> infinity of every minimizing sequence. No novelty claimed (LIT-P02-002).'

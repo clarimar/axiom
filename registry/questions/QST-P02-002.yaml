@@ -31,10 +31,10 @@ open_items:
 - A.7 Necessity of merging of the inner parameters
 - A.8 Identification of the limit configuration by pole matching
 - A.9 Quantitative control |Delta_k| = O(eps_k + h_k^2) (done in Proposition 2 given A.1-A.8; audit pending)
-- 'Read Girosi-Poggio 1990 (girosi1990) and Kainen-Kurkova-Vogt 1999 (kainen1999): witness used for non-closedness
-  and any treatment of divergent sequences'
 - 'Template: proof of Petersen et al. Thm 3.8 (App. D.8) for A.4/A.5; for analytic sigma the role of singularity
   hyperplanes is played by the complex poles (i pi (2k+1) - b)/w'
+- 'Anteriority leads: Kainen-Kurkova-Vogt 1999/2000; works citing Girosi-Poggio 1990 and Petersen et al.
+  2021'
 notes: 'Evidence E2: every optimum of experiment 1 has this form. With Lemma A, CON-001 follows (derivation,
   Proposition 2).'
 references:
@@ -52,3 +52,6 @@ history:
     (N5) for sigmoids'
 - date: '2026-12-17'
   note: full reading of Petersen et al. (page-checked); leads Girosi-Poggio 1990, Kainen et al. 1999/2000
+- date: '2026-12-18'
+  note: 'LIT-P02-002: Girosi-Poggio give the sigma'' witness (no proof of non-membership, no divergence,
+    no rates); Lemma A (N4) still not found in the literature'
