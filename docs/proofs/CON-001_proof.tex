@@ -24,7 +24,7 @@
 \title{Sharp parameter-constrained approximation of the logistic derivative\\by two-neuron networks\\[4pt]
 \large Complete proof of CON-001 --- working document}
 \author{AXIOM, subproject P02}
-\date{18 December 2026 (rev.~1: corrections REV-001--008) --- candidate proof, pending human verification}
+\date{18 December 2026 (rev.~2: REV-001--008; audit of 19 Dec) --- candidate proof, pending human verification}
 
 \begin{document}
 \maketitle
@@ -82,7 +82,7 @@ w_{i,k}\to1,\quad b_{i,k}\to0\ (i=1,2),\qquad h_k>0\ \text{for large }k,\\
 c_{0,k}\to0,\qquad a_k\to0,\qquad \frac{\omega_k}{h_k}\to0,\qquad 2c_kh_k\to1 .
 \end{gathered}
 \]
-In particular $\norm{\theta_k}\to\infty$.
+In particular $\norm{\theta_k}_2\to\infty$.
 \end{theorem}
 
 The plan: Section~\ref{sec:prelim} collects facts about $\sigma$; Section~\ref{sec:upper} proves the upper bound;
@@ -143,10 +143,10 @@ around $x$ ($|u-x|\le|\alpha|h^2$) yields
 \norm{\Phi(\theta_n)-\sd-h^2\rho}\le Kh^4,\qquad
 K=\tfrac{\alpha^2M_3}2+\tfrac{|\alpha|M_4}6+|\alpha\delta|M_2+\tfrac{|\delta|M_3}6+\tfrac{(1+|\delta|)M_5}{120}.
 \]
-\emph{Norm.} $\norm{\theta_n}^2=\beta^2h^4+2c^2+2w^2+2h^2\le\tfrac{n^2}2+c'$ with
+\emph{Norm.} $\norm{\theta_n}_2^2=\beta^2h^4+2c^2+2w^2+2h^2\le\tfrac{n^2}2+c'$ with
 $c'=4+\delta^++\tfrac{\delta^2}2+4|\alpha|+2\alpha^2+\beta^2$, where $\delta^+=\max(\delta,0)$.
 
-For $R^2\ge c'+\tfrac12$ take $n^2=2(R^2-c')$. Then $\norm{\theta_n}\le R$ and
+For $R^2\ge c'+\tfrac12$ take $n^2=2(R^2-c')$. Then $\norm{\theta_n}_2\le R$ and
 $E_2(R)\le\frac{\norm\rho}{2(R^2-c')}+\frac K{4(R^2-c')^2}$. So $\limsup R^2E_2(R)\le\tfrac12\norm\rho$. Minimize over
 $(\alpha,\delta,\beta)$ and use Lemma~\ref{lem:even}.
 \end{proof}
@@ -275,7 +275,7 @@ Hence $C\ne0$, $\hat\kappa=0$, $\hat h=1$, $C=1$, and then $A=B=0$.
 
 \emph{Conclusion.} The limit is unique, so for the whole sequence $c_0\to0$, $a\to0$, $\omega/\rho\to0$, $h/\rho\to1$ and
 $2c_1\rho\to1$. In particular $h_k>0$ for large $k$, and $\omega/h\to0$. Since $c=c_1-a/2$,
-$2ch=2c_1\rho\,(h/\rho)-ah\to1$. Finally $\norm{\theta_k}\to\infty$ because $|c_k|\to\infty$.
+$2ch=2c_1\rho\,(h/\rho)-ah\to1$. Finally $\norm{\theta_k}_2\to\infty$ because $|c_k|\to\infty$.
 This proves Theorem~\ref{thm:rigid}. \qed
 
 \begin{remark}[an alternative route]
@@ -323,7 +323,7 @@ $\liminf_{R\to\infty}R^2E_2(R)\ge C^*$.
 \begin{proof}
 Let $R_k\to\infty$ and let $\theta_k$ attain $E_2(R_k)=:e_k$. The minimum exists: the ball is compact and the objective continuous.
 By Proposition~\ref{prop:upper}, $e_k=O(R_k^{-2})\to0$. Normalize $\theta_k$. This does not change $\Phi(\theta_k)$ or $c_1^2+c_2^2$, and it may
-increase $\norm{\theta_k}$, which is not used below. By Theorem~\ref{thm:rigid}, $\zeta_k\to0$ and $h_k\to0$ with $h_k>0$.
+increase $\norm{\theta_k}_2$, which is not used below. By Theorem~\ref{thm:rigid}, $\zeta_k\to0$ and $h_k\to0$ with $h_k>0$.
 
 \emph{Budget.} $c_1=c+\tfrac a2$ and $c_2=-c+\tfrac a2$ give $c_1^2+c_2^2=2c^2+\tfrac{a^2}2$, so
 $R_k^2\ge2c_k^2=\tfrac{(1+\varepsilon_k)^2}{2h_k^2}$. Hence $R_k^2h_k^2\ge\tfrac12(1+\varepsilon_k)^2$ and $e_k=O(h_k^2)$.
@@ -343,18 +343,36 @@ The sequence $R_k$ was arbitrary.
 Propositions~\ref{prop:upper} and~\ref{prop:lower}, with Lemma~\ref{lem:even}, prove Theorem~\ref{thm:main} except for the numerical
 enclosure. The analytic proof does not use any numerical value.
 
+\begin{corollary}[minimal budget]\label{cor:budget}
+Let $R_{\min}(\epsilon)=\inf\{R\ge0:E_2(R)\le\epsilon\}$. Then $R_{\min}(\epsilon)<\infty$ for every $\epsilon>0$, and
+$R_{\min}(\epsilon)\sim\sqrt{C^*/\epsilon}$ as $\epsilon\to0^+$.
+\end{corollary}
+\begin{proof}
+$E_2$ is nonincreasing and tends to $0$, so $R_{\min}(\epsilon)<\infty$. Also $E_2(R)>0$ for every $R$: the minimum over the
+compact ball is attained, and $\Phi(\theta)=\sd$ is impossible, since the constant sequence $\theta_k=\theta$ would contradict
+$\norm{\theta_k}_2\to\infty$ in Theorem~\ref{thm:rigid}. Hence $R_{\min}(\epsilon)\to\infty$ as $\epsilon\to0^+$.
+
+Fix $\eta\in(0,C^*)$. By Theorem~\ref{thm:main} there is $R_\eta$ with $(C^*-\eta)R^{-2}\le E_2(R)\le(C^*+\eta)R^{-2}$ for $R\ge R_\eta$. Take
+$\epsilon$ so small that $R_{\min}(\epsilon)\ge R_\eta$ and $\sqrt{(C^*+\eta)/\epsilon}\ge R_\eta$.
+\begin{itemize}
+\item Every $R>R_{\min}(\epsilon)$ has $E_2(R)\le\epsilon$, so $R\ge\sqrt{(C^*-\eta)/\epsilon}$. Hence $R_{\min}(\epsilon)\ge\sqrt{(C^*-\eta)/\epsilon}$.
+\item $R=\sqrt{(C^*+\eta)/\epsilon}$ gives $E_2(R)\le\epsilon$. Hence $R_{\min}(\epsilon)\le\sqrt{(C^*+\eta)/\epsilon}$.
+\end{itemize}
+Let $\eta\to0$.
+\end{proof}
+
 \section{The value of \texorpdfstring{$C^*$}{C*}}\label{sec:cert}
 
 The enclosure is computer-assisted (record CERT-001; script \texttt{certify\_cstar.py}, certificate
 \texttt{cstar\_certificate.json}; Arb ball arithmetic via python-flint 0.9.0 at 200 bits; re-checked in CI at 100, 200 and 400 bits).
 \begin{itemize}
 \item \emph{Lower bound (de la Vallée Poussin).} For $x_1<\dots<x_4$ in $[-1,1]$ and the basis $(1,\sd,x\sigma'')$, cofactor weights $y_i$
-annihilate the basis. Hence $|\sum_iy_iq(x_i)|\le(\sum_i|y_i|)\norm{q+v}$ for every $v$. With $x=(-1,-\tfrac{10649}{12500},-\tfrac{9537}{20000},0)$ this gives
+annihilate the basis. Hence $|\sum_iy_iq(x_i)|\le(\sum_i|y_i|)\norm{q+v}$ for every $v$ in $\operatorname{span}\{1,\sd,x\sigma''\}$. This bounds the reduced problem; by Lemma~\ref{lem:even} its minimum equals $m^*=\operatorname{dist}(q,V)$. The four points need not annihilate all six functions of $V$. With $x=(-1,-\tfrac{10649}{12500},-\tfrac{9537}{20000},0)$ this gives
 $m^*\ge4.33024931374\times10^{-6}$.
 \item \emph{Upper bound (branch and bound).} For rational $(\alpha,\delta,\beta)$ stored in the certificate, $\sup|q+\alpha x\sigma''+\delta\sd+\beta|$ is
 enclosed by bisection with the mean-value form. This took 4107 boxes, depth 19 and tolerance $10^{-12}$, and gives $m^*\le4.33025032015\times10^{-6}$.
 \end{itemize}
-An external reviewer reports an independent re-certification of both endpoints. It used fixed-scale integer interval arithmetic (scale $10^{40}$), Taylor enclosures of the exponential and exact integer comparisons, with 2051 boxes and depth 18. Its script is not yet in the repository and has not been checked here. The audit of the original code (items AUD-C01, C04, C05, C06, C08 and C10 of CERT-001) is pending.
+An independent AI-assisted computational check (not a human review) reports a re-certification of both endpoints. It used fixed-scale integer interval arithmetic (scale $10^{40}$), Taylor enclosures of the exponential and exact integer comparisons, with about 2050 boxes and depth 18. Its script is not yet in the repository and has not been checked here. The same check found a flaw in the export of the endpoints: they were re-parsed from the centres of display strings and formatted through binary64, so the rounding direction was not guaranteed. The published interval was unaffected, because its margins are about $7\times10^{-15}$ against shifts of order $10^{-21}$. The export now converts the raw Arb endpoints to exact dyadic rationals and rounds them by integer division, and CI compares the published decimals exactly with those endpoints at 100, 200 and 400 bits (audit item AUD-C13). The audit of the original code (items AUD-C01, C04, C05, C06, C08 and C10 of CERT-001) is pending.
 
 \section{Sources, attribution and open points}\label{sec:attr}
 
@@ -371,6 +389,7 @@ Lemma~\ref{lem:escape} (divergent case), Prop.~\ref{prop:A5} & external AI revie
 Section~\ref{sec:outer} & \texttt{QST-P02-002\_A5.md} \\
 Explicit remainder bookkeeping in Prop.~\ref{prop:expansion}, budget via $2c^2$ & external AI review, 18 Dec 2026 \\
 Precision corrections REV-001--REV-008 & external AI review of this document, 18 Dec 2026 \\
+Corollary~\ref{cor:budget} (sandwich proof); export flaw of CERT-001 and its fix & AI-assisted audit, 19 Dec 2026 \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -382,7 +401,7 @@ sequence has $L^p$ error, $p\in[1,\infty]$, at most $C_p/\norm{\Phi_n}_{\mathrm{
 entry of the weights plus that of the biases. They state the full relationship between error decay and parameter growth for
 fixed architectures as an open problem (their Sect.~3.2). Theorem~\ref{thm:main} answers it in one case (logistic $\sigma$, two
 neurons, target $\sd$, sup norm, Euclidean budget): the optimal rate is $R^{-2}$, attained by a central rather than a forward difference, with the
-exact constant. Theorem~\ref{thm:rigid} describes every approximating sequence. Equivalently, the smallest budget achieving error
+exact constant. Theorem~\ref{thm:rigid} describes every approximating sequence. Equivalently (Corollary~\ref{cor:budget}), the smallest budget achieving error
 $\epsilon$ satisfies $R_{\min}(\epsilon)\sim\sqrt{C^*/\epsilon}$ as $\epsilon\to0$. Related work on sharpness of rates in the number of neurons
 \citep{goebbels2020} and on identifiability of sigmoidal networks through their meromorphic structure \citep{vlacic2022} uses different
 settings. The witness $\sd$ appears in \citet{girosi1990}. Closures of exponential sums and extended

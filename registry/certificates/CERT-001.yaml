@@ -47,7 +47,8 @@ audit:
   item: Subdivision and termination criteria
   status: pending
 - id: AUD-C09
-  item: Outward rounding of published endpoints
+  item: 'Outward rounding of published endpoints (exact since 2026-12-19: integer rounding of exact dyadic
+    endpoints, no binary64, no asserts)'
   status: automated
 - id: AUD-C10
   item: Independence of the certificate from the LP solver
@@ -58,6 +59,10 @@ audit:
 - id: AUD-C12
   item: Correspondence between the JSON certificate and the stated result
   status: automated
+- id: AUD-C13
+  item: 'Serialization: published decimals compared exactly with the raw Arb endpoints (not re-parsed
+    display strings) at 100, 200, 400 bits'
+  status: automated
 references: []
 tests:
 - tests/test_con_001_cstar_certificate.py
@@ -67,3 +72,10 @@ history:
 - date: '2026-12-16'
   note: added AUD-C03 and AUD-C07 assertions, outward-rounded endpoints, dependency versions, precision
     sweep; certified values unchanged
+- date: '2026-12-19'
+  note: 'AI-assisted audit (not human review): bounding algorithms valid; flaw found in the export (endpoints
+    re-parsed from the centres of display strings, rounding through binary64; shifts ~1e-21 in the wrong
+    direction, margins ~7e-15, published interval unaffected). Reviewer''s patch checked line by line
+    and applied; certificate regenerated (only a display radius digit changed); exact regression tests
+    added (AUD-C13). Reviewer reports an independent integer-interval re-certification (script sha256
+    3027628a..., not yet in the repository). Evidence unchanged (E3): human audit items still pending'
