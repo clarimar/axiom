@@ -24,7 +24,7 @@
 \title{Sharp parameter-constrained approximation of the logistic derivative\\by two-neuron networks\\[4pt]
 \large Complete proof of CON-001 --- working document}
 \author{AXIOM, subproject P02}
-\date{18 December 2026 (rev.~2.1: REV-001--008, audits of 19 Dec; analytic content frozen) --- candidate proof, pending human verification}
+\date{18 December 2026 (rev.~2.2: literature; analytic content frozen at rev.~2.1) --- candidate proof, pending human verification}
 
 \begin{document}
 \maketitle
@@ -158,7 +158,9 @@ With $a_i=e^{-b_i}>0$ and $D=(1+a_1e^{-w_1x})(1+a_2e^{-w_2x})>0$,
 \Phi(\theta)\,D=c_0D+c_1(1+a_2e^{-w_2x})+c_2(1+a_1e^{-w_1x})\in\operatorname{span}\{1,e^{-w_1x},e^{-w_2x},e^{-(w_1+w_2)x}\}.
 \end{equation}
 So $\Phi=N/D$, where $N$ and $D$ are exponential sums of order at most four in the sense of \citet[Ch.~VI]{braess1986}.
-Both lie in $\ker L$ with $L=\partial(\partial+w_1)(\partial+w_2)(\partial+w_1+w_2)$, a constant-coefficient operator of order 4
+This common-denominator form is elementary. \citet[pp.~23--24]{goebbels2020} uses it for sums of logistic functions to count
+zeros. Here it is used differently: to identify limits through annihilating operators and pole matching.
+The functions $N$ and $D$ both lie in $\ker L$ with $L=\partial(\partial+w_1)(\partial+w_2)(\partial+w_1+w_2)$, a constant-coefficient operator of order 4
 (also when exponents coincide).
 
 \begin{lemma}[spectral escape]\label{lem:escape}
@@ -406,7 +408,11 @@ $\epsilon$ satisfies $R_{\min}(\epsilon)\sim\sqrt{C^*/\epsilon}$ as $\epsilon\to
 \citep{goebbels2020} and on identifiability of sigmoidal networks through their meromorphic structure \citep{vlacic2022} uses different
 settings. The witness $\sd$ appears in \citet{girosi1990}. Closures of exponential sums and extended
 $\gamma$-polynomials are classical \citep{braess1986,werner1969,schmidt1970}; they cover one-parameter kernels and not
-$\sigma(wx+b)$. We know of no source for Theorems~\ref{thm:main} and~\ref{thm:rigid}, but no systematic search has been made.
+$\sigma(wx+b)$. Two methodological precedents should be named. \citet{bestehorn1979} identifies limits of bounded sequences of
+sums $\sum P_ie^{Q_i}$ through annihilating differential operators, away from a finite exceptional set; this is the
+pattern of Lemma~\ref{lem:escape} and of the interval chosen in Proposition~\ref{prop:A5}. The idea that the weights of a
+sigmoidal network are encoded in the singularities of its analytic continuation goes back to \citet{fefferman1994}
+and is developed by \citet{vlacic2022}. Those works concern exact identifiability, not limits, closures or rates. We know of no source for Theorems~\ref{thm:main} and~\ref{thm:rigid}, but no systematic search has been made.
 
 \paragraph{Open before E4.}
 \begin{enumerate}
