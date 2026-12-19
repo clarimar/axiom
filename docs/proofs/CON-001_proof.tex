@@ -24,7 +24,7 @@
 \title{Sharp parameter-constrained approximation of the logistic derivative\\by two-neuron networks\\[4pt]
 \large Complete proof of CON-001 --- working document}
 \author{AXIOM, subproject P02}
-\date{18 December 2026 (rev.~2: REV-001--008; audit of 19 Dec) --- candidate proof, pending human verification}
+\date{18 December 2026 (rev.~2.1: REV-001--008, audits of 19 Dec; analytic content frozen) --- candidate proof, pending human verification}
 
 \begin{document}
 \maketitle
@@ -66,7 +66,7 @@ Certified: $2.165124650\times10^{-6}\le C^*\le2.165125170\times10^{-6}$.
 
 \paragraph{Symmetries.} Two operations change $\theta$ but not $\Phi(\theta)$: permutation of the neurons, and the
 \emph{flip} of neuron $j$, $(c_j,w_j,b_j,c_0)\mapsto(-c_j,-w_j,-b_j,c_0+c_j)$, from $\sigma(-z)=1-\sigma(z)$. The flip changes
-$c_0$, hence $\norm\theta$, but preserves $c_1^2+c_2^2$, which is the only part of the norm used in the lower bound.
+$c_0$, hence $\norm\theta_2$, but preserves $c_1^2+c_2^2$, which is the only part of the norm used in the lower bound.
 A sequence is \emph{normalized} if $w_{1,k},w_{2,k}\ge0$ (flip when negative) and $b_{1,k}\ge b_{2,k}$ (permute).
 For a normalized $\theta$ define
 \[
@@ -349,7 +349,7 @@ $R_{\min}(\epsilon)\sim\sqrt{C^*/\epsilon}$ as $\epsilon\to0^+$.
 \end{corollary}
 \begin{proof}
 $E_2$ is nonincreasing and tends to $0$, so $R_{\min}(\epsilon)<\infty$. Also $E_2(R)>0$ for every $R$: the minimum over the
-compact ball is attained, and $\Phi(\theta)=\sd$ is impossible, since the constant sequence $\theta_k=\theta$ would contradict
+compact ball is attained, and $\Phi(\theta)=\sd$ is impossible, since the constant sequence $\theta_k=\theta$, after normalization (the flips and permutation of Section~1, which do not change $\Phi$ and keep the sequence bounded), would contradict
 $\norm{\theta_k}_2\to\infty$ in Theorem~\ref{thm:rigid}. Hence $R_{\min}(\epsilon)\to\infty$ as $\epsilon\to0^+$.
 
 Fix $\eta\in(0,C^*)$. By Theorem~\ref{thm:main} there is $R_\eta$ with $(C^*-\eta)R^{-2}\le E_2(R)\le(C^*+\eta)R^{-2}$ for $R\ge R_\eta$. Take
@@ -372,7 +372,7 @@ $m^*\ge4.33024931374\times10^{-6}$.
 \item \emph{Upper bound (branch and bound).} For rational $(\alpha,\delta,\beta)$ stored in the certificate, $\sup|q+\alpha x\sigma''+\delta\sd+\beta|$ is
 enclosed by bisection with the mean-value form. This took 4107 boxes, depth 19 and tolerance $10^{-12}$, and gives $m^*\le4.33025032015\times10^{-6}$.
 \end{itemize}
-An independent AI-assisted computational check (not a human review) reports a re-certification of both endpoints. It used fixed-scale integer interval arithmetic (scale $10^{40}$), Taylor enclosures of the exponential and exact integer comparisons, with about 2050 boxes and depth 18. Its script is not yet in the repository and has not been checked here. The same check found a flaw in the export of the endpoints: they were re-parsed from the centres of display strings and formatted through binary64, so the rounding direction was not guaranteed. The published interval was unaffected, because its margins are about $7\times10^{-15}$ against shifts of order $10^{-21}$. The export now converts the raw Arb endpoints to exact dyadic rationals and rounds them by integer division, and CI compares the published decimals exactly with those endpoints at 100, 200 and 400 bits (audit item AUD-C13). The audit of the original code (items AUD-C01, C04, C05, C06, C08 and C10 of CERT-001) is pending.
+An independent AI-assisted computational check (not a human review) reports a re-certification of both endpoints. It used fixed-scale integer interval arithmetic (scale $10^{40}$), Taylor enclosures of the exponential and exact integer comparisons, with about 2050 boxes and depth 18. Its script is in the repository (\texttt{certify\_cstar\_independent.py}), was reviewed line by line, and runs in CI (audit item AUD-C14). The same check found a flaw in the export of the endpoints: they were re-parsed from the centres of display strings and formatted through binary64, so the rounding direction was not guaranteed. The published interval was unaffected, because its margins are about $7\times10^{-15}$ against shifts of order $10^{-21}$. The export now converts the raw Arb endpoints to exact dyadic rationals and rounds them by integer division, and CI compares the published decimals exactly with those endpoints at 100, 200 and 400 bits (audit item AUD-C13). The audit of the original code (items AUD-C01, C04, C05, C06, C08 and C10 of CERT-001) is pending.
 
 \section{Sources, attribution and open points}\label{sec:attr}
 

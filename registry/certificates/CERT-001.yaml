@@ -63,8 +63,13 @@ audit:
   item: 'Serialization: published decimals compared exactly with the raw Arb endpoints (not re-parsed
     display strings) at 100, 200, 400 bits'
   status: automated
+- id: AUD-C14
+  item: 'Independent re-implementation (standard library, integer intervals at scale 1e40, no Arb) reproduces
+    both endpoints: derivations/certify_cstar_independent.py, tests/test_cert_001_independent.py'
+  status: automated
 references: []
 tests:
+- tests/test_cert_001_independent.py
 - tests/test_con_001_cstar_certificate.py
 history:
 - date: '2026-12-16'
@@ -79,3 +84,9 @@ history:
     and applied; certificate regenerated (only a display radius digit changed); exact regression tests
     added (AUD-C13). Reviewer reports an independent integer-interval re-certification (script sha256
     3027628a..., not yet in the repository). Evidence unchanged (E3): human audit items still pending'
+- date: '2026-12-19'
+  note: 'Second AI-assisted audit: patched certificate reproduced at 100/200/400 bits; serialization flaw
+    resolved. Independent implementation received (sha256 3027628a..., matches the audit report), reviewed
+    line by line here (interval arithmetic, exp tail bound 2/33!, derivative identities, cofactor lower
+    bound, evenness reduction to [-1,0], complete binary coverage) and added to the repository and CI
+    (AUD-C14). Evidence unchanged (E3): human audit pending'
