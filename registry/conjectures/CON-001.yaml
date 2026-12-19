@@ -25,12 +25,18 @@ premises:
 - sup norm on [-1,1]
 - logistic sigmoid
 open_items:
-- Researcher verification of docs/proofs/CON-001_proof.tex (all steps), then E4
-- Audit of the CERT-001 code (AUD-C01, C04, C05, C06, C08, C10)
-- Anteriority search (A2) before any novelty claim
+- Researcher verification of docs/proofs/CON-001_proof.tex, then E4
+- Audit of the CERT-001 code (AUD-C01, C04, C05, C06, C08, C10); add the reviewer's independent certification
+  script once received
+- 'Anteriority A2: forward citations of mahan2021, petersen, girosi1990; ridge-function closures; MathSciNet/zbMATH'
 notes: 'Evidence: projects/P02_existence/notes/QST-P02-001_experiment-1.md'
 references:
+- braess1986
+- girosi1990
+- goebbels2020
+- mahan2021
 - petersen
+- vlacic2022
 history:
 - date: '2026-12-16'
   note: registered from experiment 1 of QST-P02-001; evidence E2 (numerical)
@@ -58,6 +64,12 @@ history:
     stability, budget under sign flips, upper bound). Consolidated proof docs/proofs/CON-001_proof.tex
     (7 pp., built in CI). Evidence unchanged pending researcher verification; CERT-001 code audit and
     A2 search pending'
+- date: '2026-12-18'
+  note: 'External AI review of CON-001_proof.pdf: favourable, corrections REV-001..008 applied (rev. 1).
+    Reviewer reports an independent integer-interval re-certification of C* (script not yet in the repository).
+    Mahan et al. 2021 verified (Prop. 3.6: O(1/R) upper bound for a forward difference, max-entry norm,
+    two neurons, target rho''); the growth/error question is theirs, the sharp rate, constant and rigidity
+    not found so far. First targeted search: bibliography/searches/CON-001_2026-12-18.md'
 tests:
 - tests/test_con_001_upper_bound.py
 - tests/test_con_001_cstar_certificate.py

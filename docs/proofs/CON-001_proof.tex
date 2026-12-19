@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{geometry,booktabs}
+\usepackage{geometry,booktabs,tabularx}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{hyperref}
 \geometry{margin=2.5cm}
@@ -24,7 +24,7 @@
 \title{Sharp parameter-constrained approximation of the logistic derivative\\by two-neuron networks\\[4pt]
 \large Complete proof of CON-001 --- working document}
 \author{AXIOM, subproject P02}
-\date{18 December 2026 --- candidate proof, pending human verification}
+\date{18 December 2026 (rev.~1: corrections REV-001--008) --- candidate proof, pending human verification}
 
 \begin{document}
 \maketitle
@@ -39,9 +39,8 @@ of a merging pair centred at $(w,b)=(1,0)$ with the outer weights blowing up lik
 identity $\Phi=N/D$ with $N,D$ exponential sums of order at most four.
 \end{abstract}
 
-\paragraph{Status.} This document consolidates the derivations in
-\texttt{projects/P02\_existence/derivations/} (\texttt{QST-P02-001.md}, \texttt{QST-P02-002\_A3.md}, \texttt{\_B.md},
-\texttt{\_A5.md}). It is a candidate proof. Under the AXIOM protocol, AI-generated and AI-reviewed arguments do not raise the
+\paragraph{Status.} This document consolidates the derivations of subproject P02 (folder
+\texttt{derivations/}: \texttt{QST-P02-001.md}, \texttt{QST-P02-002\_A3.md}, \texttt{\_B.md}, \texttt{\_A5.md}). It is a candidate proof. Under the AXIOM protocol, AI-generated and AI-reviewed arguments do not raise the
 evidence level: E4 requires verification by the researcher, E5 an identified independent reviewer.
 No novelty is claimed: the systematic anteriority search (A2) has not been done. Section~\ref{sec:attr} records which
 parts came from which source.
@@ -55,7 +54,7 @@ Let $\sigma(t)=(1+e^{-t})^{-1}$. For $\theta=(c_0,c_1,w_1,b_1,c_2,w_2,b_2)\in\R^
 \Phi(\theta)(x)=c_0+c_1\sigma(w_1x+b_1)+c_2\sigma(w_2x+b_2),\qquad
 E_2(R)=\inf_{\norm\theta_2\le R}\norm{\Phi(\theta)-\sd}_{\infty,[-1,1]}.
 \]
-Throughout, $\norm\cdot$ without index is the sup norm on $[-1,1]$, and $\N=\Phi(\R^7)$. Put
+Throughout, $\norm\cdot$ without index is the sup norm of functions on $[-1,1]$; parameter vectors are measured by the Euclidean norm, written $\norm\theta_2$ for $\theta\in\R^7$ and $|v|$ for $v\in\R^6$. Also $\N=\Phi(\R^7)$. Put
 \[
 q=\tfrac16\sigma''',\qquad V=\operatorname{span}\{1,\sigma,\sd,x\sd,\sigma'',x\sigma''\},\qquad m^*=\operatorname{dist}(q,V),\qquad C^*=\tfrac12m^*.
 \]
@@ -78,7 +77,10 @@ $\bar u=\bar wx+\bar b$, $d=\omega x+h$, so that $w_ix+b_i=\bar u\pm d$.
 \begin{theorem}[rigidity]\label{thm:rigid}
 Let $\Phi(\theta_k)\to\sd$ uniformly on $[-1,1]$, with $(\theta_k)$ normalized. Then
 \[
-w_{i,k}\to1,\quad b_{i,k}\to0\ (i=1,2),\qquad h_k>0\ \text{for large }k,\qquad c_{0,k}\to0,\quad a_k\to0,\quad \frac{\omega_k}{h_k}\to0,\quad 2c_kh_k\to1 .
+\begin{gathered}
+w_{i,k}\to1,\quad b_{i,k}\to0\ (i=1,2),\qquad h_k>0\ \text{for large }k,\\
+c_{0,k}\to0,\qquad a_k\to0,\qquad \frac{\omega_k}{h_k}\to0,\qquad 2c_kh_k\to1 .
+\end{gathered}
 \]
 In particular $\norm{\theta_k}\to\infty$.
 \end{theorem}
@@ -130,7 +132,7 @@ in $\N$ is in general not in $\N$.
 $\limsup_{R\to\infty}R^2E_2(R)\le C^*$.
 \end{proposition}
 \begin{proof}
-Fix $\alpha,\delta,\beta$, let $\rho=q+\alpha x\sigma''+\delta\sd+\beta$, and for $n\ge1$, $h=1/n$, put
+Fix $\alpha,\delta,\beta$, let $\rho=q+\alpha x\sigma''+\delta\sd+\beta$, and for a real number $n\ge1$ (not necessarily an integer; the parameters are real), $h=1/n$, put
 $w=1+\alpha h^2$, $c=\tfrac{1+\delta h^2}{2h}$ and $\theta_n=(\beta h^2,\,c,\,w,\,h,\,-c,\,w,\,-h)$, so that
 $\Phi(\theta_n)=\beta h^2+c[\sigma(wx+h)-\sigma(wx-h)]$.
 
@@ -142,7 +144,7 @@ around $x$ ($|u-x|\le|\alpha|h^2$) yields
 K=\tfrac{\alpha^2M_3}2+\tfrac{|\alpha|M_4}6+|\alpha\delta|M_2+\tfrac{|\delta|M_3}6+\tfrac{(1+|\delta|)M_5}{120}.
 \]
 \emph{Norm.} $\norm{\theta_n}^2=\beta^2h^4+2c^2+2w^2+2h^2\le\tfrac{n^2}2+c'$ with
-$c'=4+\delta^++\tfrac{\delta^2}2+4|\alpha|+2\alpha^2+\beta^2$.
+$c'=4+\delta^++\tfrac{\delta^2}2+4|\alpha|+2\alpha^2+\beta^2$, where $\delta^+=\max(\delta,0)$.
 
 For $R^2\ge c'+\tfrac12$ take $n^2=2(R^2-c')$. Then $\norm{\theta_n}\le R$ and
 $E_2(R)\le\frac{\norm\rho}{2(R^2-c')}+\frac K{4(R^2-c')^2}$. So $\limsup R^2E_2(R)\le\tfrac12\norm\rho$. Minimize over
@@ -263,7 +265,7 @@ Along a subsequence, $(\omega,h)/\rho\to(\hat\kappa,\hat h)$, a unit vector with
 $\bar u\to x$ and $d\to0$ uniformly, we get $\Delta\to(\hat\kappa x+\hat h)\sd$ uniformly. Also $\sigma(\bar u-d)\to\sigma$.
 
 \emph{Step 3: limit identity.} The functions $1,\sigma,(\hat\kappa x+\hat h)\sd$ are independent: the last one has a double pole at
-$i\pi$ with coefficient $-(\hat\kappa i\pi+\hat h)\ne0$. By Lemma~\ref{lem:stable}, $(c_0,a,2c_1\rho)$ is bounded, and every
+$i\pi$ with coefficient $-(\hat\kappa i\pi+\hat h)\ne0$. By Lemma~\ref{lem:stable}, applied along any subsequence on which $(\omega,h)/\rho$ converges, $(c_0,a,2c_1\rho)$ is bounded along it. Since every subsequence has such a further subsequence, $(c_0,a,2c_1\rho)$ is bounded along the whole sequence, and every
 limit point $(A,B,C)$ satisfies $\sd=A+B\sigma+C(\hat\kappa x+\hat h)\sd$, that is,
 \[
 \bigl(1-C\hat h-C\hat\kappa z\bigr)\sd=A+B\sigma .
@@ -331,7 +333,7 @@ $\gamma|\zeta_k|\le e_k+h_k^2\norm q+K(|\zeta_k|^2+h_k^2|\zeta_k|+h_k^4)$. For l
 $|\zeta_k|=O(e_k+h_k^2)=O(h_k^2)$, and therefore $\norm{Q_k}=O(h_k^4)$.
 
 \emph{Distance.} $T\zeta_k/h_k^2\in V$, so $\norm{q+T\zeta_k/h_k^2}\ge m^*$ and
-$e_k=\norm{T\zeta_k+h_k^2q+Q_k}\ge h_k^2m^*-O(h_k^4)$. Therefore
+$e_k=\norm{T\zeta_k+h_k^2q+Q_k}\ge h_k^2m^*-O(h_k^4)$. Since $m^*>0$ and $h_k\to0$, the factor $m^*-O(h_k^2)$ is positive for large $k$, so the budget inequality may be multiplied in. Therefore
 \[
 R_k^2e_k\ge R_k^2h_k^2\bigl(m^*-O(h_k^2)\bigr)\ge\tfrac12(1+\varepsilon_k)^2\bigl(m^*-O(h_k^2)\bigr)\longrightarrow\tfrac{m^*}2=C^* .
 \]
@@ -352,12 +354,12 @@ $m^*\ge4.33024931374\times10^{-6}$.
 \item \emph{Upper bound (branch and bound).} For rational $(\alpha,\delta,\beta)$ stored in the certificate, $\sup|q+\alpha x\sigma''+\delta\sd+\beta|$ is
 enclosed by bisection with the mean-value form. This took 4107 boxes, depth 19 and tolerance $10^{-12}$, and gives $m^*\le4.33025032015\times10^{-6}$.
 \end{itemize}
-The audit of the code (items AUD-C01, C04, C05, C06, C08 and C10 of CERT-001) is pending.
+An external reviewer reports an independent re-certification of both endpoints. It used fixed-scale integer interval arithmetic (scale $10^{40}$), Taylor enclosures of the exponential and exact integer comparisons, with 2051 boxes and depth 18. Its script is not yet in the repository and has not been checked here. The audit of the original code (items AUD-C01, C04, C05, C06, C08 and C10 of CERT-001) is pending.
 
 \section{Sources, attribution and open points}\label{sec:attr}
 
 \begin{center}
-\begin{tabular}{@{}lp{0.62\textwidth}@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 \toprule
 Part & Source \\
 \midrule
@@ -368,12 +370,22 @@ Odd-weight exclusion by the spectrum of $N_*$ & \texttt{QST-P02-002\_B.md} (shor
 Lemma~\ref{lem:escape} (divergent case), Prop.~\ref{prop:A5} & external AI review; audited in \texttt{QST-P02-002\_A5.md} \\
 Section~\ref{sec:outer} & \texttt{QST-P02-002\_A5.md} \\
 Explicit remainder bookkeeping in Prop.~\ref{prop:expansion}, budget via $2c^2$ & external AI review, 18 Dec 2026 \\
+Precision corrections REV-001--REV-008 & external AI review of this document, 18 Dec 2026 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 \paragraph{Related literature.} The non-closedness of fixed-width networks and the divergence of parameters are known in
-general \citep{petersen}. The witness $\sd$ appears in \citet{girosi1990}. Closures of exponential sums and extended
+general \citep{petersen}. Closest to the present question is \citet{mahan2021}: for networks with two hidden neurons approximating the
+derivative $\rho'$ of the activation, their Proposition~3.6 (p.~8 of the arXiv version; proof in App.~A.3) shows that a forward-difference
+sequence has $L^p$ error, $p\in[1,\infty]$, at most $C_p/\norm{\Phi_n}_{\mathrm{total}}$, where $\norm\cdot_{\mathrm{total}}$ is the largest absolute
+entry of the weights plus that of the biases. They state the full relationship between error decay and parameter growth for
+fixed architectures as an open problem (their Sect.~3.2). Theorem~\ref{thm:main} answers it in one case (logistic $\sigma$, two
+neurons, target $\sd$, sup norm, Euclidean budget): the optimal rate is $R^{-2}$, attained by a central rather than a forward difference, with the
+exact constant. Theorem~\ref{thm:rigid} describes every approximating sequence. Equivalently, the smallest budget achieving error
+$\epsilon$ satisfies $R_{\min}(\epsilon)\sim\sqrt{C^*/\epsilon}$ as $\epsilon\to0$. Related work on sharpness of rates in the number of neurons
+\citep{goebbels2020} and on identifiability of sigmoidal networks through their meromorphic structure \citep{vlacic2022} uses different
+settings. The witness $\sd$ appears in \citet{girosi1990}. Closures of exponential sums and extended
 $\gamma$-polynomials are classical \citep{braess1986,werner1969,schmidt1970}; they cover one-parameter kernels and not
 $\sigma(wx+b)$. We know of no source for Theorems~\ref{thm:main} and~\ref{thm:rigid}, but no systematic search has been made.
 
@@ -381,7 +393,7 @@ $\sigma(wx+b)$. We know of no source for Theorems~\ref{thm:main} and~\ref{thm:ri
 \begin{enumerate}
 \item Verification of every step by the researcher.
 \item Audit of the certificate code.
-\item A2 anteriority search, covering ridge-function closures and the works citing \citet{petersen} and \citet{girosi1990}.
+\item A2 anteriority search, covering ridge-function closures and the works citing \citet{petersen}, \citet{girosi1990} and \citet{mahan2021}; a first targeted search is recorded in \texttt{bibliography/searches/CON-001\_2026-12-18.md}.
 \end{enumerate}
 
 \bibliographystyle{plainnat}
