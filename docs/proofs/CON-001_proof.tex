@@ -416,14 +416,24 @@ and is developed by \citet{vlacic2022}. The linear independence of neurons throu
 (our Lemma~\ref{lem:indep} is of this kind) is Theorem~1 of \citet{albertini1993}, with roots in \citet{sussmann1992}. Those works concern exact identifiability, not limits, closures or rates. The closest work found is \citet{williamson1995}. For networks with unit input weights they characterize the
 closure of the $n$-neuron set (combinations of $\sigma^{(j)}(x-a_i)$), prove existence and uniqueness of best approximation,
 and exhibit $\sd$ as a limit (their Example~4.2). Their closure is the coalescence construction of \citet{barrar1973} for a one-parameter kernel, here $\sigma(x-a)$. Their sequel \citet{helmke1995} treats free input weights only as a formal two-variable
-parametrization and leaves its interpretation open. Theorem~\ref{thm:rigid} complements their picture: with free weights, every sequence approximating $\sd$ is forced back
-to unit weights and merging translates. We know of no source for Theorems~\ref{thm:main} and~\ref{thm:rigid}, but no systematic search has been made.
+parametrization and leaves its interpretation open. With free weights, $\sd$ lies in the closure by Corollary~1 of \citet{gori1998}.
+
+Three recent works are closer still. \citet{bioli2026} describe every $L^1$ limit of shallow tanh (equivalently logistic) networks of fixed width:
+on a subinterval it is an extended exponential sum plus polynomial multiples of $\tanh^{(q)}(w_Kt+b_K)$ at the limits of merging clusters
+(their Proposition~3.7). With their independence result (Proposition~2.3), this gives the qualitative content of Theorem~\ref{thm:rigid}:
+unit weights, merging translates and divergent parameters. Their proof uses the same ingredients as ours, namely a common denominator,
+limits of exponential sums and divided differences. \citet{fernandez2026} proves a sharp law of the same type as Theorem~\ref{thm:main}
+(his Theorem~3.3). It concerns sums of translates $K(x-b_k)$ in $H^m(\R)$, with a bound on the outer weights only and targets near a collision state,
+and its constant is built from $K''$ and $K'''/6$. For the exact target $K'$ he reports a state error of order $R^{-2}$, but only numerically.
+\citet{zuazua2026} reports, by quadrature, an error of order $h^2$ for two colliding Gaussian translates. Fern\'andez and Zuazua work in Hilbert norms with unit inner weights, and \citet{bioli2026} give no rates.
+We know of no source for Theorem~\ref{thm:main} in the uniform norm with free inner weights and a bound on all parameters; the term $\alpha x\sigma''$ in $C^*$ comes from the free inner weight.
+The search is not complete.
 
 \paragraph{Open before E4.}
 \begin{enumerate}
 \item Verification of every step by the researcher.
 \item Audit of the certificate code.
-\item A2 anteriority search, covering ridge-function closures and the works citing \citet{petersen}, \citet{girosi1990} and \citet{mahan2021}; a first targeted search is recorded in the repository (\texttt{bibliography/searches/}).
+\item A2 anteriority search, covering ridge-function closures and the works citing \citet{petersen}, \citet{girosi1990}, \citet{mahan2021}, \citet{bioli2026} and \citet{fernandez2026}; a first targeted search is recorded in the repository (\texttt{bibliography/searches/}).
 \end{enumerate}
 
 \bibliographystyle{plainnat}
