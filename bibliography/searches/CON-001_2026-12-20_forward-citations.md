@@ -92,6 +92,27 @@ absence of indexed citations does not show that related work does not exist.
     - `Anywhere="derivative" AND Anywhere="neuron*" AND Anywhere="rate"`.
     - Forward citations of Williamson–Helmke 1995 and of Gori–Scarselli–Tsoi 1998.
 
+## Q7. zbMATH Open, run by the researcher (2026-12-20, 19:00 BRT)
+
+- Query: the title "Existence and uniqueness results for neural network approximations", entered as free
+  text (not the ti: field).
+- Hits: 11 documents. All match words only, none is the paper. They are:
+  - convertible-bond pricing (JCAM 2027);
+  - ATSF 2024 proceedings;
+  - Markovian BSDEs (arXiv 2604.24392);
+  - WiSDM 2023 proceedings;
+  - three papers by K.-S. Chiu on impulsive and delayed network stability (2021–2022);
+  - travelling waves via neural networks (J. Sci. Comput. 2021);
+  - spiking neurons (J. Math. Biol. 2011);
+  - Neural, Parallel and Scientific Computations proceedings (2010);
+  - the MTNS '93 proceedings, Vol. II (eds. Helmke, Mennicken, Saurer; Zbl 0797.00031).
+- Conclusion: williamson1995 (IEEE TNN 6(1):2–13, doi:10.1109/72.363455) exists; the PDF has been read.
+  It does **not appear to be indexed** in zbMATH under its title, so zbMATH cannot give its citations.
+- Excluded by E1: all 11. Note: the MTNS '93 proceedings may contain a Helmke–Williamson conference paper
+  (a precursor of helmke1993/helmke1995). Low priority; not requested.
+- Next: confirm with `ti:` and `au:Williamson & au:Helmke & py:1995`. If there is still no hit, take the
+  citations from IEEE Xplore ("Cited by") or Google Scholar.
+
 ## State of A2 after this log
 
 - Theorem 2: fully anticipated (bioli2026).
