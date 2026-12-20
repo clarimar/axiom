@@ -1,0 +1,101 @@
+# CON-001 — A2 search log: forward citations and keyword searches (2026-12-20)
+
+Section 9 of the proof (rev. 2.2) was approved by external review on 2026-12-20. It is frozen until A2 is
+concluded.
+
+Each query below records: database, date, query, hits, selection and exclusion, full-text availability,
+related results, and classification. Exclusion criterion E1: applications or settings with no closure,
+no limit of fixed-width networks and no parameter–error rate (PDE solvers, statistics, ReLU-specific
+expressivity, training dynamics without approximation rates). An empty or low result is recorded too. The
+absence of indexed citations does not show that related work does not exist.
+
+## Q1. Works citing Fernández 2026 (arXiv 2610.06770)
+
+- Database / date: Semantic Scholar Graph API, `paper/arXiv:2610.06770/citations`, 2026-12-20.
+- Hits: 1.
+- Selected: Fernández and Zuazua, "Adaptive Gaussian Approximation of Elliptic Problems", arXiv 2612.04331
+  (3 Dec 2026). Abstract read (full text open).
+- Content: block grouping of colliding Gaussians; minimizing sequences at fixed scale and budget
+  converge (up to a subsequence) to a minimizer; an adaptive descent method. No parameter–error rate, no
+  constant, no lower bound, no sigmoid, no uniform norm.
+- Classification: not a precedent for Theorem 1. Same group; to watch for later versions.
+
+## Q2. Works citing Bioli et al. 2026 (arXiv 2611.30553)
+
+- Database / date: Semantic Scholar Graph API, 2026-12-20.
+- Hits: 1.
+- Selected: Grohs and Trödler, "Full Rank and Stable Sampling of tanh Networks", arXiv 2611.25867
+  (20 Nov 2026; a citing version must be later). Abstract read.
+- Content: identifiability and stable recovery of tanh networks from 2P+1 samples (full rank of the
+  differential, regular parameters in the sense of Vlačić–Bölcskei). No rates, no limits, no closure.
+- Classification: not a precedent.
+
+## Q3. Works citing Mahan et al. 2021 (doi 10.1016/j.neunet.2021.01.007)
+
+- Database / date: Semantic Scholar Graph API, 2026-12-20 (an earlier query that day failed).
+- Hits: 14.
+- Already read (LIT-P02-006): 2612.04331, bioli2026, martinet2026, lindsey2026, kassing2026,
+  fernandez2026, zuazua2026, le2023.
+- Excluded by E1 on title and venue: Poisson–Boltzmann electrostatics (JCP 2025); Brownian-bridge prior
+  (arXiv 2503.00213); "Learning zeros of Fokker–Planck operators" (arXiv 2306.07068); "Lunaport"
+  (arXiv 2107.14423).
+- Excluded by E1 after reading: the WAN discretization papers (SIAM J. Sci. Comput. 2024; arXiv 2307.05012).
+  The introduction was read: it gives an upper bound for ReLU in H^1 and only a qualitative remark that
+  parameter norms explode outside the class. No lower bounds, no sigmoid analysis.
+- Classification: no new precedent.
+
+## Q4. Works citing Petersen, Raslan and Voigtlaender 2021, page 2 (offset 100)
+
+- Database / date: Semantic Scholar Graph API, 2026-12-20.
+- Hits: 44 on page 2, so 144 in total. Page 1 was screened in LIT-P02-006.
+- Selected and read (abstract and the relevant part of the full text): Lim, Michałek and Qi, "Best k-layer
+  neural network approximations", arXiv 1907.01507.
+  - Prop. 2: best approximation is not attained for sigmoid and tanh two-layer networks, on a
+    positive-measure set of responses. The proof works with the closure of the image of a finite sample
+    map, not with derivative limits. No rates, no lower bounds, no constants.
+  - Classification: related (non-attainment with free weights); not a precedent for Theorems 1–2.
+- Noted, not read (low relevance by title): "Unfavorable structural properties of the set of neural
+  networks with fixed architecture" (SampTA 2019) and "The structure of spaces of neural network functions"
+  (SPIE 2019), both conference versions of petersen; "How degenerate is the parametrization of neural
+  networks with the ReLU activation function?" (arXiv 1905.09803).
+- Noted: three Zenodo records from 2026 (10.5281/zenodo.25199142, .25231516, .25239039), ReLU or
+  unrelated by title, not peer reviewed.
+- Excluded by E1: the other 37 entries (PDE solvers, error analysis of SGD, finance, ResNets, ReLU rates).
+
+## Q5. Keyword searches (web search engine, 2026-12-20)
+
+1. "optimal rate approximation of activation derivative by two neurons bounded weights sharp constant
+   sigmoid".
+2. "parameter growth" lower bound approximation error fixed width shallow network non-closed boundary
+   rate R^{-2}.
+
+- Hits: about 10 each. Found: Siegel–Xu (arXiv 2101.12365, 2106.14997), sharp n-width and entropy rates
+  in the number of neurons with bounded weights; Holler–Morina; fernandez2026; ReLU fixed-width rates
+  (arXiv 2612.08525, 2611.13952).
+- None treats the error of a fixed-width network as a function of the parameter budget for the
+  derivative of the activation. Classification: no precedent.
+
+## Q6. Databases not reachable from this session
+
+- zbMATH Open (api.zbmath.org and zbmath.org): client error. arXiv API (export.arxiv.org): robots
+  disallowed. MathSciNet: subscription.
+- To be run by the researcher (Portal CAPES). Suggested queries:
+  - **zbMATH Open:**
+    - `ab:(sigmoid* & closure) & py:1985-2026`
+    - `cc:41A30 & ab:("neural network*" & ("best approximation" | existence | "non-closed" | nonclosed))`
+    - `ab:("parameter growth" | "parameter escape" | "coercivity gap")`
+    - `ab:(ridge & sum* & limit* & derivative*)`
+    - Citations of williamson1995 and gori1998, through "Cited by" on their zbMATH records.
+  - **MathSciNet:**
+    - `Anywhere="sigmoid*" AND Anywhere="closure"`, with MSC 41A30 and 68T07.
+    - `Anywhere="best approximation" AND Title="neural network*"`, with MSC 41A50.
+    - `Anywhere="derivative" AND Anywhere="neuron*" AND Anywhere="rate"`.
+    - Forward citations of Williamson–Helmke 1995 and of Gori–Scarselli–Tsoi 1998.
+
+## State of A2 after this log
+
+- Theorem 2: fully anticipated (bioli2026).
+- Theorem 1 (global lower bound, rate R^{-2}, exact constant C* in the uniform norm with free inner
+  parameters and a Euclidean bound on all parameters): no precedent found in Q1–Q5. Closest:
+  fernandez2026 (excess energy, translated kernels, H^m).
+- Open: Q6 (zbMATH, MathSciNet), then a documented conclusion of A2.
