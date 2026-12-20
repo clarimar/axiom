@@ -55,10 +55,10 @@ p. 177) are the exact version of our merging pair.
 The difference is the question asked. Identifiability concerns exact equality of maps. CON-001 concerns limits:
 sequences converging to a target that is not a network, the closure, rates and constants. The paper says nothing
 about approximation, closure or parameter growth. Its theorems are for constructed nonlinearities, not for the
-logistic function itself. For one hidden layer and the logistic/tanh, identifiability goes back to Sussman (1992)
+logistic function itself. For one hidden layer and the logistic/tanh, identifiability goes back to Sussmann (1992)
 and Albertini–Sontag–Maillot (1993).
 
-New leads (from its references, not yet checked): Sussman 1992; Albertini, Sontag, Maillot 1993;
+New leads (from its references, not yet checked): Sussmann 1992; Albertini, Sontag, Maillot 1993;
 Fefferman 1994.
 
 ## Goebbels (2020), Results Math. 75(3):109 (open access, 35 pp.)
