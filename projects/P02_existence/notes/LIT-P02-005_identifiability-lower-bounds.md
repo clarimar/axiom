@@ -64,5 +64,27 @@ Why it matters: it is the closest known prior work on **existence of best approx
 sigmoid networks**. It covers the case w_i = 1 fixed, which is a one-parameter kernel in the sense of Braess VII.
 CON-001 has free inner weights w_i. Its treatment of closures must be read before any novelty claim.
 
-Related: U. Helmke and R. C. Williamson, "Rational parametrizations of neural networks", NIPS 5 (1992),
-pp. 623–630; it also mentions sum c_i sigma(b_i x - a_i). Not read.
+## Helmke and Williamson (1993), NIPS 5, pp. 623–630 (read in full, 2026-12-19)
+
+The conference summary of the IEEE paper ("all proofs have been omitted", p. 624).
+
+**Setting.** Translates only: sum c_i sigma(x - a_i), eq. (1.1). The case sum c_i sigma(b_i x - a_i) is mentioned (1.3), but
+only as related to "rational functions of two variables", with details deferred to the full version (Sect. 6).
+
+**The generalized representation** phi(x) = c sigma(xI + A) b, defined by a contour integral (Sect. 2, (2.1)–(2.3)).
+- A diagonal gives sums of translates.
+- Jordan blocks of A give derivatives sigma^{(k)}(x - a), i.e. the extended gamma-polynomials of Braess VII for
+  the one-parameter kernel sigma(x - a). This is the natural closure for unit input weights.
+
+**Results.**
+- Existence of sigma-realizations: a Hankel/Loewner condition (Cor. 3.2–3.3, pp. 626–627).
+- Uniqueness via "Haar generating" activations (Thm 4.4, p. 628).
+- Remark (p. 628): the logistic function is not Haar generating of order > 2 on all of C, because
+  sigma(x + 2 pi i) = sigma(x - 2 pi i).
+- Lemma 4.8: it is Haar generating on the strip |Im z| < pi.
+- Corollary 5.2 (p. 630): uniqueness of minimal sums sum c_i sigma(x - a_i) with |Im a_i| < pi.
+
+**No approximation rates, no parameter budget, no free inner weights.** So the expectation for the IEEE paper
+is confirmed: it treats existence of best approximation for unit input weights (a one-parameter kernel, the
+setting of Braess VII). The free-weight case, which is that of CON-001, is at most mentioned. The IEEE paper
+must still be read for its existence (closure) theorem.
