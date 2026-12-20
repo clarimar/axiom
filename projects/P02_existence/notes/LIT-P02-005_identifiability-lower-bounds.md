@@ -112,11 +112,8 @@ So the extension announced in Williamson–Helmke 1995 is a parametrization only
 question, which is the setting of CON-001, remains untreated in this line of work.
 
 New leads from its references:
-- Barrar and Loeb, "On extended varisolvent families", J. Analyse Math. 26 (1973) 243–254: closures of general
-  nonlinear families; cited also by Braess (VII.1.11).
-- Blackmore, Williamson and Mareels, "Local minima and attractors at infinity of gradient descent learning
-  algorithms", J. Math. Systems Estim. Control (1995/96). It concerns parameters diverging during training,
-  i.e. the dynamical counterpart of CON-001; to check.
+- Barrar and Loeb 1973: read 2026-12-20, see below.
+- Blackmore, Williamson and Mareels 1996: read 2026-12-20, see below.
 
 ## Helmke and Williamson (1993), NIPS 5, pp. 623–630 (read in full, 2026-12-19)
 
@@ -142,3 +139,39 @@ only as related to "rational functions of two variables", with details deferred 
 is confirmed: it treats existence of best approximation for unit input weights (a one-parameter kernel, the
 setting of Braess VII). The free-weight case, which is that of CON-001, is at most mentioned. The IEEE paper
 must still be read for its existence (closure) theorem.
+
+## Barrar and Loeb (1973), J. Analyse Math. 26:243–254, doi:10.1007/BF02790432 (read in full, 2026-12-20)
+
+**Setting.** Sums sum_j beta_j gamma(t_j, x) of a one-parameter kernel gamma(t, x), analytic in t (Hobby–Rice).
+They are rewritten as a contour integral (1/2 pi i) oint C(z)/A(z) gamma(z, x) dz, with A monic of degree n
+(eq. (2)). Coalescing roots t_j give derivatives gamma^{(j)}(t, x) (eq. (7)); complex roots give phase-shifted
+real and imaginary parts.
+
+**Results.**
+- Thm 1: the extended family is varisolvent of degree n + N, provided the spans T_p are Haar for p <= 2N.
+- Thm 2: for gamma(z, x) = e^{zx} on [0,1], the Haar condition holds on the strip |Im z| < pi.
+- Closing remark: the Cauchy family 1/(x + lambda) embeds in the rationals the same way.
+
+**Relation to CON-001.**
+- This is the classical source of the contour-integral closure that Helmke–Williamson use (c sigma(xI + A) b),
+  with gamma(t, x) = sigma(x - t). It confirms that the unit-weight closure is a one-parameter construction.
+- The strip |Im z| < pi parallels Helmke–Williamson's Lemma 4.8 for the logistic, and our poles at i pi (2m+1).
+  It is an analogy only: their strip comes from the Wronskian of e^{zx}, not from the logistic poles.
+- No second parameter per term (no input weight), no rates, no constants. Not a precedent for Theorems 1–2 of
+  CON-001. Cited in the proof's literature paragraph as the origin of the closure construction.
+
+## Blackmore, Williamson and Mareels (1996), J. Math. Systems Estim. Control 6(2):231–234 (printed summary; full paper 18 pp. electronic) (read in full, 2026-12-20)
+
+**Setting.** Online gradient descent for learning a decision region {x : f(a, x) > 0} with an arctan-squashed
+cost (Algorithm 2.2). Convergence conditions from the companion paper ("Learning nonlinearly parametrized
+decision regions", JMSEC 6(1), 1996): no non-global local minima (C3) and no attractor at infinity (C4).
+
+**Results.**
+- Sufficient conditions via directional derivatives along rays to the true parameter (Thms 3.2, 3.6–3.8).
+- Examples: half spaces with three parametrizations. The third, f3 = (a^T x + 1) exp(-(a^T x + 1)^2), appears to
+  produce an attractor at infinity (Fig. 1, numerical only; not proved, p. 11). Stripes and intersections of
+  two half spaces have no attractor at infinity under uniform sampling.
+
+**Relation to CON-001.** None of substance. It concerns classification and training dynamics, not
+approximation; there is no closure, no sigma' target, no rate. The only link is the informal remark that
+parameters may drift to infinity in neural network training. Not cited in the proof.
