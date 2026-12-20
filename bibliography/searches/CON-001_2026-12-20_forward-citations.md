@@ -113,10 +113,29 @@ absence of indexed citations does not show that related work does not exist.
 - Next: confirm with `ti:` and `au:Williamson & au:Helmke & py:1995`. If there is still no hit, take the
   citations from IEEE Xplore ("Cited by") or Google Scholar.
 
+## Q8. IEEE Xplore "Cited by" for williamson1995, run by the researcher (2026-12-20, 19:02 BRT)
+
+- Hits: 37, of which 7 are IEEE publications and 30 come from other publishers (CrossRef).
+- All 37 already appear in the Semantic Scholar list of 54 (LIT-P02-006). No new title.
+- Already read: gori1998, gori1996 (conference version; not read separately), pinkus1999, sontag1996,
+  li1998, lichow1996, helmke1995.
+- Excluded by E1 on title and venue (applications or training methods): Celikoglu (×6, traffic and
+  transport), Shaw et al. 2004, Petridis–Kehagias 1998, Lursinsap 1995, Larchie et al. 1995, Lapeyre–Lelong
+  2021, Qin 2020, Ramapuram et al. 2020, Tyagi et al. 2019, Li et al. 2015 (flotation), Bellamine (×2),
+  Deniz–Celikoglu 2013, Satsangi et al. 2011, Chelgani–Jorjani 2011, Dayhoff 2007, Curry–Morgan 2006,
+  Koutroumbas 2003, Popovic 2000, Hou–Pern 2000, Meade–Zeldin 1998, Egmont-Petersen et al. 1998,
+  Cavalieri–Mirabella 1997, Lagaris et al. 1997, Blackmore et al. 1997 (MCSS, congregational gradient
+  descent), Mandayam et al. 1996.
+- Bibliographic data obtained: sontag1996 is Adv. Comput. Math. 5(1):245–, 1996.
+- Conclusion: the forward citations of williamson1995 are exhausted across two sources (Semantic Scholar
+  and IEEE Xplore). No precedent for CON-001 Theorem 1.
+
 ## State of A2 after this log
 
 - Theorem 2: fully anticipated (bioli2026).
 - Theorem 1 (global lower bound, rate R^{-2}, exact constant C* in the uniform norm with free inner
   parameters and a Euclidean bound on all parameters): no precedent found in Q1–Q5. Closest:
   fernandez2026 (excess energy, translated kernels, H^m).
-- Open: Q6 (zbMATH, MathSciNet), then a documented conclusion of A2.
+- Done: williamson1995 forward citations (Q8).
+- Open: forward citations of gori1998, mahan2021 and petersen in zbMATH/MathSciNet or Google Scholar; the
+  subject searches of Q6; then a documented conclusion of A2.
