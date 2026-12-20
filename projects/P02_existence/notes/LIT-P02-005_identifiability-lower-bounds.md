@@ -50,19 +50,51 @@ Read in full. Approximation of Sobolev classes W^{r,d}_p by H_n(phi) (n neurons,
 
 Relevance: low. Width-asymptotics; no parameter budget at fixed width, no closures.
 
-## Lead of first priority: Williamson and Helmke (1995)
+## Williamson and Helmke (1995), IEEE Trans. Neural Networks 6(1):2–13, doi:10.1109/72.363455 (read 2026-12-19)
 
-R. C. Williamson and U. Helmke, "Existence and uniqueness results for neural network approximations",
-IEEE Trans. Neural Networks 6(1):2–13 (1995), doi:10.1109/72.363455. Found from ref. [16] of
-Albertini–Sontag–Maillot. **Not read.** According to its abstract:
-- single input, single hidden layer, continuous sigmoidal activations, **no input weights**, thresholds and output
-  weights free;
-- existence and uniqueness of best approximation on an interval, in L^2 and uniform norms;
-- a reparametrization by rational functions of one variable, and Padé approximation.
+Obtained through IEEE Xplore (licensed copy; kept privately, not in the repository).
 
-Why it matters: it is the closest known prior work on **existence of best approximation, i.e. closure, for
-sigmoid networks**. It covers the case w_i = 1 fixed, which is a one-parameter kernel in the sense of Braess VII.
-CON-001 has free inner weights w_i. Its treatment of closures must be read before any novelty claim.
+**Scope (p. 3).** SISO, one hidden layer, continuous sigmoids. Thresholds and output weights are free, but there are
+"no input weights". The authors say they restrict to this class because it is where they could obtain results:
+"The above questions for more complex networks remain open."
+
+**Results.**
+- **Sect. III.** Exponential/rational reparametrization phi(x) = e^x r(e^x) (Thm 3.1).
+  - Uniqueness of minimal representations up to permutation (Cor. 3.2).
+  - The generalized classes R_n and C_n (real and complex), described by **derivatives** sum_{i,j} c_ij sigma^{(j)}(x - a_i)
+    (Thm 3.5).
+- **Sect. IV, sup norm.**
+  - Example 4.1: no best approximation in R_n^0.
+  - **Example 4.2: (sigma(x - a + eps) - sigma(x - a))/eps -> sigma'(x - a), which is not in R_m^0 for any m.** This is
+    the Girosi–Poggio witness, with unit input weights.
+  - Corollary 4.9: R_n and C_n are closed, and are in fact the closures.
+  - Theorem 4.8: existence sets.
+  - Theorem 4.10: unique best approximant in C_n.
+  - Alternation characterization via rational approximation (Thms 4.19–4.20, Cor. 4.24).
+- **Sect. V:** existence in L^2 (Thm 5.1).
+- **Sect. VI:** Padé approximation.
+- **Sect. VII (Conclusions):** networks "with input layer weights" are deferred to Helmke–Williamson, MCSS 8 (1995)
+  27–49 (their ref. [15]).
+
+**Comparison with CON-001.**
+
+| Question | Williamson–Helmke 1995 | CON-001 |
+|---|---|---|
+| inner weights | fixed = 1 (translates only) | free |
+| closure of the n-neuron set | characterized (derivatives sigma^{(j)}(x - a)) | not characterized in general; only sequences converging to sigma' |
+| sigma' as a limit | yes (Example 4.2) | yes, and *every* approximating sequence has this form after normalization (Thm 2) |
+| existence/uniqueness of best approximation | yes, in the closure | not addressed |
+| parameter budget, rates, constant | no | R^{-2} rate and C* |
+
+Consequence for novelty: the closure description and existence theory for unit input weights are theirs, and
+the sigma' example is classical. CON-001 differs in three ways:
+1. inner weights are free;
+2. it gives the quantitative budget/error relation;
+3. it proves a rigidity statement. With free weights, near-sigma' approximants are forced back to w = 1 and
+   b = 0, i.e. into the unit-weight situation that Williamson–Helmke describe.
+
+Still to read: Helmke–Williamson, Math. Control Signals Systems 8(1):27–49 (1995), the announced extension to
+input weights.
 
 ## Helmke and Williamson (1993), NIPS 5, pp. 623–630 (read in full, 2026-12-19)
 
