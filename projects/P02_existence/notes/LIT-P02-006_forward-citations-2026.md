@@ -4,18 +4,21 @@ Read 2026-12-20. Lists from Semantic Scholar (not Scopus): 54 citations of willi
 first page (100) of petersen. Mahan 2021 citations: query failed, still pending. PDFs in Dropbox
 /axiom/literatura/ (not in the repo).
 
-**Summary for CON-001.**
-- Theorem 2 (rigidity): its qualitative content is anticipated by Bioli et al. 2026 (Prop. 3.7 + Prop. 2.3),
-  with the same proof ingredients. Fernández 2026 (Thm 3.1) gives a weaker general version.
-- Theorem 1 (lim R^2 E_2(R) = C*): the closest precedent is Fernández 2026 (Thm 3.3, Remark 3.4), a sharp
-  R^{-2} law with a K'''/6 constant. His setting differs: translated kernels with unit inner weights, Hilbert
-  norm, a budget on the outer weights only, and targets near a collision state, not the derivative itself.
-  For the exact derivative target he has numerics only. Not found in the uniform norm with free inner weights.
+**Summary for CON-001 (revised 2026-12-20 after external review, see the last section).**
+- Theorem 2 (rigidity): **fully anticipated** by Bioli et al. 2026, Prop. 3.7 (including Step 3 of its proof)
+  and Prop. 2.3. All seven conclusions follow, even under L^1 convergence. The derivation is below.
+  The self-contained proof is kept, without an originality claim.
+- Theorem 1 (lim R^2 E_2(R) = C*): close precedent in Fernández 2026, but not equivalent. His result is a
+  sharp law for the **excess energy** (linear in the error, because u* != g), for translated kernels in
+  H^m(R) with a bound on the outer weights. Ours is a law for the **uniform error itself**, with free inner
+  parameters and a bound on all parameters. sigma is not in L^2(R), so his theorem does not apply to our
+  architecture. For g = K' he gives analytic expansions for particular symmetric families, with no global
+  optimality.
+- Zuazua 2026: an **analytic** rate for one family, ||q_h - G'||_{H^1}^2 = C_G h^4 + O(h^6) (eq. (21)), with
+  weights ~ h^{-1}. Not only numerical. No lower bound over all configurations.
 - sigma' in the closure with free weights: Gori, Scarselli and Tsoi 1998, Corollary 1.
-- O(R^{-2}) upper bound by a centred difference: Zuazua 2026 (Gaussians, H^1) and Fernández 2026, Example 2.1.
-
-Researcher to verify (E4 level): which of the finer limits in Theorem 2 (c_0 -> 0, a -> 0, omega/h -> 0,
-2ch -> 1) also follow from Bioli et al. Prop. 3.7 (i), through the coefficients N_0^K and N_1^K.
+- Possible contribution of CON-001: the global lower bound and the exact constant C* (with the alpha x sigma''
+  term from the free inner weight), certified. Not the collision mechanism, not the rigidity.
 
 ## Bioli, Gonnella, Marcati and Pichi, "Irreducible shallow tanh neural networks are a manifold", arXiv 2611.30553v1 (23 Nov 2026), 29 pp.
 
@@ -116,3 +119,29 @@ Researcher to verify (E4 level): which of the finer limits in Theorem 2 (c_0 -> 
 | kolumban1975 | nonlinear trigonometric approximation; only the Oberwolfach report 23/1973 abstract (p. "Kolumban") | low |
 
 Wrong file in the upload: Deak et al., IET Wireless Sensor Systems 2014 (device-free localisation), unrelated.
+
+## Theorem 2 from Bioli et al.: derivation (external review 2026-12-20, checked against both texts)
+
+The derivation was proposed by an external review pasted into the session. I checked it line by line against
+Bioli et al. (Prop. 3.7 and its proof, pp. 13–15) and against the definitions in CON-001_proof.tex, Section 1.
+Checked by Claude, not by the researcher, so this does not raise the evidence level.
+
+1. **Conversion.** sigma(t) = (1 + tanh(t/2))/2 gives A_i = c_i/2, W_i = w_i/2, B_i = b_i/2, s = c_0 + a/2
+   (a = c_1 + c_2), and target sigma' = (1/4) tanh'(x/2). Our normalization (w_i >= 0) matches their
+   w_{j,m} >= 0.
+2. **One cluster.** By Prop. 3.7 and Prop. 2.3, any other configuration contradicts independence. The
+   alternatives are a degenerate neuron, two singleton clusters, or a centre other than (1/2, 0). So both
+   neurons form one cluster K with centre (W_K, B_K) = (1/2, 0), with F = 0, N_0^K = 0 and N_1^K = 1/4.
+   Hence w_i -> 1, b_i -> 0.
+3. **Coefficients.** By the definition in the proof of Prop. 3.7, N_{0,k} = A_1 + A_2 = a_k/2, so a_k -> 0.
+   With v_i = (w_i x + b_i)/2 and the ordering K = (1, 2),
+   N_{1,k} = A_2 (v_2 - v_1) = -(c_{2,k}/2)(omega_k x + h_k).
+   Step 3 gives coefficientwise convergence to 1/4, so c_2 omega -> 0 and -c_2 h -> 1/2.
+   Since c_2 = a/2 - c, with a -> 0 and h, omega -> 0: 2 c_k h_k -> 1 and c_k omega_k -> 0. So h_k > 0
+   eventually, and omega_k/h_k = (c omega)/(c h) -> 0.
+4. **Offset.** With all neurons in K, g_k - G_k = s_k, and F = lim s_k = 0. So c_0 + a/2 -> 0, hence c_0 -> 0.
+5. Each subsequence has a further subsequence with these limits, so they hold for the whole sequence.
+   ||theta|| -> infinity because c_k ~ 1/(2 h_k).
+
+Definitions checked in the proof (line 72): omega = (w_1 - w_2)/2, h = (b_1 - b_2)/2 >= 0,
+c = (c_1 - c_2)/2, a = c_1 + c_2. Hence c_2 = a/2 - c and v_2 - v_1 = -(omega x + h).
