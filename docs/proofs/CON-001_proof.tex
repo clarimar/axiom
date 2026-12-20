@@ -42,7 +42,7 @@ identity $\Phi=N/D$ with $N,D$ exponential sums of order at most four.
 \paragraph{Status.} This document consolidates the derivations of subproject P02 (folder
 \texttt{derivations/}: \texttt{QST-P02-001.md}, \texttt{QST-P02-002\_A3.md}, \texttt{\_B.md}, \texttt{\_A5.md}). It is a candidate proof. Under the AXIOM protocol, AI-generated and AI-reviewed arguments do not raise the
 evidence level: E4 requires verification by the researcher, E5 an identified independent reviewer.
-No novelty is claimed: the systematic anteriority search (A2) has not been done. Section~\ref{sec:attr} records which
+No novelty is claimed: the systematic anteriority search (A2) is in progress and has not yet been completed. Section~\ref{sec:attr} records which
 parts came from which source.
 
 \tableofcontents
@@ -427,11 +427,11 @@ and the offset $c_0+a/2$ tends to $0$. These limits give every conclusion of The
 Their proof uses the same ingredients as ours: a common denominator, limits of exponential sums and divided differences. We keep a self-contained
 proof because Section~\ref{sec:lower} uses the theorem.
 
-\citet{zuazua2026} computes, for two colliding Gaussian translates in $H^1$, the squared error $C_Gh^4+O(h^6)$ of the centred difference (his eq.~(21)),
+\citet{zuazua2026} derives analytically, for two colliding Gaussian translates in $H^1$, the squared error $C_Gh^4+O(h^6)$ of the centred difference (his eq.~(21)),
 with weights of order $h^{-1}$. \citet{fernandez2026} proves a sharp law for the excess energy, $\lim_{R\to\infty}R^2[\inf J-J(u_*)]=C>0$ with
 $J(u)=\tfrac12\norm{u-g}_H^2$ (his Theorem~3.3). His setting is sums of translates of a kernel $K\in H^m(\R)$, a bound on the outer weights only, and targets
-$g$ near a collision state; the constant involves $K''$, $K'''$ and $u_*-g$. Since $u_*\ne g$ there, the excess energy is linear in the error. For the exact
-target $g=K'$ it is quadratic, and he gives asymptotic expansions for particular symmetric families without establishing their global optimality (his
+$g$ near a collision state; the constant involves $K''$, $K'''$ and $u_*-g$. Under the hypotheses of his Theorem~3.3, the first-order energy contribution in the collision-opening direction is strictly positive (his Remark~3.4).
+For the exact Gaussian derivative target $g=u_*=K'$, the excess energy is instead quadratic in the state error, and he gives asymptotic expansions for particular symmetric families without establishing their global optimality (his
 App.~C.2). His kernels lie in $H^m(\R)$, which $\sigma$ does not. Theorem~\ref{thm:main} concerns instead the globally optimal uniform error for $\sd$ with two
 neurons, free inner parameters and a Euclidean bound on the whole parameter vector. The term $\alpha x\sigma''$ in $C^*$ comes from the free inner weight,
 which translation models do not have. In the literature examined so far we have not found a result that gives both the optimal rate and the exact

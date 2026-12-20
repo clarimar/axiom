@@ -9,7 +9,7 @@ first page (100) of petersen. Mahan 2021 citations: query failed, still pending.
   and Prop. 2.3. All seven conclusions follow, even under L^1 convergence. The derivation is below.
   The self-contained proof is kept, without an originality claim.
 - Theorem 1 (lim R^2 E_2(R) = C*): close precedent in Fernández 2026, but not equivalent. His result is a
-  sharp law for the **excess energy** (linear in the error, because u* != g), for translated kernels in
+  sharp law for the **excess energy** (its first-order contribution in the collision-opening direction is strictly positive, Remark 3.4; u* != g alone would not guarantee this), for translated kernels in
   H^m(R) with a bound on the outer weights. Ours is a law for the **uniform error itself**, with free inner
   parameters and a bound on all parameters. sigma is not in L^2(R), so his theorem does not apply to our
   architecture. For g = K' he gives analytic expansions for particular symmetric families, with no global
@@ -145,3 +145,14 @@ Checked by Claude, not by the researcher, so this does not raise the evidence le
 
 Definitions checked in the proof (line 72): omega = (w_1 - w_2)/2, h = (b_1 - b_2)/2 >= 0,
 c = (c_1 - c_2)/2, a = c_1 + c_2. Hence c_2 = a/2 - c and v_2 - v_1 = -(omega x + h).
+
+## Second external review (2026-12-20, on the 10-page version)
+
+- It approves the framing of Section 9, subject to one correction. "u* != g, so the excess energy is linear"
+  was imprecise, because the error could be orthogonal to u* - g. The text now cites Remark 3.4: the
+  first-order contribution in the collision-opening direction is strictly positive.
+- Editorial: Zuazua's expansion is now described as derived analytically. The status line on p. 1 now says
+  A2 "is in progress and has not yet been completed". arXiv identifiers and the versions consulted were added
+  to the three 2026 references.
+- No change to the mathematics. Open: forward citations of Fernández, Mahan and Bioli; MathSciNet/zbMATH;
+  a documented conclusion of A2; human verification (E4).
