@@ -93,8 +93,30 @@ the sigma' example is classical. CON-001 differs in three ways:
 3. it proves a rigidity statement. With free weights, near-sigma' approximants are forced back to w = 1 and
    b = 0, i.e. into the unit-weight situation that Williamson–Helmke describe.
 
-Still to read: Helmke–Williamson, Math. Control Signals Systems 8(1):27–49 (1995), the announced extension to
-input weights.
+## Helmke and Williamson (1995), Math. Control Signals Systems 8:27–49 (read 2026-12-19)
+
+The full version of the NIPS paper (23 pp., text layer). The main result is Thm 5.1 (realization): sigma-realizations
+c sigma(xI + A) b, uniqueness via "l.i. generating" activations (Thm 4.4), and local uniqueness on
+Omega = {|Im z| < pi} for the logistic (Thm 4.7, Lemma 4.8). Sect. 6: Jordan forms. Expanding (6.2) gives exactly
+the derivative family sum c_ij sigma^{(j-1)}(x + z_i).
+
+**Input weights** (Sect. 2.1, pp. 31–32): the generalization to sum c_i sigma(b_i x - a_i) is written formally as
+c sigma(xE + A) b, a pencil whose "transfer function" c(xi I - xE - A)^{-1} b is a rational function of two variables.
+The authors write that "the system theoretic interpretation of such transfer functions in the context of neural
+networks is left as an open question" (p. 32). There are **no existence, closure or approximation results with
+input weights**.
+- p. 28: "to a lesser extent (1.3)".
+- Conclusions (Sect. 7): open problems are partial realizations and Padé approximants.
+
+So the extension announced in Williamson–Helmke 1995 is a parametrization only. The free-weight closure
+question, which is the setting of CON-001, remains untreated in this line of work.
+
+New leads from its references:
+- Barrar and Loeb, "On extended varisolvent families", J. Analyse Math. 26 (1973) 243–254: closures of general
+  nonlinear families; cited also by Braess (VII.1.11).
+- Blackmore, Williamson and Mareels, "Local minima and attractors at infinity of gradient descent learning
+  algorithms", J. Math. Systems Estim. Control (1995/96). It concerns parameters diverging during training,
+  i.e. the dynamical counterpart of CON-001; to check.
 
 ## Helmke and Williamson (1993), NIPS 5, pp. 623–630 (read in full, 2026-12-19)
 
