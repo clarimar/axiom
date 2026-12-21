@@ -290,6 +290,12 @@ all 7 have now been seen.
 - Seen so far: 8 of 12 (4 from 2026 + 4 up to 2019). Unseen: 2 from 2026 and 2 up to 2019. To close the gap,
   the query was restricted to MSC 41 and 68T (Q14c).
 
+## Q14c. zbMATH Open, query 3 restricted to MSC 41 and 68T (2026-12-21, 10:36 BRT)
+
+- Query: `ab:("parameter growth" | "parameter escape") & (cc:41* | cc:68T*)`.
+- Hits: 2, both already seen: Luo et al. (ZNN, off topic) and fernandez2026 (read).
+- Conclusion: the 4 unseen results of Q14 lie outside approximation theory and machine learning. Q14 is closed.
+
 ## State of A2 after this log
 
 - Theorem 2: fully anticipated (bioli2026).
@@ -299,4 +305,5 @@ all 7 have now been seen.
 - Done: williamson1995 forward citations (Q8).
 - Done: mahan2021 forward citations (Q3 + Q10).
 - Done: forward citations of gori1998 and petersen (Q11). The forward-citation step is complete.
-- Open: the zbMATH/MathSciNet subject searches of Q6; then a documented conclusion of A2.
+- Done: zbMATH subject searches (Q12–Q14c). MathSciNet not consulted.
+- Draft conclusion: CON-001_A2_conclusion_2026-12-21.md, pending the researcher's approval.
