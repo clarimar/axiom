@@ -130,6 +130,35 @@ absence of indexed citations does not show that related work does not exist.
 - Conclusion: the forward citations of williamson1995 are exhausted across two sources (Semantic Scholar
   and IEEE Xplore). No precedent for CON-001 Theorem 1.
 
+## Q9. Backward references of mahan2021, petersen and gori1998 (2026-12-21)
+
+The researcher sent reference lists. These are **backward** references (works cited by the three papers),
+not forward citations; the forward-citation step for these three is still open. The lists were screened
+for older work not yet seen:
+- mahan2021: the full list.
+- petersen: the full list.
+- gori1998: refs. [1]–[7] only.
+
+Not yet seen and possibly related (closure, best approximation, discontinuity of best approximation):
+- Kainen, Kůrková and Vogt: Approximation by neural networks is not continuous, Neurocomputing 29 (1999)
+  47–56; Best approximation by Heaviside perceptron networks, Neural Netw. 13 (2000) 695–697;
+  Approximative compactness of linear combinations of characteristic functions, J. Approx. Theory 257
+  (2020).
+- Kůrková: Approximation of functions by perceptron networks with bounded number of hidden units, Neural
+  Netw. 8 (1995) 745–750.
+- Maiorov: Best approximation by ridge functions in L_p-spaces, Ukr. Mat. Zh. 62 (2010) 396–408.
+- Anselone and Korevaar: Translation invariant subspaces of finite dimension, Proc. AMS 15 (1964) 747–752.
+  This is the classical fact that such spaces are spanned by x^k e^{lambda x}, the background of the
+  exponential-sum closures.
+- Minai and Williams: On the derivatives of the sigmoid, Neural Netw. 6 (1993) 845–853. Formulas for
+  sigma^(n); background for C*.
+- Hornik, Stinchcombe and White 1990 (derivatives) and Ellacott 1994 (Acta Numerica).
+
+Assessment from titles and known content: none treats the error of fixed-width networks as a function of
+a parameter budget. Kainen–Kůrková–Vogt (1999, 2000) and Kůrková (1995) are the only ones worth a quick
+check, for any rate statement. Everything else (universal approximation, ReLU rates, deep-learning
+applications, textbooks) is excluded by E1.
+
 ## State of A2 after this log
 
 - Theorem 2: fully anticipated (bioli2026).
