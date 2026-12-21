@@ -159,6 +159,23 @@ a parameter budget. Kainen–Kůrková–Vogt (1999, 2000) and Kůrková (1995) 
 check, for any rate statement. Everything else (universal approximation, ReLU rates, deep-learning
 applications, textbooks) is excluded by E1.
 
+## Q10. ScienceDirect/Scopus "Cited by" for mahan2021, run by the researcher (2026-12-21)
+
+- Hits: 5 (Scopus), of which 4 were shown:
+  - Huang et al., Poisson–Boltzmann electrostatics, JCP 544 (2026);
+  - Alberts and Bilionis, Brownian-bridge prior, SIAM/ASA JUQ 14 (2026);
+  - Bertoluzza et al., WAN discretization, SIAM J. Sci. Comput. 46 (2024);
+  - Le, Riccietti and Gribonval, NeurIPS 36 (2023).
+- All four are already in Q3 (Semantic Scholar, 14 hits). Excluded by E1, apart from le2023 (already read).
+- Fifth item: not shown in the pasted page. Scopus's count (5) is below Semantic Scholar's (14), since the
+  arXiv-only works are not indexed in Scopus.
+- Also sent: the full backward reference list of gori1998 ([1]–[14]: Hertz et al., Cybenko, Hornik et al.,
+  Funahashi, Hornik 1993, Leshno et al., Ellacott, Barron, Mhaskar–Micchelli, Scarselli–Tsoi 1998,
+  williamson1995, Braess 1986, Abramowitz–Stegun, Gantmakher). No new related work. Petersen's backward
+  list was sent again; it is unchanged from Q9.
+- Conclusion: the forward citations of mahan2021 are exhausted across two sources. Still open: the forward
+  citations of gori1998 and petersen.
+
 ## State of A2 after this log
 
 - Theorem 2: fully anticipated (bioli2026).
@@ -166,5 +183,6 @@ applications, textbooks) is excluded by E1.
   parameters and a Euclidean bound on all parameters): no precedent found in Q1–Q5. Closest:
   fernandez2026 (excess energy, translated kernels, H^m).
 - Done: williamson1995 forward citations (Q8).
-- Open: forward citations of gori1998, mahan2021 and petersen in zbMATH/MathSciNet or Google Scholar; the
+- Done: mahan2021 forward citations (Q3 + Q10).
+- Open: forward citations of gori1998 and petersen in zbMATH/MathSciNet or Google Scholar; the
   subject searches of Q6; then a documented conclusion of A2.
