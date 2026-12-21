@@ -70,6 +70,16 @@ history:
     Mahan et al. 2021 verified (Prop. 3.6: O(1/R) upper bound for a forward difference, max-entry norm,
     two neurons, target rho''); the growth/error question is theirs, the sharp rate, constant and rigidity
     not found so far. First targeted search: bibliography/searches/CON-001_2026-12-18.md'
+- date: '2026-12-20'
+  note: 'A2 forward-citation search: Theorem 2 (rigidity) fully anticipated by Bioli et al. 2026 (Prop. 3.7
+    with Step 3, Prop. 2.3); no originality claimed for it. Closest precedent for Theorem 1: Fernandez 2026
+    (excess energy, translated kernels, H^m), not equivalent. Proof rev. 2.2 (literature only)'
+- date: '2026-12-21'
+  note: 'A2 closed within its documented scope (bibliography/searches/CON-001_A2_conclusion_2026-12-21.md);
+    no result equivalent to Theorem 1 identified. AI-assisted review of the full proof (Lemmas 3-7, Props.
+    8-12, Section 6, Cor. 13): favourable, no gaps found; positivity of C* and the rate do not depend on the
+    numerical certificate. Mathematical content frozen. Evidence unchanged (E3): human verification and the
+    pending CERT-001 audit items (AUD-C01, C04, C05, C06, C08, C10) required for E4'
 tests:
 - tests/test_con_001_upper_bound.py
 - tests/test_con_001_cstar_certificate.py
