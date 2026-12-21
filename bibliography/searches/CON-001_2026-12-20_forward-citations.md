@@ -238,6 +238,24 @@ No precedent for CON-001 Theorem 1.
 - Classification: excluded by E1. No precedent.
 - An earlier attempt for query 2 used a website search box, not the zbMATH database, and is not counted.
 
+## Q13. zbMATH Open subject search 2, run by the researcher (2026-12-21, 10:30 BRT)
+
+- Query: `cc:41A30 & ab:("neural network*" & "best approximation")`. "Found 7 Documents"; the pasted page
+  shows 4 of them.
+- Results shown:
+  - Fabiani, Random projection neural networks of best approximation, SIAM J. Math. Data Sci. 7 (2025),
+    Zbl 1565.41005. Random inner weights with linear least squares; not fixed width with a parameter budget.
+    Excluded.
+  - Petrova and Wojtaszczyk, Limitations on approximation by deep and shallow neural networks, JMLR 24
+    (2023), Zbl 1579.41021. Lower bounds for model classes (compact sets) in terms of the number of
+    parameters, through stability and widths; no fixed-target rate for sigma'. Related in spirit (lower
+    bounds); not a precedent.
+  - Pinkus, Ridge functions, Cambridge Tracts 205 (2015), Zbl 1331.41001. The monograph includes existence
+    of best approximation and closure for sums of ridge functions; no rates in a parameter budget. Background.
+  - Ismailov, Approximation by neural networks with weights varying on a finite set of directions, JMAA 389
+    (2012), Zbl 1348.41013. Density with restricted directions. Excluded.
+- The 3 results not shown are to be sent.
+
 ## State of A2 after this log
 
 - Theorem 2: fully anticipated (bioli2026).
