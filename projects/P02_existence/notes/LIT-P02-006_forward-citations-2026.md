@@ -4,7 +4,7 @@ Read 2026-12-20. Lists from Semantic Scholar (not Scopus): 54 citations of willi
 first page (100) of petersen. Mahan 2021 citations: query failed, still pending. PDFs in Dropbox
 /axiom/literatura/ (not in the repo).
 
-**Summary for CON-001 (revised 2026-12-20 after external review, see the last section).**
+**Summary for CON-001 (revised 2026-12-20 after AI-assisted external review, see the last section).**
 - Theorem 2 (rigidity): **fully anticipated** by Bioli et al. 2026, Prop. 3.7 (including Step 3 of its proof)
   and Prop. 2.3. All seven conclusions follow, even under L^1 convergence. The derivation is below.
   The self-contained proof is kept, without an originality claim.
@@ -120,9 +120,9 @@ first page (100) of petersen. Mahan 2021 citations: query failed, still pending.
 
 Wrong file in the upload: Deak et al., IET Wireless Sensor Systems 2014 (device-free localisation), unrelated.
 
-## Theorem 2 from Bioli et al.: derivation (external review 2026-12-20, checked against both texts)
+## Theorem 2 from Bioli et al.: derivation (AI-assisted external review 2026-12-20, checked against both texts)
 
-The derivation was proposed by an external review pasted into the session. I checked it line by line against
+The derivation was proposed by an AI-assisted external review pasted into the session. I checked it line by line against
 Bioli et al. (Prop. 3.7 and its proof, pp. 13–15) and against the definitions in CON-001_proof.tex, Section 1.
 Checked by Claude, not by the researcher, so this does not raise the evidence level.
 
@@ -146,7 +146,7 @@ Checked by Claude, not by the researcher, so this does not raise the evidence le
 Definitions checked in the proof (line 72): omega = (w_1 - w_2)/2, h = (b_1 - b_2)/2 >= 0,
 c = (c_1 - c_2)/2, a = c_1 + c_2. Hence c_2 = a/2 - c and v_2 - v_1 = -(omega x + h).
 
-## Second external review (2026-12-20, on the 10-page version)
+## Second AI-assisted external review (2026-12-20, on the 10-page version)
 
 - It approves the framing of Section 9, subject to one correction. "u* != g, so the excess energy is linear"
   was imprecise, because the error could be orthogonal to u* - g. The text now cites Remark 3.4: the

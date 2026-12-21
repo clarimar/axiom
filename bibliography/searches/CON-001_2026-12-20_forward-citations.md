@@ -322,5 +322,5 @@ all 7 have now been seen.
 - Done: mahan2021 forward citations (Q3 + Q10).
 - Done: forward citations of gori1998 and petersen (Q11). The forward-citation step is complete.
 - Done: zbMATH subject searches (Q12–Q14c). MathSciNet not consulted.
-- Conclusion: CON-001_A2_conclusion_2026-12-21.md, approved by external review on 2026-12-21, with
+- Conclusion: CON-001_A2_conclusion_2026-12-21.md, approved by AI-assisted external review on 2026-12-21 (two rounds), with
   revisions and residual checks applied. A2 closed within its documented scope.

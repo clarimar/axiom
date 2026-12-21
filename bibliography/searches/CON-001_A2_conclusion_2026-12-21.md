@@ -1,6 +1,9 @@
-# CON-001: conclusion of the systematic anteriority search (A2), draft of 2026-12-21
+# CON-001: conclusion of the systematic anteriority search (A2), 2026-12-21
 
-Status: **approved (scientific conclusion) by external review of 2026-12-21; revisions A2-REV-001 to 004 and the residual checks applied (Section 7).** This document closes A2 for CON-001 under protocol 01,
+Status: **closed** within its documented scope and limitations. The scientific conclusion and the formal
+closure were approved by an AI-assisted external review (2026-12-21, two rounds); revisions A2-REV-001 to
+004 and the residual checks are applied (Section 7). Under protocol 01, AI review does not raise evidence
+levels; the researcher's validation (E4) is separate. This document closes A2 for CON-001 under protocol 01,
 table of anteriority levels. A2 is required before declaring novelty or submitting a manuscript. AI review
 does not raise evidence levels; approval of this conclusion is the researcher's decision.
 
@@ -56,7 +59,7 @@ The exclusion criterion E1 and the per-query details are in CON-001_2026-12-20_f
 | **Theorem 1**: global lower bound and exact constant C* for the uniform error, free inner parameters, Euclidean bound on all parameters, target sigma' | **no precedent found** | none |
 | rigorous certification of C* (CERT-001) | **no precedent found** | none |
 
-## 4. Conclusion (proposed)
+## 4. Conclusion
 
 1. No originality is claimed for Theorem 2. It is presented as a special case of Bioli et al. (2026), with
    a self-contained proof kept because the proof of Theorem 1 uses it. This is already done in rev. 2.2,
@@ -91,10 +94,13 @@ The exclusion criterion E1 and the per-query details are in CON-001_2026-12-20_f
 
 ## 6. Decision
 
-- Scientific conclusion of A2: **approved** (external review, 2026-12-21).
-- Formal closure: conditional on A2-REV-001 to 004 and the residual checks. Both are done (Section 7).
+- Scientific conclusion of A2: **approved** (AI-assisted external review, 2026-12-21).
+- Formal closure: **approved** (AI-assisted external review, second round, 2026-12-21), after A2-REV-001
+  to 004 and the residual checks (Section 7).
 - Status line on p. 1 of the proof: changed to "The systematic anteriority search (A2) has been completed
-  within its documented scope and limitations." Section 9 is unchanged.
+  within its documented scope and limitations." Section 9 now says the search has been completed
+  within its documented scope; A2 has been removed from "Open before E4" and replaced by a "Before
+  submission" note (update the forward citations of bioli2026, fernandez2026 and zuazua2026).
 - No change to the proofs. Evidence level E4 is still pending the researcher's verification of the proof,
   independently of A2.
 
