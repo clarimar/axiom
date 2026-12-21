@@ -267,6 +267,29 @@ No precedent for CON-001 Theorem 1.
   - White, block-statistic generating function, arXiv 2609.17561. Off topic.
 - The 8 results not shown are to be sent.
 
+## Q13b / Q14b. zbMATH Open, queries split by year (2026-12-21, 10:35 BRT)
+
+The pasted page shows only the first 4 results of a query, so the queries were split by year.
+
+**Q13b.** `cc:41A30 & ab:("neural network*" & "best approximation") & py:1900-2011`: 3 documents. With Q13,
+all 7 have now been seen.
+- Li, Du, Zhang and Wang, small-world feedforward network and function approximation, Control Theory Appl.
+  27 (2010), Zbl 1232.92011 (in Chinese). Excluded.
+- Singh and Chandra, Sigmoidal FFANN's and the best approximation property, J. Interdiscip. Math. 8 (2005)
+  287–299, Zbl 1172.41307. Existence or non-existence of best approximation for sigmoidal networks, in the
+  line of Girosi–Poggio. Related; no rates are expected. Abstract not yet seen (zbMATH is not reachable from
+  the session).
+- Ge, The best approximation property for three-layer feedforward neural networks, Math. Appl. 12 (1999)
+  47–49, Zbl 0933.41013 (in Chinese, 3 pp.). Same theme; no rates expected.
+
+**Q14b.** `ab:("parameter growth" | "parameter escape")`, split by year:
+- py:2020-2025: 0 documents.
+- py:1900-2019: 6 documents, 4 shown. Coupled oscillators (2013), thermal cavitation (2013), a modified beta
+  function (2011), and two-parameter growth of meromorphic functions (2009). All off topic: "parameter
+  growth" is used in another sense.
+- Seen so far: 8 of 12 (4 from 2026 + 4 up to 2019). Unseen: 2 from 2026 and 2 up to 2019. To close the gap,
+  the query was restricted to MSC 41 and 68T (Q14c).
+
 ## State of A2 after this log
 
 - Theorem 2: fully anticipated (bioli2026).
