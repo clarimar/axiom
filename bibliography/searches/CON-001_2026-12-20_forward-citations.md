@@ -256,6 +256,17 @@ No precedent for CON-001 Theorem 1.
     (2012), Zbl 1348.41013. Density with restricted directions. Excluded.
 - The 3 results not shown are to be sent.
 
+## Q14. zbMATH Open subject search 3, run by the researcher (2026-12-21, 10:30 BRT)
+
+- Query: `ab:("parameter growth" | "parameter escape")`. "Found 12 Documents"; the pasted page shows 4.
+- Results shown:
+  - Luo et al., varying-parameter ZNN scheme for TVCQP, CNSNS 163 (2026), Zbl 08238378. Off topic.
+  - Zhang et al., Lagrangian framework for convex optimization, arXiv 2612.04964. Off topic.
+  - Fernández, Singular parameters and missing limits in neural PDE solvers, arXiv 2610.06770. Already read
+    (fernandez2026). zbMATH indexes it with MSC 41A30, 41A63, 46E35, 65D12, 68T07.
+  - White, block-statistic generating function, arXiv 2609.17561. Off topic.
+- The 8 results not shown are to be sent.
+
 ## State of A2 after this log
 
 - Theorem 2: fully anticipated (bioli2026).
