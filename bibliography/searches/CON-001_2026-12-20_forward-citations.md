@@ -176,6 +176,53 @@ applications, textbooks) is excluded by E1.
 - Conclusion: the forward citations of mahan2021 are exhausted across two sources. Still open: the forward
   citations of gori1998 and petersen.
 
+## Q11. Forward citations of gori1998 and petersen via OpenAlex (2026-12-21)
+
+The researcher's file ref.odt again held **backward** reference lists (gori1998 [1]–[7], mahan2021,
+petersen [1]–[73]), with nothing new beyond Q9/Q10. The forward citations were therefore taken from
+OpenAlex and Semantic Scholar.
+
+**gori1998** (OpenAlex W2107831562).
+- OpenAlex: 4 citing works (5 announced). Semantic Scholar: 4, the same ones.
+- The four works:
+  - Scarselli et al., Computational capabilities of graph neural networks (IEEE TNN 2009);
+  - Neural networks for relational learning (Mach. Learn. 2011);
+  - Deep architectures (book chapter, 2018);
+  - Recursive networks: an overview of theoretical results (1999).
+- All four are about graph or recursive networks by the same group. Excluded by E1.
+- IEEE Xplore "Cited by" for gori1998 was not run. Optional.
+
+**petersen** (OpenAlex W2811254153).
+- cited_by_count = 161. Retrieved: 88 works from 2024 onwards and 67 up to 2023, so 155. Semantic Scholar
+  had 144.
+- Not seen before, and possibly related; to check only if time allows:
+  - Convergence rates for Tikhonov regularization on compact sets: application to neural networks, SIAM
+    2026, doi 10.1137/25m1762774;
+  - A convergence framework for energy minimization of linear self-adjoint elliptic PDEs in nonlinear
+    approximation spaces, SIAM 2026, doi 10.1137/25m1791470;
+  - Maximally spread out measures and implications for phase transitions in approximation theory, arXiv
+    2608.30549;
+  - Blow up phenomena for gradient descent optimization methods in the training of artificial neural
+    networks, 2022;
+  - Proximity to losslessly compressible parameters, 2023;
+  - A singular perspective on machine learning, 2025.
+- ReLU-only, not relevant to sigmoids: Defining equations for two-block shallow ReLU pattern varieties,
+  arXiv 2611.23846; Sharp closure thresholds for two-hidden-layer ReLU networks, Zenodo 22728501; On the
+  existence of minimizers in shallow residual ReLU networks, SIAM 2024.
+- Everything else is already in LIT-P02-006, or excluded by E1: PDE solvers, optimizers (Adam and SGD),
+  identifiability of ReLU networks, applications.
+- No title suggests a parameter-budget rate for sigma' or for any smooth activation.
+
+**Conclusion of the forward-citation step:** all seven anchor papers are done:
+- williamson1995 (Q8);
+- mahan2021 (Q3, Q10);
+- petersen (Q4, Q11);
+- gori1998 (Q11);
+- fernandez2026 (Q1);
+- bioli2026 (Q2);
+- barrar1973 (LIT-P02-006).
+No precedent for CON-001 Theorem 1.
+
 ## State of A2 after this log
 
 - Theorem 2: fully anticipated (bioli2026).
@@ -184,5 +231,5 @@ applications, textbooks) is excluded by E1.
   fernandez2026 (excess energy, translated kernels, H^m).
 - Done: williamson1995 forward citations (Q8).
 - Done: mahan2021 forward citations (Q3 + Q10).
-- Open: forward citations of gori1998 and petersen in zbMATH/MathSciNet or Google Scholar; the
-  subject searches of Q6; then a documented conclusion of A2.
+- Done: forward citations of gori1998 and petersen (Q11). The forward-citation step is complete.
+- Open: the zbMATH/MathSciNet subject searches of Q6; then a documented conclusion of A2.
