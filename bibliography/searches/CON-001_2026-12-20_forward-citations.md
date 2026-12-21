@@ -223,6 +223,21 @@ OpenAlex and Semantic Scholar.
 - barrar1973 (LIT-P02-006).
 No precedent for CON-001 Theorem 1.
 
+## Q12. zbMATH Open subject search 1, run by the researcher (2026-12-21, 10:29 BRT)
+
+- Query: `ab:(sigmoid* & closure)`. The pasted page shows 3 documents; the "Found N" header was not
+  included.
+- Results:
+  - Yahyaoui, Ayadi and Habbal, Fisher-KPP with time dependent diffusion ... wound closure, Math. Biosci. 292
+    (2017), Zbl 1378.92020. "Closure" means wound closure. Off topic.
+  - Sandberg, Separation conditions and criteria for uniform approximation of input-output maps, Int. J.
+    Circuit Theory Appl. 26 (1998), Zbl 0962.93043, MSC 41A30. Density and universal approximation of
+    dynamical maps; no fixed width, no rates.
+  - Chui and Li, Approximation by ridge functions and neural networks with one hidden layer, J. Approx.
+    Theory 70 (1992), Zbl 0768.41018. Density with integer weights; no fixed width, no rates.
+- Classification: excluded by E1. No precedent.
+- An earlier attempt for query 2 used a website search box, not the zbMATH database, and is not counted.
+
 ## State of A2 after this log
 
 - Theorem 2: fully anticipated (bioli2026).
