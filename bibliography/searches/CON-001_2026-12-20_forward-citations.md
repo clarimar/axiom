@@ -296,6 +296,22 @@ all 7 have now been seen.
 - Hits: 2, both already seen: Luo et al. (ZNN, off topic) and fernandez2026 (read).
 - Conclusion: the 4 unseen results of Q14 lie outside approximation theory and machine learning. Q14 is closed.
 
+## Q15. Forward citations of girosi1990 via OpenAlex (2026-12-21)
+
+- girosi1990 is OpenAlex W2007700211, with 912 citing works. Screened with title/abstract filters inside
+  the cites set:
+  - "best approximation": 31 hits. Already known: williamson1995, kurkova1995, kainen2000, fernandez2026,
+    kassing2026, le2023, fabiani2025. Gaussian/RBF best-approximation papers (1994–2008) concern RBF error
+    bounds. Kainen–Kůrková–Vogt 2003 (half-spaces, JAT) and Kůrková et al. 2013 (book chapter) are
+    qualitative. The rest are applications.
+  - closure / closed / closedness: 74 hits. Mostly adaptive control ("closed-loop"). Relevant ones are
+    already known: petersen, mahan2021, martinet2026, dereich2023, le2023. Also "Polynomial functions can be
+    realized by finite size multilayer feedforward neural networks" (1991; qualitative) and "Approximation of
+    function and its derivatives using radial basis function networks" (2003; RBF).
+  - sigmoid with derivative, lower bound or rate: 2 hits, both off topic.
+- Conclusion: no precedent for Theorem 1.
+- Petersen gap: `filter=cites:W2811254153` returns meta.count 155, all of which were retrieved in Q11.
+
 ## State of A2 after this log
 
 - Theorem 2: fully anticipated (bioli2026).
@@ -306,4 +322,5 @@ all 7 have now been seen.
 - Done: mahan2021 forward citations (Q3 + Q10).
 - Done: forward citations of gori1998 and petersen (Q11). The forward-citation step is complete.
 - Done: zbMATH subject searches (Q12–Q14c). MathSciNet not consulted.
-- Draft conclusion: CON-001_A2_conclusion_2026-12-21.md, pending the researcher's approval.
+- Conclusion: CON-001_A2_conclusion_2026-12-21.md, approved by external review on 2026-12-21, with
+  revisions and residual checks applied. A2 closed within its documented scope.
