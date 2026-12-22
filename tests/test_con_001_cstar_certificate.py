@@ -6,13 +6,19 @@ arithmetic and checks them against the stored certificate.
 
 import importlib.util
 import json
+import os
 from fractions import Fraction
 from pathlib import Path
 
 import pytest
 
 pytestmark = pytest.mark.P02
-flint = pytest.importorskip("flint")
+# In CI the Arb certificate is mandatory: a missing python-flint must fail, not skip
+# (recommendation of the CERT-001 audit of 2026-12-21).
+if os.environ.get("CI"):
+    import flint  # noqa: F401
+else:
+    flint = pytest.importorskip("flint")
 
 DERIV = Path(__file__).resolve().parents[1] / "projects" / "P02_existence" / "derivations"
 spec = importlib.util.spec_from_file_location("certify_cstar", DERIV / "certify_cstar.py")
@@ -136,3 +142,28 @@ def test_round_endpoint_outward_random():
             out = Fraction(cert_mod._round_endpoint(x, 9, upward=upward))
             assert (out >= v) if upward else (out <= v)
             assert abs(out - v) <= v * Fraction(1, 10**8)  # within one unit of the 9th digit
+
+@pytest.mark.parametrize("points", [
+    [-3, -2, -1, 0],       # outside the domain: previously produced a false lower bound
+    [-1, 0, 1],           # too few points
+    [-1, -1, 0, 1],       # duplicate point
+    [-1, -0.5, 0, 0.5, 1],  # too many points
+])
+def test_cofactor_rejects_invalid_points(points):
+    with pytest.raises(ValueError, match="four distinct rational points"):
+        cert_mod.cofactor_bound([Fraction(p) for p in points])
+
+
+def test_stored_rational_witnesses_match_code():
+    params = {k: Fraction(v) for k, v in STORED["upper"]["params"].items()}
+    assert params == cert_mod.PARAMS
+    assert Fraction(STORED["upper"]["tol"]) == cert_mod.TOL
+    pts = [Fraction(p) for p in STORED["lower"]["points"]]
+    assert len(pts) == len(set(pts)) == 4
+    assert all(-1 <= p <= 1 for p in pts)
+
+
+@pytest.mark.parametrize("limits", [{"max_boxes": 1}, {"max_depth": 0}])
+def test_upper_certificate_fails_closed_at_resource_limits(limits):
+    with pytest.raises(RuntimeError, match="did not converge"):
+        cert_mod.certify_upper(**limits)

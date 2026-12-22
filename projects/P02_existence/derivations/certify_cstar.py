@@ -125,6 +125,10 @@ def det3(m):
 
 
 def cofactor_bound(points: list[Fraction]) -> arb:
+    # The cofactor inequality uses exactly four distinct evaluation points
+    # in the domain of the uniform norm. Outside points cannot certify m*.
+    if len(points) != 4 or len(set(points)) != 4 or any(not -1 <= p <= 1 for p in points):
+        raise ValueError("expected four distinct rational points in [-1, 1]")
     cols, fvals = [], []
     for p in points:
         phi, f = basis_and_target(q(p))

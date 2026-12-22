@@ -24,7 +24,7 @@ reproduction: uv sync && uv run python projects/P02_existence/derivations/certif
 audit:
 - id: AUD-C01
   item: Exact representation of the rational points
-  status: pending
+  status: ai-inspected (2026-12-21); human review pending
 - id: AUD-C02
   item: Cofactor construction and annihilation identity
   status: automated
@@ -33,26 +33,26 @@ audit:
   status: automated
 - id: AUD-C04
   item: Interval evaluation of sigma and its derivatives
-  status: pending
+  status: ai-inspected (2026-12-21); human review pending
 - id: AUD-C05
   item: Exact rational representation of the approximation coefficients
-  status: pending
+  status: ai-inspected (2026-12-21); human review pending
 - id: AUD-C06
   item: Validity of the mean-value form (formula for rho')
-  status: pending
+  status: ai-inspected (2026-12-21); human review pending
 - id: AUD-C07
   item: Complete coverage of [-1,1] by certified boxes
   status: automated
 - id: AUD-C08
   item: Subdivision and termination criteria
-  status: pending
+  status: ai-inspected (2026-12-21); human review pending
 - id: AUD-C09
   item: 'Outward rounding of published endpoints (exact since 2026-12-19: integer rounding of exact dyadic
     endpoints, no binary64, no asserts)'
   status: automated
 - id: AUD-C10
   item: Independence of the certificate from the LP solver
-  status: pending
+  status: ai-inspected (2026-12-21); human review pending
 - id: AUD-C11
   item: Reproducibility at 100, 200 and 400 bits
   status: automated
@@ -66,6 +66,10 @@ audit:
 - id: AUD-C14
   item: 'Independent re-implementation (standard library, integer intervals at scale 1e40, no Arb) reproduces
     both endpoints: derivations/certify_cstar_independent.py, tests/test_cert_001_independent.py'
+  status: automated
+- id: AUD-C15
+  item: 'Input validation of cofactor_bound: exactly four distinct rational points in [-1,1] (finding
+    CERT-AUD-2026-12-21-01); fail-closed resource limits; stored witnesses equal the code constants'
   status: automated
 references: []
 tests:
@@ -90,3 +94,13 @@ history:
     line by line here (interval arithmetic, exp tail bound 2/33!, derivative identities, cofactor lower
     bound, evenness reduction to [-1,0], complete binary coverage) and added to the repository and CI
     (AUD-C14). Evidence unchanged (E3): human audit pending'
+- date: '2026-12-21'
+  note: 'Third AI-assisted audit (package at commit 8ba85e5, all 9 hashes confirmed): certified interval
+    reproduced (Arb at 100/200/400 bits: 4107 boxes, depth 19; independent integer implementation: 2049-2051
+    boxes, depth 18). The six pending items (AUD-C01, C04, C05, C06, C08, C10) were inspected and found
+    correct for the stored witnesses; status set to ai-inspected, human review still pending. Finding
+    CERT-AUD-2026-12-21-01: cofactor_bound accepted points outside [-1,1] (points -3,-2,-1,0 gave
+    4.18e-4 > the true upper bound 4.33e-6; reproduced here). The published certificate was not affected.
+    Patch (sha256 e83a3148...) applied: domain guard plus 7 tests (AUD-C15). JSON regenerated unchanged.
+    The Arb tests now fail rather than skip in CI when python-flint is missing. Report:
+    projects/P02_existence/notes/CERT-001_audit_2026-12-21.md. Evidence unchanged (E3)'
