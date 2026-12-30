@@ -38,8 +38,13 @@ audit:
   status: automated
 - id: AUD-C04
   item: Interval evaluation of sigma and its derivatives
-  status: pending
-  ai_inspection: 2026-12-21 (correct for the stored witnesses; human review pending)
+  status: passed
+  ai_inspection: 2026-12-21 (correct for the stored witnesses)
+  human_review: 'Clarimar, 2026-12-30 (confirmed directly in the session). Verified: the identities
+    sigma'' = s(1-s), sigma'''' = sigma''(1-2s), sigma'''''' = sigma''(1-6 sigma''), sigma'''''''' =
+    sigma''''(1-12 sigma'') and their correspondence with derivs (lines 52-58); their use in rho, drho
+    (lines 61-69) and basis_and_target (line 118); all arithmetic in Arb balls. Spot check at x = 0 and
+    x = ln 2 (exact values 1/4, 0, -1/8, 0 and 2/9, -2/27, -2/27, 10/81), now a regression test. Approved'
 - id: AUD-C05
   item: Exact rational representation of the approximation coefficients
   status: pending
@@ -117,3 +122,6 @@ history:
 - date: '2026-12-30'
   note: 'Human review by the researcher started. AUD-C01 passed (verified and approved by Clarimar). Remaining
     human items: AUD-C04, C05, C06, C08, C10. Evidence unchanged (E3)'
+- date: '2026-12-30'
+  note: 'AUD-C04 passed (verified and approved by Clarimar); test_derivs_at_known_points added. Remaining
+    human items: AUD-C05, C06, C08, C10. Evidence unchanged (E3)'

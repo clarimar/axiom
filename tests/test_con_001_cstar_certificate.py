@@ -167,3 +167,15 @@ def test_stored_rational_witnesses_match_code():
 def test_upper_certificate_fails_closed_at_resource_limits(limits):
     with pytest.raises(RuntimeError, match="did not converge"):
         cert_mod.certify_upper(**limits)
+
+
+def test_derivs_at_known_points():
+    # Human review AUD-C04 (2026-12-30): exact values at x = 0 and x = ln 2.
+    from flint import arb as _arb
+    cases = [
+        (_arb(0), (Fraction(1, 4), Fraction(0), Fraction(-1, 8), Fraction(0))),
+        (_arb(2).log(), (Fraction(2, 9), Fraction(-2, 27), Fraction(-2, 27), Fraction(10, 81))),
+    ]
+    for x, exact in cases:
+        for got, want in zip(cert_mod.derivs(x), exact):
+            assert got.contains(cert_mod.q(want)), (x, got, want)
