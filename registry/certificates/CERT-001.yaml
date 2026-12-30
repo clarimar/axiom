@@ -24,8 +24,12 @@ reproduction: uv sync && uv run python projects/P02_existence/derivations/certif
 audit:
 - id: AUD-C01
   item: Exact representation of the rational points
-  status: pending
-  ai_inspection: 2026-12-21 (correct for the stored witnesses; human review pending)
+  status: passed
+  ai_inspection: 2026-12-21 (correct for the stored witnesses)
+  human_review: 'Clarimar, 2026-12-30 (confirmed directly in the session). Verified: exact representation
+    of the points by Fraction and fmpq (lines 48-49); Arb balls enclose the exact rationals; the guard
+    requires four distinct points in [-1,1] (lines 130-131); the stored witnesses -1, -10649/12500,
+    -9537/20000, 0 are valid; floating point is used only to propose candidates (lines 149-165). Approved'
 - id: AUD-C02
   item: Cofactor construction and annihilation identity
   status: automated
@@ -110,3 +114,6 @@ history:
     Patch (sha256 e83a3148...) applied: domain guard plus 7 tests (AUD-C15). JSON regenerated unchanged.
     The Arb tests now fail rather than skip in CI when python-flint is missing. Report:
     projects/P02_existence/notes/CERT-001_audit_2026-12-21.md. Evidence unchanged (E3)'
+- date: '2026-12-30'
+  note: 'Human review by the researcher started. AUD-C01 passed (verified and approved by Clarimar). Remaining
+    human items: AUD-C04, C05, C06, C08, C10. Evidence unchanged (E3)'
