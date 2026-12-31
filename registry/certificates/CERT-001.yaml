@@ -57,8 +57,12 @@ audit:
     optimal or not. Approved'
 - id: AUD-C06
   item: Validity of the mean-value form (formula for rho')
-  status: pending
-  ai_inspection: 2026-12-21 (correct for the stored witnesses; human review pending)
+  status: passed
+  ai_inspection: 2026-12-21 (correct for the stored witnesses)
+  human_review: 'Clarimar, 2026-12-31 (confirmed directly in the session). Verified: rho'' = sigma''''''''/6
+    + alpha(sigma'''' + x sigma'''''') + delta sigma'''' matches drho (lines 66-69); the mean-value inclusion
+    rho(I) in rho(m) + rho''(I)[-r,r]; the midpoint m is dyadic, hence exact in Arb, and the radius is
+    rounded up, so xI contains I (lines 94-100); enc encloses rho on I (line 101). Approved'
 - id: AUD-C07
   item: Complete coverage of [-1,1] by certified boxes
   status: automated
@@ -152,3 +156,6 @@ history:
 - date: '2026-12-31'
   note: 'AUD-C10 passed (verified point by point and approved by Clarimar). Remaining human item: AUD-C06
     (awaiting direct confirmation). Evidence unchanged (E3)'
+- date: '2026-12-31'
+  note: 'AUD-C06 passed (verified and approved by Clarimar). Human review of the six pending items complete:
+    all audit items are now passed or automated. Evidence left at E3 pending the researcher''s decision on E4'
