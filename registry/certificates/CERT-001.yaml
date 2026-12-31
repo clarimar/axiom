@@ -47,8 +47,14 @@ audit:
     x = ln 2 (exact values 1/4, 0, -1/8, 0 and 2/9, -2/27, -2/27, 10/81), now a regression test. Approved'
 - id: AUD-C05
   item: Exact rational representation of the approximation coefficients
-  status: pending
-  ai_inspection: 2026-12-21 (correct for the stored witnesses; human review pending)
+  status: passed
+  ai_inspection: 2026-12-21 (correct for the stored witnesses)
+  human_review: 'Clarimar, 2026-12-31 (confirmed directly in the session). Verified: alpha, delta, beta are
+    exact Fractions of binary64 values (dyadic, denominators 2^55, 2^57, 2^55) and TOL = 1/10^12 exactly
+    (lines 40-45); they enter the computation through q() (lines 81-82); the JSON stores str(Fraction),
+    and the stored rationals equal PARAMS and TOL exactly (line 244;
+    test_stored_rational_witnesses_match_code); the upper bound is valid for any rational candidate,
+    optimal or not. Approved'
 - id: AUD-C06
   item: Validity of the mean-value form (formula for rho')
   status: pending
@@ -125,3 +131,6 @@ history:
 - date: '2026-12-30'
   note: 'AUD-C04 passed (verified and approved by Clarimar); test_derivs_at_known_points added. Remaining
     human items: AUD-C05, C06, C08, C10. Evidence unchanged (E3)'
+- date: '2026-12-31'
+  note: 'AUD-C05 passed (verified and approved by Clarimar). Remaining human items: AUD-C06, C08, C10.
+    Evidence unchanged (E3)'
