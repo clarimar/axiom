@@ -34,6 +34,19 @@ def test_cert_cannot_reach_e4_with_pending_audit():
     records = reg.load_records()
     cert = copy.deepcopy(next(r for r in records if r.id == "CERT-001"))
     cert.data["evidence"] = "E4"
+    # CERT-001 itself has no pending items since 2026-12-31; force one to test the rule.
+    cert.data["audit"][0]["status"] = "pending"
     others = [r for r in records if r.id != cert.id]
     report = reg.validate(others + [cert])
     assert any("E4/E5 requires every audit item" in e for e in report.errors)
+
+
+def test_cert_may_reach_e4_when_audit_complete():
+    records = reg.load_records()
+    cert = copy.deepcopy(next(r for r in records if r.id == "CERT-001"))
+    cert.data["evidence"] = "E4"
+    for item in cert.data["audit"]:
+        item["status"] = "passed" if item["status"] == "pending" else item["status"]
+    others = [r for r in records if r.id != cert.id]
+    report = reg.validate(others + [cert])
+    assert not any("E4/E5 requires every audit item" in e for e in report.errors)
