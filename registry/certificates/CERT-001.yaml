@@ -78,8 +78,14 @@ audit:
   status: automated
 - id: AUD-C10
   item: Independence of the certificate from the LP solver
-  status: pending
-  ai_inspection: 2026-12-21 (correct for the stored witnesses; human review pending)
+  status: passed
+  ai_inspection: 2026-12-21 (correct for the stored witnesses)
+  human_review: 'Clarimar, 2026-12-31 (confirmed directly in the session, point by point). Verified:
+    (1) the script imports and calls no LP solver (lines 25-32; the LP was run offline, lines 38-39);
+    (2) the upper bound is valid for any rational alpha, delta, beta; (3) the lower bound is valid for any
+    four distinct points in [-1,1], and the float search only proposes them (lines 149-183); (4) the
+    published interval is rounded outward exactly and checked against the certified endpoints before it is
+    written (lines 192-214, 238-239). Approved'
 - id: AUD-C11
   item: Reproducibility at 100, 200 and 400 bits
   status: automated
@@ -143,3 +149,6 @@ history:
 - date: '2026-12-31'
   note: 'AUD-C08 passed (verified point by point and approved by Clarimar). Remaining human items:
     AUD-C06 (awaiting direct confirmation), AUD-C10. Evidence unchanged (E3)'
+- date: '2026-12-31'
+  note: 'AUD-C10 passed (verified point by point and approved by Clarimar). Remaining human item: AUD-C06
+    (awaiting direct confirmation). Evidence unchanged (E3)'
