@@ -64,8 +64,14 @@ audit:
   status: automated
 - id: AUD-C08
   item: Subdivision and termination criteria
-  status: pending
-  ai_inspection: 2026-12-21 (correct for the stored witnesses; human review pending)
+  status: passed
+  ai_inspection: 2026-12-21 (correct for the stored witnesses)
+  human_review: 'Clarimar, 2026-12-31 (confirmed directly in the session, point by point). Verified:
+    (1) bisection with Fraction splits [lo,hi] into [lo,m] and [m,hi] without gaps or overlaps (line 105);
+    (2) best_lo is non-decreasing and stored exactly as a zero-radius ball (lines 97-98); (3) the discard
+    test compares the upper end of the error with the lower end of the threshold (line 102); (4) total
+    coverage is checked exactly (covered == 2, line 106) before U is returned; (5) resource limits raise
+    RuntimeError and return no bound (lines 91-92; fail-closed tests). Approved'
 - id: AUD-C09
   item: 'Outward rounding of published endpoints (exact since 2026-12-19: integer rounding of exact dyadic
     endpoints, no binary64, no asserts)'
@@ -134,3 +140,6 @@ history:
 - date: '2026-12-31'
   note: 'AUD-C05 passed (verified and approved by Clarimar). Remaining human items: AUD-C06, C08, C10.
     Evidence unchanged (E3)'
+- date: '2026-12-31'
+  note: 'AUD-C08 passed (verified point by point and approved by Clarimar). Remaining human items:
+    AUD-C06 (awaiting direct confirmation), AUD-C10. Evidence unchanged (E3)'
